@@ -2459,6 +2459,90 @@
       });
   }
 
+  /* ==========================================================
+     لينك الحجز الجاهز — بيبعته رد واتساب الأوتوماتيك
+     ?n=الاسم&p=الموبايل&g=المحافظة&q=عدد النسخ&pay=كاش|انستاباي|محفظة&a=العنوان
+     بيملا الفورم وينزل عليه، والعميل يضغط «احجز» بس
+     ========================================================== */
+  function prefillOrderFromLink() {
+    const params = new URLSearchParams(window.location.search);
+    const keys = ['n', 'p', 'g', 'q', 'pay', 'a'];
+    if (!keys.some(k => params.get(k))) return;
+
+    const toLatinDigits = s => String(s || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+    const normAr = s => String(s || '').trim()
+      .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+      .replace(/^محافظه\s+/, '').replace(/^ال/, '').replace(/\s+/g, '');
+    const clean = s => String(s || '').replace(/\+/g, ' ').trim();
+
+    const name = clean(params.get('n'));
+    const phone = toLatinDigits(params.get('p')).replace(/[^\d+]/g, '');
+    const govRaw = clean(params.get('g'));
+    const copies = parseInt(toLatinDigits(params.get('q')), 10);
+    const pay = normAr(params.get('pay')).toLowerCase();
+    let address = clean(params.get('a'));
+
+    if (name) document.getElementById('cust_name').value = name;
+    if (phone) document.getElementById('cust_phone').value = phone;
+    if (copies > 0 && copies < 1000) document.getElementById('cust_copies').value = copies;
+
+    const isAbroad = /خارج|بره|برا/.test(govRaw);
+    const locSel = document.getElementById('cust_location');
+    if (govRaw || pay) locSel.value = isAbroad ? 'خارج مصر' : 'داخل مصر';
+    toggleGovernorateField();
+    togglePaymentOptions();
+
+    if (govRaw && !isAbroad) {
+      const govSel = document.getElementById('cust_governorate');
+      const target = normAr(govRaw);
+      const match = [...govSel.options].find(o => o.value && normAr(o.value) === target)
+        || [...govSel.options].find(o => o.value && o.value !== 'أخرى' && (normAr(o.value).includes(target) || target.includes(normAr(o.value))));
+      if (match) govSel.value = match.value;
+      else {
+        govSel.value = 'أخرى';
+        address = address ? `${govRaw} - ${address}` : govRaw;
+      }
+    }
+    if (address) document.getElementById('cust_notes').value = address;
+
+    let payValue = '';
+    if (/انستا|insta/.test(pay)) payValue = 'انستاباي';
+    else if (/محفظ|فودافون|اتصالات|اورنج|wallet|vodafone/.test(pay)) payValue = 'محفظة إلكترونية';
+    else if (/استلام|كاش|cod|cash/.test(pay)) payValue = 'الدفع عند الاستلام';
+    else if (/باي ?بال|paypal/.test(pay)) payValue = 'بيبال';
+    else if (/بنك|bank/.test(pay)) payValue = 'الحساب البنكي المباشر';
+    if (payValue) {
+      const radio = document.querySelector(`input[name="payment_method"][value="${payValue}"]`);
+      if (radio && radio.closest('.payment-option').style.display !== 'none') radio.checked = true;
+    }
+
+    calculateTotal();
+
+    const form = document.getElementById('madadOrderForm');
+    if (!document.getElementById('prefillNote')) {
+      const note = document.createElement('div');
+      note.id = 'prefillNote';
+      note.style.cssText = 'background:#e8f5e9;border:1px solid #a5d6a7;color:#1b5e20;border-radius:10px;padding:12px 14px;margin-bottom:16px;font-weight:600;line-height:1.7;';
+      note.textContent = '✅ بياناتك جاهزة من الواتساب. راجعها، وبعدين اضغط «احجز نسختك الآن» تحت عشان طلبك يتسجّل.';
+      form.insertBefore(note, form.firstChild);
+    }
+    document.querySelectorAll('#booking .reveal').forEach(el => el.classList.add('is-visible'));
+    // الصفحة بتتحرك وهي بتحمّل الصور، فبنعدّل مكان النزول كذا مرة لحد ما الفورم يبان
+    let userScrolled = false;
+    ['wheel', 'touchstart', 'keydown'].forEach(ev => window.addEventListener(ev, () => { userScrolled = true; }, { once: true, passive: true }));
+    const goToForm = () => {
+      if (userScrolled) return;
+      const noteEl = document.getElementById('prefillNote');
+      const r = noteEl.getBoundingClientRect();
+      if (r.top < 70 || r.bottom > window.innerHeight - 60) noteEl.scrollIntoView({ behavior: 'instant', block: 'center' });
+    };
+    [300, 1000, 2000, 3500].forEach(ms => setTimeout(goToForm, ms));
+    window.addEventListener('load', () => setTimeout(goToForm, 150), { once: true });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', prefillOrderFromLink);
+  else prefillOrderFromLink();
+
   // Reviews System
   const REVIEWS_API_URL = "https://script.google.com/macros/s/AKfycbyKiRBn5lWUuMwnq6z4yON_R-EkxPySK5J0oabt3ssJcFLq0a6oc8LBgp3NJwafsZbofQ/exec";
   const MIN_SECONDS_BETWEEN_SUBMITS = 30;
