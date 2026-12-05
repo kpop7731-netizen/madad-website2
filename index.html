@@ -371,6 +371,42 @@ nav .btn{margin-inline-start:auto}
 .lb-next{left:10px;top:50%;transform:translateY(-50%)}
 .lb-count{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:#fff;font:600 14px/1 var(--display);direction:ltr}
 </style>
+
+<style>
+/* ===== فيديوهات مِداد ===== */
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:860px;margin-inline:auto}
+.vid{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.vid-frame{position:relative;aspect-ratio:9/16;background:#0B0A08}
+.vid-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0B0A08;display:block}
+.vid-play{position:absolute;inset:0;display:grid;place-items:center;border:0;padding:0;margin:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.55));cursor:pointer}
+.vid-play span{width:68px;height:68px;border-radius:50%;background:var(--foil);color:#17130D;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .15s}
+.vid-play:hover span{transform:scale(1.07)}
+.vid-play svg{width:28px;height:28px;margin-left:4px}
+.vid.playing .vid-play{display:none}
+.vid figcaption{padding:14px 16px 16px}
+.vid .vn{display:inline-block;font:700 12px/1 var(--display);color:var(--gold);background:var(--goldsoft);border-radius:999px;padding:6px 10px;margin-bottom:8px}
+.vid h3{margin:0 0 4px;font:700 17px/1.5 var(--display);color:var(--ink)}
+.vid p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+@media(max-width:900px){
+.vids{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(230px,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.vid{scroll-snap-align:start}
+}
+/* ===== زر الواتساب العائم ===== */
+.wa-float{position:fixed;z-index:40;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:20px;display:flex;align-items:center;gap:8px;background:#25D366;color:#fff;text-decoration:none;border-radius:999px;padding:12px;box-shadow:0 10px 28px rgba(0,0,0,.28);font:700 15px/1 var(--display);transition:transform .15s}
+.wa-float:hover{transform:translateY(-2px)}
+.wa-float svg{width:30px;height:30px;flex:none}
+.wa-float span{padding-inline-end:6px}
+@media(max-width:900px){.wa-float{bottom:calc(82px + env(safe-area-inset-bottom,0px));left:14px;padding:11px}.wa-float span{display:none}.wa-float svg{width:30px;height:30px}}
+/* ===== روابط الفوتر ===== */
+footer.site .wrap{flex-direction:column;align-items:center;text-align:center;gap:18px}
+footer.site nav.social{all:unset;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+footer.site nav.social a{display:inline-flex;align-items:center;gap:8px;color:#D9CFBC;border:1px solid #2F291F;background:#15120D;border-radius:999px;padding:9px 14px;font-size:14px;transition:border-color .15s,color .15s}
+footer.site nav.social a:hover{color:var(--foil);border-color:var(--foil)}
+footer.site nav.social svg{width:18px;height:18px;flex:none}
+footer.site nav.social a.wa{background:#25D366;border-color:#25D366;color:#fff}
+footer.site nav.social a.wa:hover{background:#1EBE5A;color:#fff}
+footer.site .copy{font-size:13px;color:#7D7462}
+</style>
 </head>
 <body>
 
@@ -382,6 +418,7 @@ nav .btn{margin-inline-start:auto}
     <div class="links">
       <a href="#day">يوم في مِداد</a>
       <a href="#inside">جوّه الدفتر</a>
+      <a href="#videos">فيديوهات</a>
       <a href="#journey">رحلة الـ60 يوم</a>
       <a href="#reviews">آراء المشترين</a>
       <a href="#faq">الأسئلة</a>
@@ -490,6 +527,14 @@ nav .btn{margin-inline-start:auto}
       </div>
       <div class="gal-thumbs" id="galThumbs" aria-label="كل صور الدفتر"></div>
     </div>
+  </div>
+</section>
+
+
+<section class="band" id="videos" style="padding-top:0">
+  <div class="wrap">
+    <div class="head" style="margin-bottom:18px"><div><h2>شوف مِداد بالفيديو</h2><p class="lead">3 فيديوهات قصيرة: إزاي تستخدمه، وليه اتعمل، وإعلان الطبعة التانية.</p></div></div>
+    <div class="vids" id="vids"><figure class="vid"><div class="vid-frame"><video src="videos/midad-how-to-use.mp4" poster="videos/poster-howto.webp" preload="none" playsinline controlslist="nodownload" aria-label="إزاي تستخدم مِداد؟"></video><button type="button" class="vid-play" aria-label="شغّل فيديو: إزاي تستخدم مِداد؟"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button></div><figcaption><span class="vn">فيديو 1</span><h3>إزاي تستخدم مِداد؟</h3><p>شرح سريع لصفحة اليوم: النية، المهام على مواقيت الصلاة، ومتابعة العبادات.</p></figcaption></figure><figure class="vid"><div class="vid-frame"><video src="videos/midad-story.mp4" poster="videos/poster-story.webp" preload="none" playsinline controlslist="nodownload" aria-label="ليه عملت مِداد؟"></video><button type="button" class="vid-play" aria-label="شغّل فيديو: ليه عملت مِداد؟"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button></div><figcaption><span class="vn">فيديو 2</span><h3>ليه عملت مِداد؟</h3><p>القصة ورا الدفتر، والفكرة اللي خلّتني أبدأ فيه.</p></figcaption></figure><figure class="vid"><div class="vid-frame"><video src="videos/midad-ad.mp4" poster="videos/poster-ad.webp" preload="none" playsinline controlslist="nodownload" aria-label="مِداد · الطبعة التانية"></video><button type="button" class="vid-play" aria-label="شغّل فيديو: مِداد · الطبعة التانية"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button></div><figcaption><span class="vn">فيديو 3</span><h3>مِداد · الطبعة التانية</h3><p>إعلان الطبعة التانية في أقل من دقيقة.</p></figcaption></figure></div>
   </div>
 </section>
 
@@ -728,16 +773,20 @@ nav .btn{margin-inline-start:auto}
 <footer class="site">
   <div class="wrap">
     <a class="logo" href="#top" style="font-size:24px">مِداد</a>
-    <nav aria-label="حساباتنا">
-      <a href="https://www.instagram.com/medadeg1/">إنستجرام</a>
-      <a href="https://www.facebook.com/profile.php?id=61593634364469">فيسبوك</a>
-      <a href="https://www.tiktok.com/@medadeg1">تيك توك</a>
-      <a href="https://www.youtube.com/channel/UC5cjv3obx38bATYMmNBm2Bg">يوتيوب</a>
-      <a href="https://t.me/medadeg">تليجرام</a>
+    <nav class="social" aria-label="حساباتنا">
+      <a class="wa" href="https://wa.me/201556518997?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%86%20%D8%AF%D9%81%D8%AA%D8%B1%20%D9%85%D9%90%D8%AF%D8%A7%D8%AF" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.07.9.92-2.99-.2-.31a8.2 8.2 0 1 1 6.85 3.73zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.96-.15.17-.29.19-.54.06a6.7 6.7 0 0 1-1.97-1.22 7.4 7.4 0 0 1-1.37-1.7c-.14-.25 0-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48a.92.92 0 0 0-.67.31 2.8 2.8 0 0 0-.87 2.08 4.9 4.9 0 0 0 1.02 2.58c.13.17 1.76 2.69 4.27 3.77.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.15-1.18-.06-.1-.22-.16-.47-.28z"/></svg>واتساب</a>
+      <a href="https://www.instagram.com/medadeg1/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>إنستجرام</a>
+      <a href="https://www.facebook.com/profile.php?id=61593634364469" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.87.25-1.46 1.5-1.46h1.6V4.46A21 21 0 0 0 14.27 4.3c-2.3 0-3.87 1.4-3.87 3.98v2.22H7.8v3h2.6V21z"/></svg>فيسبوك</a>
+      <a href="https://www.tiktok.com/@medadeg1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.6 3a4.6 4.6 0 0 0 3.9 4v3a7.6 7.6 0 0 1-3.9-1.1v6.4A6.3 6.3 0 1 1 10.3 9v3.1a3.2 3.2 0 1 0 3.2 3.2V3z"/></svg>تيك توك</a>
+      <a href="https://t.me/medadeg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M21.4 4.2 2.9 11.4c-1.3.5-1.3 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.4zM8.9 14.2l9.4-5.9c.5-.3.9-.1.5.2l-8 7.3-.3 3.4z"/></svg>تليجرام</a>
+      <a href="https://www.youtube.com/channel/UC5cjv3obx38bATYMmNBm2Bg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>يوتيوب</a>
     </nav>
-    <span>واتساب: <span dir="ltr">+20 155 651 8997</span></span>
+    <span>واتساب مِداد: <a href="https://wa.me/201556518997?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%86%20%D8%AF%D9%81%D8%AA%D8%B1%20%D9%85%D9%90%D8%AF%D8%A7%D8%AF" target="_blank" rel="noopener" dir="ltr" style="color:#D9CFBC">+20 155 651 8997</a></span>
+    <span class="copy">© مِداد · وعي · عبادة · إنتاج</span>
   </div>
 </footer>
+
+<a class="wa-float" href="https://wa.me/201556518997?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%86%20%D8%AF%D9%81%D8%AA%D8%B1%20%D9%85%D9%90%D8%AF%D8%A7%D8%AF" target="_blank" rel="noopener" aria-label="كلّمنا على واتساب"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.07.9.92-2.99-.2-.31a8.2 8.2 0 1 1 6.85 3.73zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.96-.15.17-.29.19-.54.06a6.7 6.7 0 0 1-1.97-1.22 7.4 7.4 0 0 1-1.37-1.7c-.14-.25 0-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48a.92.92 0 0 0-.67.31 2.8 2.8 0 0 0-.87 2.08 4.9 4.9 0 0 0 1.02 2.58c.13.17 1.76 2.69 4.27 3.77.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.15-1.18-.06-.1-.22-.16-.47-.28z"/></svg><span>كلّمنا واتساب</span></a>
 
 <div class="sticky"><div><b>150 ج.م</b><s>250</s></div><a class="btn btn-gold" href="#booking" style="min-height:46px">احجز نسختك</a></div>
 
@@ -1237,6 +1286,17 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
   th.addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) goTo(tbs.indexOf(b)); });
   track.addEventListener('click',e=>{ const f=e.target.closest('.gal-slide'); if(f) openLB(srcs, slides.indexOf(f)); });
   tbs[0].classList.add('on');
+})();
+</script>
+
+<script>
+(()=>{
+const all=[...document.querySelectorAll('#vids .vid')];
+all.forEach(f=>{
+  const v=f.querySelector('video'),b=f.querySelector('.vid-play');
+  b.addEventListener('click',()=>{v.controls=true;v.play()});
+  v.addEventListener('play',()=>{f.classList.add('playing');all.forEach(o=>{if(o!==f){const ov=o.querySelector('video');if(!ov.paused)ov.pause()}})});
+});
 })();
 </script>
 </body>
