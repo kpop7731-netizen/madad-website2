@@ -4,7 +4,7 @@
 
 /* ============ الإعدادات ============ */
 const CFG = {
-  VERSION: '1.1.2',
+  VERSION: '1.1.3',
   FREE_DAYS: 7,                 // الأسبوع الأول مجاني
   PRICE: 129,                   // السعر بالجنيه (مرة واحدة)
   PRICE_USD: 7.99,              // خارج مصر (دولار)
@@ -16,6 +16,8 @@ const CFG = {
   WA: '201556518997',           // واتساب فريق مِداد
   PLAY_PACKAGE: 'eg.medad.app', // اسم الحزمة على Google Play
   SITE: 'https://kpop7731-netizen.github.io/madad-website2/',
+  AUTHOR: 'هشام شكرالله',
+  CHANNEL: 'https://www.youtube.com/channel/UC5cjv3obx38bATYMmNBm2Bg',
   // الأماكن الرسمية الوحيدة اللي التطبيق يشتغل منها (لو نقلته لدومين جديد ضيفه هنا)
   HOSTS: ['kpop7731-netizen.github.io', 'localhost', '127.0.0.1'],
   APP_URL: 'https://kpop7731-netizen.github.io/madad-website2/app/'
@@ -331,7 +333,8 @@ V.start = (n = 0) => {
     <div class="hero"><div class="mark">مِداد</div><p class="tag">وعي… عبادة… إنتاج</p></div>
     ${quote(M.welcome.quote)}
     <h2 class="h">${M.welcome.title}</h2>${M.welcome.body.map(p => `<p class="pr">${p}</p>`).join('')}
-    <p class="pr strong">مرحبًا بك في رحلتك.</p>`;
+    <p class="pr strong">مرحبًا بك في رحلتك.</p>
+    <p class="byline">من <a href="${CFG.CHANNEL}" target="_blank" rel="noopener">${CFG.AUTHOR}</a></p>`;
   if (step === 'keys') body = `
     ${quote('ليست كثرة الخطوات هي التي تصنع الطريق … بل الثبات عليها.')}
     <h2 class="h">مفاتيح الرحلة</h2>
@@ -676,6 +679,7 @@ V.more = () => `${head('المزيد', 'الإعدادات والحساب')}
     <a class="jl" href="https://wa.me/${CFG.WA}?text=${encodeURIComponent('السلام عليكم، عندي سؤال عن تطبيق مداد')}" target="_blank" rel="noopener"><span><b>تواصل مع فريق مِداد</b><small>واتساب</small></span>${I.next}</a>
     <a class="jl" href="${CFG.SITE}" target="_blank" rel="noopener"><span><b>دفتر مِداد الورقي</b><small>احجز نسختك المطبوعة</small></span>${I.next}</a>
     ${LIC ? '' : '<!--'}<button class="jl danger" data-act="newjourney"><span><b>ابدأ رحلة جديدة</b><small>يمسح صفحات الأيام (احفظ نسخة احتياطية أولًا)</small></span>${I.next}</button>${LIC ? '' : '-->'}</section>
+  <p class="byline">صُنع بنيّة طيبة على يد <a href="${CFG.CHANNEL}" target="_blank" rel="noopener">${CFG.AUTHOR}</a> • قناة شكرالله</p>
   <p class="ver">مِداد ${CFG.VERSION} • بياناتك محفوظة على جهازك فقط<br>© 2026 مِداد — جميع الحقوق محفوظة</p>`;
 
 // ---------- التفعيل ----------
@@ -778,7 +782,7 @@ let lastRoute = '';
 function route() {
   const raw = location.hash.replace(/^#\/?/, '') || (S.onboarded ? 'today' : 'start/0');
   const [path, q] = raw.split('?'); const [name, arg] = path.split('/');
-  if (!S.onboarded && name !== 'start') { location.replace('#/start/0'); return; }
+  if (!S.onboarded && name !== 'start' && name !== 'unlock') { location.replace('#/start/0'); return; }
   if (!LIC && trial.expired && !['unlock', 'more', 'expired'].includes(name)) { location.replace('#/expired'); return; }
   const fn = Object.prototype.hasOwnProperty.call(V, name) ? V[name] : V.today;
   const same = raw === lastRoute, y = scrollY;
@@ -788,6 +792,7 @@ function route() {
   view.querySelectorAll('textarea').forEach(grow);
   if (name === 'start' && STEPS[+arg || 0] === 'pact') initSig();
   scrollTo(0, same ? y : 0); lastRoute = raw;
+  if (name === 'unlock' && !LIC && !route.auto && new URLSearchParams(q || '').get('c')) { route.auto = true; setTimeout(redeem, 400); }
 }
 function grow(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }
 const rerender = () => { lastRoute = location.hash.replace(/^#\/?/, ''); route(); };
@@ -920,8 +925,9 @@ async function redeem() {
   btn.disabled = false; btn.textContent = 'فعّل';
   if (!r.ok) return toast(ERR[r.err] || 'تعذّر الاتصال — تأكد من الإنترنت وحاول تاني');
   if (!(await verifyToken(c, r.sig))) return toast('رد غير صالح من السيرفر — تواصل معنا');
-  S.license = { code: c, sig: r.sig, at: Date.now() }; LIC = true; save(true); rerender();
+  S.license = { code: c, sig: r.sig, at: Date.now() }; LIC = true; save(true);
   toast('تم التفعيل على هذا الجهاز — بارك الله لك');
+  location.replace(S.onboarded ? '#/today' : '#/start/0');
 }
 function newJourney() {
   if (!LIC) return toast('الرحلة الجديدة متاحة بعد تفعيل الرحلة الكاملة');

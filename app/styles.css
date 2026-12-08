@@ -386,3 +386,4 @@ input,textarea,select{font-size:16px}                 /* يمنع تكبير ا�
 .hcount{font-size:12px;color:var(--gold);background:var(--goldsoft);border-radius:999px;padding:2px 10px;white-space:nowrap}
 /* شريط «في نسخة جديدة» */
 .updbar{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:60;background:var(--gold,#b8892b);color:#fff;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-size:14px;font-weight:600;box-shadow:0 6px 20px #0003;cursor:pointer;max-width:92vw}
+.byline{text-align:center;color:var(--muted);font-size:13px;margin:18px 0 4px}.byline a{color:var(--gold);text-decoration:none;font-weight:600}
