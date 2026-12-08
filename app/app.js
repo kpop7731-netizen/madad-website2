@@ -1,9 +1,10 @@
+// © 2026 مِداد | الشاب المسلم — جميع الحقوق محفوظة. يُمنع نسخ هذا الكود أو تعديله أو إعادة نشره أو بيعه بدون إذن كتابي من صاحب مِداد.
 // تطبيق مِداد — رحلة الـ٦٠ يومًا (يعمل بدون إنترنت، والبيانات محفوظة على الجهاز)
 'use strict';
 
 /* ============ الإعدادات ============ */
 const CFG = {
-  VERSION: '1.1.1',
+  VERSION: '1.1.2',
   FREE_DAYS: 7,                 // الأسبوع الأول مجاني
   PRICE: 129,                   // السعر بالجنيه (مرة واحدة)
   PRICE_USD: 7.99,              // خارج مصر (دولار)
@@ -14,7 +15,10 @@ const CFG = {
   PLAY_SKU: 'midad_full',       // منتج الشراء داخل جوجل بلاي
   WA: '201556518997',           // واتساب فريق مِداد
   PLAY_PACKAGE: 'eg.medad.app', // اسم الحزمة على Google Play
-  SITE: 'https://kpop7731-netizen.github.io/madad-website2/'
+  SITE: 'https://kpop7731-netizen.github.io/madad-website2/',
+  // الأماكن الرسمية الوحيدة اللي التطبيق يشتغل منها (لو نقلته لدومين جديد ضيفه هنا)
+  HOSTS: ['kpop7731-netizen.github.io', 'localhost', '127.0.0.1'],
+  APP_URL: 'https://kpop7731-netizen.github.io/madad-website2/app/'
 };
 const KEY = 'midad.app.v1';
 
@@ -672,7 +676,7 @@ V.more = () => `${head('المزيد', 'الإعدادات والحساب')}
     <a class="jl" href="https://wa.me/${CFG.WA}?text=${encodeURIComponent('السلام عليكم، عندي سؤال عن تطبيق مداد')}" target="_blank" rel="noopener"><span><b>تواصل مع فريق مِداد</b><small>واتساب</small></span>${I.next}</a>
     <a class="jl" href="${CFG.SITE}" target="_blank" rel="noopener"><span><b>دفتر مِداد الورقي</b><small>احجز نسختك المطبوعة</small></span>${I.next}</a>
     ${LIC ? '' : '<!--'}<button class="jl danger" data-act="newjourney"><span><b>ابدأ رحلة جديدة</b><small>يمسح صفحات الأيام (احفظ نسخة احتياطية أولًا)</small></span>${I.next}</button>${LIC ? '' : '-->'}</section>
-  <p class="ver">مِداد ${CFG.VERSION} • بياناتك محفوظة على جهازك فقط</p>`;
+  <p class="ver">مِداد ${CFG.VERSION} • بياناتك محفوظة على جهازك فقط<br>© 2026 مِداد — جميع الحقوق محفوظة</p>`;
 
 // ---------- التفعيل ----------
 V.unlock = (_, q) => {
@@ -1004,7 +1008,20 @@ function initSig() {
 /* ============ تشغيل ============ */
 addEventListener('hashchange', route);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && ['today', 'day'].includes(document.body.dataset.route)) rerender(); });
+// حماية من النسخ: أي نسخة متنقلة لموقع تاني أو محفوظة كملف ما تشتغلش
+function officialHost() {
+  const h = location.hostname;
+  if (location.protocol !== 'https:' && !/^(localhost|127\.0\.0\.1)$/.test(h)) return false;
+  if (!CFG.HOSTS.includes(h)) return false;
+  return h !== 'kpop7731-netizen.github.io' || location.pathname.startsWith('/madad-website2/app/');
+}
 (async () => {
+  if (!officialHost()) {
+    document.body.innerHTML = `<main style="max-width:420px;margin:15vh auto;padding:24px;text-align:center;font-family:system-ui;line-height:1.8">
+      <h2>نسخة غير رسمية من مِداد</h2><p>النسخة دي متنقلة من غير إذن. حمّل مِداد الأصلي من هنا:</p>
+      <p><a href="${CFG.APP_URL}">${CFG.APP_URL}</a></p></main>`;
+    return;
+  }
   applyTheme();
   deviceId();
   await Promise.all([initPlay(), initTrial()]);
