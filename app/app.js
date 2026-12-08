@@ -4,7 +4,7 @@
 
 /* ============ الإعدادات ============ */
 const CFG = {
-  VERSION: '1.1.5',
+  VERSION: '1.1.6',
   FREE_DAYS: 7,                 // الأسبوع الأول مجاني
   PRICE: 129,                   // السعر بالجنيه (مرة واحدة)
   PRICE_USD: 7.99,              // خارج مصر (دولار)
@@ -680,7 +680,7 @@ V.more = () => `${head('المزيد', 'الإعدادات والحساب')}
     <a class="jl" href="${CFG.SITE}" target="_blank" rel="noopener"><span><b>دفتر مِداد الورقي</b><small>احجز نسختك المطبوعة</small></span>${I.next}</a>
     ${LIC ? '' : '<!--'}<button class="jl danger" data-act="newjourney"><span><b>ابدأ رحلة جديدة</b><small>يمسح صفحات الأيام (احفظ نسخة احتياطية أولًا)</small></span>${I.next}</button>${LIC ? '' : '-->'}</section>
   <p class="byline">صُنع بنيّة طيبة على يد <a href="${CFG.CHANNEL}" target="_blank" rel="noopener">${CFG.AUTHOR}</a> • قناة شكرالله</p>
-  <p class="ver">مِداد ${CFG.VERSION} • بياناتك محفوظة على جهازك فقط<br>© 2026 مِداد — جميع الحقوق محفوظة</p>`;
+  <p class="ver">مِداد ${CFG.VERSION} • بياناتك محفوظة على جهازك فقط • <a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a><br>© 2026 مِداد — جميع الحقوق محفوظة</p>`;
 
 // ---------- التفعيل ----------
 V.unlock = (_, q) => {
