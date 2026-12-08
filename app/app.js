@@ -4,7 +4,7 @@
 
 /* ============ الإعدادات ============ */
 const CFG = {
-  VERSION: '1.1.4',
+  VERSION: '1.1.5',
   FREE_DAYS: 7,                 // الأسبوع الأول مجاني
   PRICE: 129,                   // السعر بالجنيه (مرة واحدة)
   PRICE_USD: 7.99,              // خارج مصر (دولار)
@@ -1055,7 +1055,7 @@ function initUpdates() {
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (!had || document.getElementById('updbar')) return;   // أول تثبيت: مفيش داعي
     const b = document.createElement('button');
-    b.id = 'updbar'; b.className = 'updbar'; b.textContent = 'في نسخة جديدة من مِداد — اضغط للتحديث';
+    b.id = 'updbar'; b.className = 'updbar'; b.textContent = '✨ نسخة جديدة — اضغط للتحديث';
     b.onclick = () => { save(true); location.reload(); };
     document.body.appendChild(b);
   });
