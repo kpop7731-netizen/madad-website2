@@ -4,7 +4,7 @@
 
 /* ============ الإعدادات ============ */
 const CFG = {
-  VERSION: '1.1.7',
+  VERSION: '1.1.8',
   FREE_DAYS: 7,                 // الأسبوع الأول مجاني
   PRICE: 129,                   // السعر بالجنيه (مرة واحدة)
   PRICE_USD: 7.99,              // خارج مصر (دولار)
@@ -13,6 +13,8 @@ const CFG = {
   // المفتاح العام للتحقق من توقيع التفعيل (المفتاح الخاص في المجلد السري وعلى السيرفر فقط)
   PUBKEY: 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArgpLLDub0lCM2aS+5QWsCwtTTdd2Otxyeqk0Qsx2YHX5Y2PRQ4TiJ8TsFo+6WgaanOE6Bhe4T1D6OVoIrAad7HiZ/jQTDY5lOLmug5SClf/gdYb3mx/BHyBjN5GkDz8HP1hLhNUFrY+TyrcKQW0A7VyBnDYTLprLnUmmKOMd7Al7kmajJ6eB4sugF4EmUsF4ghIagy14Zp+/jdG0NsZHuU0jLWOcSuBtF+2+YFx2Wnw+7Z9I3d2xl94zhi+CzFHOJrDVxXfLO3E7a9ZuMpweHiAyUHpY+l7RR2ZaculVKefcKqBS/C0IWqL30yszKf0AwXFvXL7wgW6DjC536gk8mQIDAQAB',
   PLAY_SKU: 'midad_full',       // منتج الشراء داخل جوجل بلاي
+  PLAY_SKU_RAM: 'midad_ramadan', // رحلة رمضان (إضافة)
+  PRICE_RAM: 59, PRICE_RAM_USD: 3.99, RAM_FREE: 3,   // رحلة رمضان: السعر، وأول ٣ أيام مجانًا
   WA: '201556518997',           // واتساب فريق مِداد
   PLAY_PACKAGE: 'eg.medad.app', // اسم الحزمة على Google Play
   SITE: 'https://kpop7731-netizen.github.io/madad-website2/',
@@ -31,10 +33,25 @@ function blank() {
     keys: [], why: {}, pact: {}, future: { goals: ['', '', ''] }, days: {}, weeks: {}, months: {}, final: {},
     ideas: [], license: null, settings: { theme: 'auto' }, seen: {},
     habits: [],          // عادات أضافها المستخدم: [{ id, name }]
-    hiddenHabits: [] };  // عادات أساسية اختار يخفيها
+    hiddenHabits: [],    // عادات أساسية اختار يخفيها
+    niy: { fixed: [], mine: [] },   // نياتي الثابتة (تظهر كل يوم) + نيات محفوظة كتبها بنفسه: [{ id, t }]
+    quran: { goal: 0, days: 60 },
+    addons: {},                    // إضافات مدفوعة: { ramadan: { code, sig } }
+    ram: { days: {}, setup: {}, end: {}, khatma: 1 } };   // رحلة رمضان // ورد القرآن: هدف الصفحات في الرحلة (٠ = لسه ما اتحددش)، والمقروء في days.dN.qp
 }
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }   // function (مش const) عشان load() بتستخدمها قبل السطر ده
 function load() {
-  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === 'object') return Object.assign(blank(), s); } catch (e) {}
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (s && typeof s === 'object') {
+      const o = Object.assign(blank(), s);
+      o.niy = Object.assign({ fixed: [], mine: [] }, o.niy);
+      o.quran = Object.assign({ goal: 0, days: 60 }, o.quran);
+      o.addons = o.addons || {}; o.ram = Object.assign({ days: {}, setup: {}, end: {}, khatma: 1 }, o.ram);
+      o.ideas = (o.ideas || []).map(x => x.id ? x : Object.assign({ id: uid(), tag: 'idea' }, x));   // أفكار قديمة بدون معرّف
+      return o;
+    }
+  } catch (e) {}
   return blank();
 }
 let saveT;
@@ -88,24 +105,44 @@ const isRest = n => n <= 56 && n % 7 === 0;
 const weekOf = n => Math.min(9, Math.ceil(n / 7));
 const hijri = (d, short) => { try { return new Intl.DateTimeFormat('ar-u-ca-islamic-umalqura-nu-latn', short ? { day: 'numeric', month: 'long' } : { day: 'numeric', month: 'long', year: 'numeric' }).format(d); } catch (e) { return ''; } };
 const greg = d => d.toLocaleDateString('ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long' });
-let LIC = false;                       // يُحسب عند التشغيل من التوقيع أو من Google Play — لا يُقرأ من التخزين
+let LIC = false, RAM = false;   // RAM = رحلة رمضان مفتوحة                       // يُحسب عند التشغيل من التوقيع أو من Google Play — لا يُقرأ من التخزين
 const licensed = () => LIC;
 
 /* ===== التجربة المجانية: ٧ أيام من أول تشغيل، مرة واحدة لكل جهاز ===== */
 const TRIAL_DAYS = 7, TKEY = 'midad.t';
 const trial = { first: 0, expired: false };
-function idb(op, val) {
+function idb(op, val, key = 't') {
   return new Promise(res => {
     try {
       const r = indexedDB.open('midad', 1);
       r.onupgradeneeded = () => r.result.createObjectStore('kv');
       r.onsuccess = () => { const tx = r.result.transaction('kv', op ? 'readwrite' : 'readonly'), st = tx.objectStore('kv');
-        const q = op ? st.put(val, 't') : st.get('t'); q.onsuccess = () => res(q.result); q.onerror = () => res(null); };
+        const q = op ? st.put(val, key) : st.get(key); q.onsuccess = () => res(q.result); q.onerror = () => res(null); };
       r.onerror = () => res(null);
     } catch (e) { res(null); }
   });
 }
-async function initTrial() {
+/* بصمة الجهاز: من خصائص ثابتة في الجهاز نفسه (الشاشة، المعالج، الذاكرة، كارت الشاشة، الموديل، المنطقة الزمنية)
+   — مش من التخزين، فمسح التطبيق وتنزيله تاني ما يغيّرهاش. بتتبعت للسيرفر كـ hash بس، من غير أي بيانات شخصية. */
+let FP = '';
+async function fingerprint() {
+  if (FP) return FP;
+  const p = [];
+  try { const sw = [screen.width, screen.height].sort((a, b) => a - b); p.push(sw.join('x'), devicePixelRatio, screen.colorDepth); } catch (e) {}
+  p.push(navigator.hardwareConcurrency || 0, navigator.deviceMemory || 0, navigator.maxTouchPoints || 0, navigator.platform || '');
+  try { p.push(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch (e) {}
+  try { const gl = document.createElement('canvas').getContext('webgl'); const ext = gl && gl.getExtension('WEBGL_debug_renderer_info'); if (ext) p.push(gl.getParameter(ext.UNMASKED_VENDOR_WEBGL), gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)); } catch (e) {}
+  try { if (navigator.userAgentData?.getHighEntropyValues) { const h = await navigator.userAgentData.getHighEntropyValues(['model', 'platform', 'platformVersion']); p.push(h.platform, h.model, String(h.platformVersion || '').split('.')[0]); } else { const m = navigator.userAgent.match(/\(([^)]+)\)/); p.push(m ? m[1].replace(/[\d_.]+/g, '') : ''); } } catch (e) {}
+  try { const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('midad-fp|' + p.join('|'))); FP = [...new Uint8Array(d)].slice(0, 16).map(b => b.toString(16).padStart(2, '0')).join(''); } catch (e) { FP = ''; }
+  return FP;
+}
+async function api(body, ms = 8000) {
+  if (!CFG.ACTIVATE_URL || !navigator.onLine) throw new Error('offline');
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), ms);
+  try { const r = await fetch(CFG.ACTIVATE_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), signal: ctl.signal }); return await r.json(); }
+  finally { clearTimeout(tm); }
+}
+async function initTrial(wait) {
   const now = Date.now();
   let a = null; try { a = JSON.parse(localStorage.getItem(TKEY)); } catch (e) {}
   const b = await idb(false);
@@ -113,12 +150,27 @@ async function initTrial() {
   // أقدم بداية وأحدث آخر ظهور من أي مكان محفوظ — مسح مكان واحد ما يرجّعش التجربة
   const f = recs.length ? Math.min(...recs.map(x => x.f)) : now;
   const l = recs.length ? Math.max(...recs.map(x => x.l || x.f)) : now;
+  const srv = recs.some(x => x.s);                      // السيرفر سجّل الجهاز ده قبل كده
   const clockBack = now < l - 36 * 3600e3;             // تاريخ الجهاز اترجع لورا
-  const rec = { f, l: Math.max(l, now) };
+  await putTrial({ f, l: Math.max(l, now), s: srv ? 1 : 0 }, clockBack);
+  // السيرفر بيفتكر أول تشغيل لكل جهاز (بالبصمة) — فمسح التطبيق وتنزيله تاني ما يرجّعش التجربة.
+  // بيشتغل في الخلفية عشان التطبيق يفتح على طول.
+  if (LIC) return;
+  const chk = (async () => {
+    let r = null, off = false;
+    try { r = await api({ act: 'trial', fp: await fingerprint(), first: f }, 8000); } catch (e) { off = true; }
+    const was = trial.expired;
+    if (r && r.ok && r.f > 0) await putTrial({ f: Math.min(f, r.f), l: Math.max(l, now), s: 1 }, clockBack);
+    else if (off && !srv && now - f > 3 * DAY) { trial.needNet = true; trial.expired = true; }   // لازم يتسجّل على السيرفر مرة (أول ٣ أيام مسموحة من غير نت)
+    if (trial.expired !== was && !LIC) rerender();
+  })();
+  if (wait) await chk;
+}
+async function putTrial(rec, clockBack) {
   try { localStorage.setItem(TKEY, JSON.stringify(rec)); } catch (e) {}
   await idb(true, rec);
-  trial.first = f;
-  trial.expired = clockBack || now - f >= TRIAL_DAYS * DAY;
+  trial.first = rec.f; trial.needNet = false;
+  trial.expired = clockBack || Date.now() - rec.f >= TRIAL_DAYS * DAY;
 }
 const trialLeft = () => Math.max(1, TRIAL_DAYS - Math.floor((Date.now() - trial.first) / DAY));
 function locked(kind, n) {
@@ -187,7 +239,7 @@ const HI = {
   tilawa: _s('<path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5z"/><path d="M12 6v14"/>'),
   sport: _s('<circle cx="14" cy="4.5" r="2"/><path d="m7 21 3-6 3 2v4M6 12l3-4 4 1 2 3 3 1M10 15l1-4"/>'),
   read: _s('<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>'),
-  custom: _s('<path d="m12 3 1.8 4.6L18 6l-1.6 4.2L21 12l-4.6 1.8L18 18l-4.2-1.6L12 21l-1.8-4.6L6 18l1.6-4.2L3 12l4.6-1.8L6 6l4.2 1.6z"/>')
+  custom: _s('<circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/>')
 };
 
 /* ============ مكوّنات ============ */
@@ -268,7 +320,8 @@ V.habits = () => {
 const LEVELS = [[0, 'بداية الطريق'], [250, 'ثابت الخطى'], [700, 'صاحب العزم'], [1400, 'أهل الأثر'], [2400, 'من أهل الثبات'], [3800, 'مداد الذهب']];
 function dayPoints(n) {
   const d = S.days['d' + n]; if (!d) return 0; let pt = 0;
-  if (d.niyya?.trim()) pt += 5;
+  if (d.niyya?.trim() || (d.nf && Object.values(d.nf).some(Boolean))) pt += 5;
+  if (d.qp > 0) pt += Math.min(20, d.qp * 2);          // ورد القرآن: ٢ لكل صفحة (حد أقصى ٢٠)
   M.periods.forEach(p => { const x = d.p?.[p.k]; if (x?.m && x.d) pt += 10; (x?.x || []).forEach(t => { if (t.t && t.d) pt += 4; }); });
   (d.x || []).forEach(t => { if (t.t && t.d) pt += 4; });
   if (d.t) pt += Object.entries(d.t).filter(([k, v]) => k !== 'other' && v === true).length * 3;
@@ -334,6 +387,7 @@ V.rewards = () => {
   <section class="card"><h3 class="h3">كيف تجمع قطرات المداد؟</h3><ul class="list small muted">
     <li>نية اليوم: ٥ • أهم مهمة في فترة صلاة: ١٠ • أي مهمة أخرى: ٤</li><li>كل علامة متابعة (صلاة، أذكار، قرآن، عادة): ٣</li>
     <li>زاد العلم / أثر يبقى / انتصار اليوم: ٤ لكل واحدة • إتمام صفحة اليوم: ٢٠</li><li>خطة أسبوع: ١٥ • خطة أو وقفة شهر: ٣٠ • وقفة الختام: ٥٠</li></ul></section>
+  <button class="btn ghost wide" data-act="sharecard">📸 شارك تقدّمك كصورة</button>
   <p class="foot">«وفي ذلك فليتنافس المتنافسون»</p>`;
 };
 
@@ -492,14 +546,16 @@ V.day = (n, isToday) => {
   const habits = groups.flatMap(g => g.items);
   const hdone = habits.filter(it => get(`${P}.t.${it[0]}`)).length;
   const hab = it => `<button class="hab ${get(`${P}.t.${it[0]}`) ? 'on' : ''}" data-toggle="${P}.t.${it[0]}"><i><b class="hic">${HI[it[0]] || HI.custom}</b>${I.check}</i><span>${esc(it[1])}</span></button>`;
-  return `${top}${isToday ? banners(n) : ''}
+  return `${top}${isToday ? banners(n) : ''}${isToday && [8, 9].includes(hijriParts().m) ? ramCard() : ''}
   ${realToday ? nowCard(t) : ''}
   ${n === 57 ? `<p class="note">الأيام الأربعة الأخيرة… أتمّها كما بدأتها.</p>` : ''}
   <section class="card niy">
     <div class="niyh"><span>${I.drop}</span><b>نيتي في أعمال اليوم</b><button class="lnk" data-act="bank" data-target="${P}.niyya">بنك النيات</button></div>
-    <textarea data-bind="${P}.niyya" rows="1" placeholder="مثل: طلب رضا الله، نفع الناس، إعفاف النفس.">${esc(niyya || '')}</textarea>
+    ${S.niy.fixed.length ? `<div class="nfix"><small>نياتي الثابتة — المسها لما تستحضرها <a class="lnk" href="#/niyyat">تعديل</a></small><div class="chips">${S.niy.fixed.map(x => `<button class="chip nf ${get(`${P}.nf.${x.id}`) ? 'on' : ''}" data-toggle="${P}.nf.${x.id}"><i>${I.check}</i>${esc(x.t)}</button>`).join('')}</div></div>` : `<a class="nfadd" href="#/niyyat">${I.plus} ثبّت نياتك اليومية مرة واحدة، وتظهر لك هنا كل يوم</a>`}
+    <textarea data-bind="${P}.niyya" rows="2" placeholder="نية خاصة باليوم… مثل: طلب رضا الله، نفع الناس، إعفاف النفس.">${esc(niyya || '')}</textarea>
     <input class="ln slim" data-bind="${P}.closer" value="${v(P + '.closer')}" placeholder="هذا اليوم يقرّبني من… (الانضباط، حفظ القرآن…)">
   </section>
+  ${quranCard(n)}
   <h2 class="sec">يومك على مواقيت الصلاة</h2>
   <div class="timeline">${tl}
     <section class="tl any"><div class="tlt"><b>—</b></div><div class="tlb"><div class="ph"><b>في أي وقت</b></div>${(get(P + '.x') || []).map((_, i) => task(`${P}.x.${i}`)).join('')}<button class="addt" data-add="${P}.x">${I.plus} أضف مهمة</button></div></section>
@@ -517,6 +573,38 @@ V.day = (n, isToday) => {
   <p class="foot">${M.dayFooter}</p>
   <button class="fab" data-act="quickadd" data-n="${n}" data-cur="${cur || 'any'}" aria-label="أضف مهمة">${I.plus}</button>`;
 };
+/* ============ ورد القرآن: هدف صفحات للرحلة كلها + عدّاد يومي ============ */
+const QGOALS = [[604, 'ختمة كاملة', 'حوالي ١٠ صفحات يوميًا'], [302, 'نصف ختمة', 'حوالي ٥ صفحات يوميًا'], [120, 'ورد خفيف', 'صفحتان يوميًا'], [60, 'صفحة كل يوم', 'بداية ثابتة']];
+function quranRead(upTo = 60) { let s = 0; for (let n = 1; n <= upTo; n++) s += +(S.days['d' + n]?.qp || 0); return s; }
+function quranCard(n) {
+  const g = S.quran.goal;
+  if (!g) return `<button class="card qset" data-act="qset">${HI.tilawa}<span><b>ورد القرآن في الرحلة</b><small>حدّد هدفك (ختمة؟ نصف ختمة؟) وتابع صفحاتك يوم بيوم</small></span>${I.next}</button>`;
+  const today = +(get(`days.d${n}.qp`) || 0), before = quranRead(n - 1), tot = before + today;
+  const left = Math.max(0, g - before), need = Math.ceil(left / Math.max(1, 61 - n));
+  const pct = Math.min(100, Math.round(tot / g * 100));
+  return `<section class="card quran"><div class="qh"><b>وردي من القرآن</b><button class="lnk" data-act="qset">الهدف: ${g} صفحة</button></div>
+    <div class="qrow"><button class="qb" data-act="qp" data-n="${n}" data-d="-1" aria-label="أقل">−</button>
+      <div class="qn"><b>${today}</b><small>صفحة اليوم</small></div>
+      <button class="qb" data-act="qp" data-n="${n}" data-d="1" dir="ltr">+1</button><button class="qb" data-act="qp" data-n="${n}" data-d="5" dir="ltr">+5</button></div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <small class="muted">${tot >= g ? 'أتممت هدفك — الحمد لله الذي بنعمته تتم الصالحات 🤍' : `قرأت ${tot} من ${g} • ${today >= need ? 'أتممت ورد اليوم ✓' : `وردك اليوم ≈ ${need} صفحة عشان توصل لهدفك`}`}</small></section>`;
+}
+function quranSheet() {
+  const sh = $('#sheet');
+  sh.innerHTML = `<div class="sheetin"><div class="grab"></div><h3 class="h3">هدفك من القرآن في الـ٦٠ يومًا</h3>
+    <div class="qgoals">${QGOALS.map(q => `<button class="qg ${S.quran.goal === q[0] ? 'on' : ''}" data-qg="${q[0]}"><b>${q[1]}</b><small>${q[0]} صفحة • ${q[2]}</small></button>`).join('')}</div>
+    <p class="sh-t">أو عدد صفحات من اختيارك</p><input class="ln big" id="qgC" type="number" inputmode="numeric" min="1" max="6040" placeholder="مثلًا: 200" dir="ltr">
+    <button class="btn wide" id="qgGo">احفظ الهدف</button>
+    ${S.quran.goal ? '<button class="lnk" id="qgOff">إخفاء ورد القرآن من صفحة اليوم</button>' : ''}</div>`;
+  sh.classList.add('open');
+  const setG = g => { S.quran.goal = g; save(true); sh.classList.remove('open'); rerender(); toast(g ? 'بالتوفيق في وردك' : 'اتشال ورد القرآن'); };
+  sh.onclick = e => {
+    const b = e.target.closest('[data-qg]'); if (b) return setG(+b.dataset.qg);
+    if (e.target.id === 'qgGo') { const v2 = Math.round(+$('#qgC').value); return v2 > 0 ? setG(Math.min(6040, v2)) : $('#qgC').focus(); }
+    if (e.target.id === 'qgOff') return setG(0);
+    if (e.target === sh) sh.classList.remove('open');
+  };
+}
 function doneBtn(n) {
   const done = S.days['d' + n]?.done;
   return `<button class="btn wide ${done ? 'done' : ''}" data-act="done" data-n="${n}">${done ? I.check + ' أتممت صفحة اليوم' : 'أتممت صفحة اليوم ✓'}</button>`;
@@ -651,6 +739,7 @@ V.journey = () => {
   const weekRow = w => `<div class="wrow"><a class="wl ${locked('week', w) ? 'lk' : ''}" href="#/week/${w}"><b>الأسبوع ${w}</b><small>${hasAny(S.weeks['w' + w]) ? 'الخطة ✓' : 'خطة الأسبوع'}</small></a><div class="dts">${[1, 2, 3, 4, 5, 6, 7].map(i => dot((w - 1) * 7 + i)).join('')}</div></div>`;
   const link = (href, t, s, lk) => `<a class="jl ${lk ? 'lk' : ''}" href="#/${href}"><span><b>${t}</b>${s ? `<small>${s}</small>` : ''}</span>${lk ? I.lock : I.next}</a>`;
   return `${head('رحلتي', S.profile.start ? 'بدأت ' + greg(startDate()) : '')}
+  ${ramCard()}
   <section class="card ring">
     <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="rb"/><circle cx="60" cy="60" r="52" class="rf" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - dc / 60)}"/></svg>
     <div class="rt"><b>${dc}</b><span>من ٦٠</span></div>
@@ -669,16 +758,213 @@ V.journey = () => {
 };
 
 // ---------- بنك النيات ----------
-V.niyyat = () => `${head('بنك النيات', 'قد يكون العمل عاديًا… لكن النية الصالحة تمنحه معنى آخر')}
+/* النيات: نياتي الثابتة (تظهر في صفحة كل يوم) + نياتي المحفوظة + البنك.
+   أي نية (من البنك أو من كتابتك) تلمسها يطلع لك: أضفها لليوم / ثبّتها كل يوم / احفظها / عدّلها. */
+const MAX_FIXED = 8;
+const isFixed = t => S.niy.fixed.some(x => x.t === t), isMine = t => S.niy.mine.some(x => x.t === t);
+function nfDays(id) { let c = 0; for (let n = 1; n <= 60; n++) if (S.days['d' + n]?.nf?.[id]) c++; return c; }
+V.niyyat = () => {
+  const fx = S.niy.fixed, mine = S.niy.mine;
+  const chip = (t, extra = '') => `<button class="chip ${isFixed(t) ? 'fx' : ''} ${extra}" data-act="niy" data-t="${esc(t)}">${isFixed(t) ? '📌 ' : ''}${esc(t)}</button>`;
+  return `${head('النيات', 'قد يكون العمل عاديًا… لكن النية الصالحة تمنحه معنى آخر')}
   <div class="hadith sm"><p>${M.niyya.hadith}</p><cite>${M.niyya.src}</cite></div>
-  <p class="pr muted">اختر ما يناسب عملك، واستحضر نيتك قبل أن تبدأ. المس أي نية لتضيفها إلى نية اليوم.</p>
-  ${M.bank.map((c, ci) => `<section class="card bank"><h3 class="h3">${c.t}</h3>${c.p ? `<p class="muted small">${c.p}</p>` : ''}<div class="chips">${c.i.map((x, xi) => `<button class="chip" data-act="addniyya" data-c="${ci}" data-x="${xi}">${x}</button>`).join('')}</div>${c.n ? `<p class="muted small">${c.n}</p>` : ''}</section>`).join('')}
+  <section class="card niyfix"><h3 class="h3">📌 نياتي الثابتة <span class="muted small">(${fx.length}/${MAX_FIXED})</span></h3>
+    <p class="muted small">نيات تعيش بيها كل يوم. بتظهر في صفحة اليوم، وتستحضرها بلمسة.</p>
+    ${fx.length ? fx.map((x, i) => `<div class="hrow nrow"><input class="ln" data-bind="niy.fixed.${i}.t" value="${esc(x.t)}" maxlength="90"><span class="hcount">${nfDays(x.id)} يوم</span>
+      <button class="ib sm" data-act="niyup" data-i="${i}" aria-label="لفوق" ${i ? '' : 'disabled'}>${I.back}</button><button class="ib sm" data-act="niydel" data-k="fixed" data-i="${i}" aria-label="حذف">${I.x}</button></div>`).join('') : '<p class="empty sm">لسه ما ثبّتش نيات. اختار من تحت أو اكتب نيتك.</p>'}
+    <button class="btn ghost wide" data-act="niynew" data-k="fixed">${I.plus} نية ثابتة جديدة</button></section>
+  <section class="card"><h3 class="h3">✍️ نياتي المحفوظة</h3><p class="muted small">نيات كتبتها بنفسك أو حفظتها من البنك، ترجع لها وقت ما تحب.</p>
+    ${mine.length ? `<div class="chips">${mine.map(x => chip(x.t, 'mine')).join('')}</div>` : '<p class="empty sm">لا توجد نيات محفوظة بعد.</p>'}
+    <button class="btn ghost wide" data-act="niynew" data-k="mine">${I.plus} اكتب نية جديدة</button></section>
+  <input class="ln search" id="niyQ" placeholder="🔍 دوّر في بنك النيات… (مذاكرة، شغل، أهل…)" autocomplete="off">
+  <p class="pr muted small">المس أي نية: تضيفها لنية اليوم، أو تثبّتها كل يوم، أو تحفظها.</p>
+  ${M.bank.map(c => `<section class="card bank"><h3 class="h3">${c.t}</h3>${c.p ? `<p class="muted small">${c.p}</p>` : ''}<div class="chips">${c.i.map(x => chip(x)).join('')}</div>${c.n ? `<p class="muted small">${c.n}</p>` : ''}</section>`).join('')}
   <div class="qcard"><p>تذكّر</p><p><b>${M.bankNote}</b></p></div>`;
+};
+function niyAction(t) {
+  const sh = $('#sheet'), fx = isFixed(t), mn = isMine(t);
+  sh.innerHTML = `<div class="sheetin"><div class="grab"></div><p class="niyq">«${esc(t)}»</p>
+    <button class="act" data-na="today">${I.plus}<span><b>أضفها لنية اليوم</b><small>اليوم ${todayN()}</small></span></button>
+    <button class="act" data-na="fix">${fx ? I.x : I.pin}<span><b>${fx ? 'شيلها من نياتي الثابتة' : 'اجعلها نية ثابتة كل يوم'}</b><small>${fx ? 'مش هتظهر في صفحات الأيام الجاية' : 'تظهر في صفحة كل يوم وتستحضرها بلمسة'}</small></span></button>
+    <button class="act" data-na="mine">${mn ? I.x : I.star}<span><b>${mn ? 'شيلها من نياتي المحفوظة' : 'احفظها في نياتي'}</b></span></button>
+    ${fx || mn ? `<button class="act" data-na="edit">${HI.custom}<span><b>عدّل صياغتها</b></span></button>` : ''}
+    <button class="btn ghost wide" data-close>رجوع</button></div>`;
+  sh.classList.add('open');
+  sh.onclick = e => {
+    const b = e.target.closest('[data-na]');
+    if (b) {
+      const k = b.dataset.na; sh.classList.remove('open');
+      if (k === 'today') { addNiyya(t); toast('أُضيفت إلى نية اليوم'); }
+      if (k === 'fix') { if (fx) S.niy.fixed = S.niy.fixed.filter(x => x.t !== t); else if (!pushNiy('fixed', t)) return; save(true); toast(fx ? 'اتشالت من الثابتة' : 'ثبّتناها — هتلاقيها في صفحة كل يوم 📌'); }
+      if (k === 'mine') { if (mn) S.niy.mine = S.niy.mine.filter(x => x.t !== t); else pushNiy('mine', t); save(true); toast(mn ? 'اتشالت' : 'اتحفظت في نياتي'); }
+      if (k === 'edit') return setTimeout(() => niyEditor(fx ? 'fixed' : 'mine', t), 200);
+      rerender(); return;
+    }
+    if (e.target === sh || e.target.closest('[data-close]')) sh.classList.remove('open');
+  };
+}
+function pushNiy(k, t) {
+  t = String(t || '').replace(/\s+/g, ' ').trim().slice(0, 90); if (!t) return false;
+  if (k === 'fixed' && S.niy.fixed.length >= MAX_FIXED) { toast(`الحد ${MAX_FIXED} نيات ثابتة — شيل واحدة الأول`); return false; }
+  if (S.niy[k].some(x => x.t === t)) return true;
+  S.niy[k].push({ id: uid(), t }); return true;
+}
+function niyEditor(k, old) {
+  const sh = $('#sheet');
+  sh.innerHTML = `<div class="sheetin"><div class="grab"></div><h3 class="h3">${old ? 'عدّل النية' : k === 'fixed' ? 'نية ثابتة جديدة' : 'نية جديدة'}</h3>
+    <textarea class="ln big" id="nyT" rows="3" maxlength="90" placeholder="مثلًا: أذاكر لأنفع أمتي وأبرّ والديّ">${esc(old || '')}</textarea>
+    ${old ? '' : `<label class="chk"><input type="checkbox" id="nyF" ${k === 'fixed' ? 'checked' : ''}> تظهر في صفحة كل يوم (نية ثابتة)</label>`}
+    <button class="btn wide" id="nyGo">احفظ</button></div>`;
+  sh.classList.add('open'); setTimeout(() => $('#nyT').focus(), 250);
+  sh.onclick = e => {
+    if (e.target.id === 'nyGo') {
+      const t = $('#nyT').value.replace(/\s+/g, ' ').trim().slice(0, 90); if (!t) return $('#nyT').focus();
+      if (old) ['fixed', 'mine'].forEach(kk => S.niy[kk].forEach(x => { if (x.t === old) x.t = t; }));
+      else if (!pushNiy($('#nyF').checked ? 'fixed' : 'mine', t)) return;
+      save(true); sh.classList.remove('open'); rerender(); toast('اتحفظت النية'); return;
+    }
+    if (e.target === sh) sh.classList.remove('open');
+  };
+}
 
 // ---------- الأفكار ----------
-V.ideas = () => `${head('أفكار', 'فرّغ الدوشة اللي في دماغك هنا')}
-  <section class="card"><textarea id="newIdea" rows="3" placeholder="اكتب فكرة، خاطرة، أو شيئًا لا تريد أن تنساه…"></textarea><button class="btn wide" data-act="addidea">احفظ الفكرة</button></section>
-  ${S.ideas.length ? S.ideas.map((x, i) => `<section class="card idea"><p>${esc(x.t).replace(/\n/g, '<br>')}</p><div><small>${new Date(x.at).toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'long' })}</small><button class="ib sm" data-act="delidea" data-i="${i}">${I.x}</button></div></section>`).join('') : '<p class="empty">لا توجد أفكار بعد.</p>'}`;
+const ITAGS = [['idea', 'فكرة', '💡'], ['proj', 'مشروع', '🚀'], ['khatra', 'خاطرة', '🌿'], ['ilm', 'فائدة', '📚'], ['dua', 'دعاء', '🤲'], ['later', 'لاحقًا', '⏳']];
+const itag = k => ITAGS.find(x => x[0] === k) || ITAGS[0];
+let ideaFilter = 'all';
+const ideaDate = ts => new Date(ts).toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'long' });
+V.ideas = () => {
+  const all = S.ideas.slice().sort((a, b) => (b.pin ? 1 : 0) - (a.pin ? 1 : 0) || (b.up || b.at) - (a.up || a.at));
+  const list = ideaFilter === 'all' ? all : ideaFilter === 'pin' ? all.filter(x => x.pin) : all.filter(x => (x.tag || 'idea') === ideaFilter);
+  const cnt = k => S.ideas.filter(x => (x.tag || 'idea') === k).length;
+  const tabs = [['all', 'الكل', S.ideas.length], ['pin', '📌 المثبّتة', S.ideas.filter(x => x.pin).length], ...ITAGS.map(t => [t[0], t[2] + ' ' + t[1], cnt(t[0])])].filter(t => t[0] === 'all' || t[2]);
+  return `${head('أفكار', 'فرّغ الدوشة اللي في دماغك هنا')}
+  <section class="card compose"><textarea id="newIdea" rows="2" placeholder="اكتب فكرة، خاطرة، أو شيئًا لا تريد أن تنساه…"></textarea>
+    <div class="chips tagpick" id="newTag">${ITAGS.map((t, i) => `<button class="chip ${i ? '' : 'on'}" data-tg="${t[0]}">${t[2]} ${t[1]}</button>`).join('')}</div>
+    <button class="btn wide" data-act="addidea">احفظ الفكرة</button></section>
+  ${S.ideas.length ? `<input class="ln search" id="ideaQ" placeholder="🔍 دوّر في أفكارك…" autocomplete="off">
+  <div class="hscroll ftabs">${tabs.map(t => `<button class="chip ${ideaFilter === t[0] ? 'on' : ''}" data-act="ifilter" data-f="${t[0]}">${t[1]} <small>${t[2]}</small></button>`).join('')}</div>
+  <div class="ideas">${list.map(x => { const tg = itag(x.tag); return `<button class="idea ig-${tg[0]} ${x.pin ? 'pinned' : ''}" data-act="editidea" data-id="${x.id}">
+    <span class="itag">${tg[2]} ${tg[1]}${x.pin ? ' • 📌' : ''}</span><p>${esc(x.t).replace(/\n/g, '<br>')}</p><small>${ideaDate(x.up || x.at)}${x.up ? ' • عُدّلت' : ''}</small></button>`; }).join('') || '<p class="empty">مفيش أفكار في القسم ده.</p>'}</div>
+  <p class="muted small center">المس أي فكرة عشان تعدّلها أو تثبّتها أو تحذفها.</p>` : '<p class="empty">لا توجد أفكار بعد. أول فكرة تكتبها هتظهر هنا.</p>'}`;
+};
+function ideaEditor(id) {
+  const x = S.ideas.find(i => i.id === id); if (!x) return;
+  let tag = x.tag || 'idea', pin = !!x.pin;
+  const sh = $('#sheet');
+  sh.innerHTML = `<div class="sheetin"><div class="grab"></div><h3 class="h3">عدّل الفكرة</h3>
+    <textarea class="ln big" id="ieT" rows="6">${esc(x.t)}</textarea>
+    <div class="chips tagpick" id="ieTag">${ITAGS.map(t => `<button class="chip ${t[0] === tag ? 'on' : ''}" data-tg="${t[0]}">${t[2]} ${t[1]}</button>`).join('')}</div>
+    <button class="chip ${pin ? 'on' : ''}" id="iePin">📌 ثبّتها فوق</button>
+    <p class="muted small">اتكتبت ${ideaDate(x.at)}${x.up ? ` • آخر تعديل ${ideaDate(x.up)}` : ''}</p>
+    <button class="btn wide" id="ieGo">احفظ التعديل</button>
+    <div class="row2"><button class="btn ghost" id="ieCopy">انسخ</button><button class="btn ghost danger" id="ieDel">احذف</button></div></div>`;
+  sh.classList.add('open');
+  const ta = $('#ieT'); grow(ta);
+  ta.oninput = () => grow(ta);
+  sh.onclick = async e => {
+    const tg = e.target.closest('[data-tg]');
+    if (tg) { tag = tg.dataset.tg; $('#ieTag').querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === tg)); return; }
+    if (e.target.id === 'iePin') { pin = !pin; e.target.classList.toggle('on', pin); return; }
+    if (e.target.id === 'ieGo') {
+      const t = ta.value.trim(); if (!t) return ta.focus();
+      if (t !== x.t) x.up = Date.now();
+      Object.assign(x, { t, tag, pin }); save(true); sh.classList.remove('open'); rerender(); toast('اتحفظ التعديل'); return;
+    }
+    if (e.target.id === 'ieCopy') { try { await navigator.clipboard.writeText(ta.value); toast('اتنسخت'); } catch (er) { toast('مقدرناش ننسخ'); } return; }
+    if (e.target.id === 'ieDel') { if (confirm('حذف الفكرة؟')) { S.ideas = S.ideas.filter(i => i.id !== id); save(true); sh.classList.remove('open'); rerender(); } return; }
+    if (e.target === sh) sh.classList.remove('open');
+  };
+}
+
+// ---------- رحلة رمضان (إضافة مدفوعة) ----------
+const RM = () => M.ramadan;
+function hijriParts(d = new Date()) {
+  try { const f = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric' }).formatToParts(d);
+    return { m: +f.find(x => x.type === 'month').value, d: +f.find(x => x.type === 'day').value }; } catch (e) { return { m: 0, d: 0 }; }
+}
+const inRamadan = () => hijriParts().m === 9;
+const ramDone = n => !!S.ram.days['d' + n]?.done;
+const ramCount = () => { let c = 0; for (let n = 1; n <= 30; n++) if (ramDone(n)) c++; return c; };
+// اليوم الحالي: في رمضان = اليوم الهجري، وخارجه = أول يوم ما خلّصتوش
+const ramToday = () => inRamadan() ? Math.min(30, hijriParts().d) : Math.min(30, (() => { for (let n = 1; n <= 30; n++) if (!ramDone(n)) return n; return 30; })());
+const ramLocked = n => !RAM && n > CFG.RAM_FREE;
+const ramPhase = n => RM().phases.find(p => n >= p[0] && n <= p[1]);
+const ramPages = () => { let s = 0; for (let n = 1; n <= 30; n++) s += +(S.ram.days['d' + n]?.qp || 0); return s; };
+const ramTrackCount = k => { let c = 0; for (let n = 1; n <= 30; n++) if (S.ram.days['d' + n]?.t?.[k]) c++; return c; };
+const ramPrice = () => PLAY.on ? '' : IN_EG ? `${CFG.PRICE_RAM} ج` : `$${CFG.PRICE_RAM_USD}`;
+function ramPay(compact) {
+  const msg = 'السلام عليكم، عايز أشتري رحلة رمضان في تطبيق مداد 🌙';
+  return `<section class="card pay ram-pay"><div class="lockic">${I.lock}</div>
+    <h2>${compact ? 'كمّل رحلة رمضان' : 'افتح رحلة رمضان كاملة'}</h2>
+    <p>أول ${CFG.RAM_FREE} أيام مجانًا. افتح الـ٣٠ يومًا كاملة: وقفة وعمل لكل يوم، متابعة الصيام والتراويح والقيام، ختمتك يوم بيوم، وليالي العشر الأواخر.</p>
+    ${PLAY.on ? `<button class="btn wide" data-act="buyram">اشترِ رحلة رمضان</button>` : `<div class="price"><b>${ramPrice()}</b><span>مرة واحدة • ترجع لها كل رمضان</span></div>
+    <a class="btn wide wa" href="https://wa.me/${CFG.WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${I.wa} اشترِ عبر واتساب</a>
+    <a class="lnk" href="#/unlock">عندك كود رحلة رمضان؟ فعّله من هنا</a>`}</section>`;
+}
+V.ramadan = arg => {
+  const back = S.onboarded ? 'journey' : '';
+  if (arg === 'end') return ramEnd();
+  if (arg && +arg >= 1) return ramDay(Math.min(30, +arg));
+  const dc = ramCount(), goal = S.ram.khatma * 604, pg = ramPages(), cur = ramToday();
+  const dot = n => `<a href="#/ramadan/${n}" class="rd ${ramDone(n) ? 'done' : ''} ${n === cur ? 'cur' : ''} ${ramLocked(n) ? 'lk' : ''} ${n > 20 && n % 2 ? 'odd' : ''}">${n}</a>`;
+  return `${head('رحلة رمضان 🌙', inRamadan() ? `اليوم ${cur} من رمضان • ${hijri(new Date(), true)}` : '٣٠ يومًا تخرج منها بقلب جديد', back)}
+  <section class="card ram-hero"><p class="aya">﴿${RM().aya}﴾</p><cite>${RM().ayaSrc}</cite>
+    <div class="rstats"><div><b>${dc}</b><span>يوم من ٣٠</span></div><div><b>${pg}</b><span>صفحة قرآن</span></div><div><b>${ramTrackCount('fast')}</b><span>يوم صيام</span></div><div><b>${ramTrackCount('qiyam') + ramTrackCount('taraweeh')}</b><span>قيام وتراويح</span></div></div>
+    <a class="btn wide gold" href="#/ramadan/${cur}">${dc ? 'كمّل' : 'ابدأ'} — اليوم ${cur}</a></section>
+  <section class="card"><h3 class="h3">نيتي وأهدافي في رمضان</h3>
+    ${fld('ram.setup.niyya', 'نيتي في هذا الشهر', 'مثل: أن أخرج من رمضان أقرب إلى الله، وأثبت على الصلاة.')}
+    <div class="fld"><span class="fl">ختماتي في رمضان</span><div class="seg in">${[1, 2, 3].map(k => `<button class="${S.ram.khatma === k ? 'on' : ''}" data-act="ramk" data-k="${k}">${k === 1 ? 'ختمة' : k === 2 ? 'ختمتان' : '٣ ختمات'}</button>`).join('')}</div>
+      <div class="bar"><i style="width:${Math.min(100, Math.round(pg / goal * 100))}%"></i></div><small class="muted">${pg} من ${goal} صفحة • حوالي ${Math.ceil(goal / 30)} صفحة يوميًا</small></div>
+    ${fld('ram.setup.leave', 'عادة أتركها في رمضان', 'مثل: السهر، كثرة الهاتف، الغيبة.')}
+    ${fld('ram.setup.duas', 'دعوات أريد أن أُلحّ بها', 'اكتب دعواتك… وارجع لها كل إفطار وفي ليالي العشر.', 3)}</section>
+  ${RM().phases.map(ph => `<h2 class="sec">${ph[2]} <small class="muted">${ph[3]}</small></h2><div class="card rgrid">${Array.from({ length: ph[1] - ph[0] + 1 }, (_, i) => dot(ph[0] + i)).join('')}</div>`).join('')}
+  <div class="card list0"><a class="jl ${ramLocked(30) ? 'lk' : ''}" href="#/ramadan/end"><span><b>ختام رمضان</b><small>ما الذي ستأخذه معك بعد الشهر؟</small></span>${ramLocked(30) ? I.lock : I.next}</a></div>
+  ${RAM ? '' : ramPay()}`;
+};
+function ramDay(n) {
+  const D = RM().days[n - 1], P = `ram.days.d${n}`, ph = ramPhase(n), odd = n > 20 && n % 2;
+  const h = head(`رمضان — اليوم ${n}`, `${ph[2]} • ${D[0]}`, 'ramadan');
+  const nav = `<div class="rnav">${n > 1 ? `<a class="btn ghost" href="#/ramadan/${n - 1}">${I.back} اليوم ${n - 1}</a>` : '<span></span>'}${n < 30 ? `<a class="btn ghost" href="#/ramadan/${n + 1}">اليوم ${n + 1} ${I.next}</a>` : `<a class="btn ghost" href="#/ramadan/end">الختام ${I.next}</a>`}</div>`;
+  if (ramLocked(n)) return h + ramPay(true) + nav;
+  const today = +(get(P + '.qp') || 0), goal = S.ram.khatma * 604, before = ramPages() - today, need = Math.max(0, Math.ceil((goal - before) / Math.max(1, 31 - n)));
+  return `${h}
+  <section class="card ram-theme"><small>${ph[2]}</small><h2>${D[0]}</h2><p>${D[1]}</p>
+    <button class="chip ${get(P + '.act') ? 'on' : ''}" data-toggle="${P}.act"><i>${I.check}</i>عمل اليوم: ${D[2]}</button></section>
+  ${odd ? `<section class="card qadr"><b>🌙 ليلة وترية — التمس ليلة القدر</b><p class="dua">«${RM().qadrDua}»</p><small>${RM().qadrSrc}</small></section>` : ''}
+  <h2 class="sec">متابعة اليوم</h2>
+  <div class="card"><div class="chips">${RM().track.map(t => `<button class="chip ${get(`${P}.t.${t[0]}`) ? 'on' : ''}" data-toggle="${P}.t.${t[0]}"><i>${I.check}</i>${t[1]}</button>`).join('')}</div></div>
+  <section class="card quran"><div class="qh"><b>وردي اليوم</b><span class="muted small">ختمتك: ${ramPages()} من ${goal}</span></div>
+    <div class="qrow"><button class="qb" data-act="rqp" data-n="${n}" data-d="-1">−</button><div class="qn"><b>${today}</b><small>صفحة</small></div>
+      <button class="qb" data-act="rqp" data-n="${n}" data-d="1" dir="ltr">+1</button><button class="qb" data-act="rqp" data-n="${n}" data-d="5" dir="ltr">+5</button><button class="qb" data-act="rqp" data-n="${n}" data-d="20" dir="ltr">+20</button></div>
+    <div class="bar"><i style="width:${Math.min(100, Math.round(ramPages() / goal * 100))}%"></i></div>
+    <small class="muted">${today >= need ? 'أتممت ورد اليوم ✓' : `وردك اليوم ≈ ${need} صفحة عشان تختم في موعدك`}</small></section>
+  <section class="card">
+    ${fld(P + '.niyya', 'نيتي اليوم', 'مثل: أصوم إيمانًا واحتسابًا، وأحفظ لساني.')}
+    ${fld(P + '.dua', 'دعائي عند الإفطار', 'ادعُ بما في قلبك… ﴿فَإِنِّي قَرِيبٌ﴾', 2)}
+    ${fld(P + '.best', 'أقرب لحظة لله في يومي', 'مثل: سجدة طويلة، آية أبكتني، صدقة خفية.')}</section>
+  <button class="btn wide ${ramDone(n) ? 'done' : ''}" data-act="ramdone" data-n="${n}">${ramDone(n) ? I.check + ' أتممت هذا اليوم' : 'أتممت يومي في رمضان ✓'}</button>
+  ${nav}`;
+}
+function ramEnd() {
+  const h = head('ختام رمضان', 'ما الذي ستأخذه معك؟', 'ramadan');
+  if (ramLocked(30)) return h + ramPay(true);
+  const E = 'ram.end';
+  return `${h}<section class="card ram-hero"><p class="aya">رب رمضان هو رب سائر الشهور</p>
+    <div class="rstats"><div><b>${ramCount()}</b><span>يوم أتممته</span></div><div><b>${ramPages()}</b><span>صفحة قرآن</span></div><div><b>${ramTrackCount('sadaqa')}</b><span>يوم صدقة</span></div><div><b>${ramTrackCount('qiyam')}</b><span>ليلة قيام</span></div></div></section>
+  <section class="card">
+    ${fld(E + '.changed', 'ما الذي تغيّر فيّ هذا الشهر؟', '', 2)}
+    ${fld(E + '.keep1', 'عادة سأستمر عليها بعد رمضان (١)', 'مثل: ورد يومي ولو صفحتين.')}
+    ${fld(E + '.keep2', 'عادة سأستمر عليها بعد رمضان (٢)', 'مثل: ركعتان قبل النوم.')}
+    ${fld(E + '.dua', 'دعاء الختام', 'اللهم تقبّل منا…', 2)}</section>
+  <section class="card pay"><h2>كمّل بعد رمضان</h2><p>أصعب شيء بعد رمضان هو الثبات. رحلة مِداد الـ٦٠ يومًا بتساعدك تحافظ على اللي بنيته، ويومك يفضل مترتّب على مواقيت الصلاة.</p>
+    ${LIC ? `<a class="btn wide" href="#/${S.onboarded ? 'today' : 'start/0'}">ابدأ رحلة الـ٦٠ يومًا</a>` : `<a class="btn wide" href="#/unlock">افتح رحلة الـ٦٠ يومًا</a>`}</section>`;
+}
+// كارت رمضان في صفحة الرحلة (وبيظهر في صفحة اليوم في شعبان ورمضان)
+function ramCard() {
+  const m = hijriParts().m;
+  const sub = m === 9 ? `اليوم ${ramToday()} من رمضان — افتح صفحة يومك` : m === 8 ? 'رمضان قرّب! جهّز نيتك وأهدافك من دلوقتي' : RAM ? `${ramCount()} من ٣٠ يومًا` : `جديد • أول ${CFG.RAM_FREE} أيام مجانًا`;
+  return `<a class="card ramcard" href="#/ramadan"><span class="moon">🌙</span><span><b>رحلة رمضان</b><small>${sub}</small></span>${I.next}</a>`;
+}
 
 // ---------- المزيد ----------
 V.more = () => `${head('المزيد', 'الإعدادات والحساب')}
@@ -703,7 +989,7 @@ V.more = () => `${head('المزيد', 'الإعدادات والحساب')}
 V.unlock = (_, q) => {
   const code = new URLSearchParams(q || '').get('c') || '';
   if (licensed()) return `${head('الرحلة الكاملة', '', 'more')}<section class="card center"><div class="lockic ok">${I.check}</div><h2 class="h">الرحلة الكاملة مفعّلة</h2><p class="pr">بارك الله لك في وقتك.</p><p class="muted small">${S.license.play ? 'مشتراة من Google Play على حسابك' : 'مفعّلة على هذا الجهاز'}</p><a class="btn" href="#/today">إلى صفحة اليوم</a></section>`;
-  const feats = `<ul class="feat"><li>${I.check} الـ٦٠ يومًا كاملة مرتبة على مواقيت الصلاة</li><li>${I.check} خطط الأسابيع والشهور، ووقفات المراجعة</li><li>${I.check} استراحة المحارب كل أسبوع</li><li>${I.check} وقفة الختام ورسالتك لنفسك بعد ٦٠ يومًا</li><li>${I.check} مرة واحدة، بدون اشتراك، وبدون إعلانات</li></ul>`;
+  const feats = `<ul class="feat"><li>${I.check} الـ٦٠ يومًا كاملة، يومك مترتّب على مواقيت الصلاة</li><li>${I.check} ورد القرآن: هدف ختمة وعدّاد يحسب لك وردك كل يوم</li><li>${I.check} نياتك الثابتة وبنك النيات: حوّل عاداتك لعبادات</li><li>${I.check} وقفات أسبوعية وشهرية، واستراحة المحارب</li><li>${I.check} أوسمة ومستويات، وصورة إنجاز تشاركها</li><li>${I.check} وقفة الختام ورسالتك لنفسك بعد ٦٠ يومًا</li><li>${I.check} ملكك مدى الحياة: مرة واحدة، بكل التحديثات، من غير اشتراك ولا إعلانات</li></ul>`;
   if (PLAY.on) return `${head('افتح الرحلة كاملة', '', 'more')}
   <section class="card pay big"><div class="mark sm">مِداد</div>${feats}
     <div class="price"><b>${PLAY.price || '…'}</b><span>دفعة واحدة عبر Google Play</span></div>
@@ -717,18 +1003,25 @@ V.unlock = (_, q) => {
     <p class="muted small center">${IN_EG ? 'ادفع بفودافون كاش أو إنستاباي، ويصلك كود التفعيل خلال دقائق.' : 'نرسل لك طريقة الدفع (PayPal أو تحويل)، ويصلك الكود خلال دقائق.'}</p>
   </section>
   <section class="card"><h3 class="h3">عندك كود تفعيل؟</h3>
-    <p class="muted small">الكود يفعّل التطبيق على جهاز واحد فقط، ويحتاج إنترنت مرة واحدة وقت التفعيل.</p>
+    <p class="muted small">الكود ملكك مدى الحياة: لو مسحت التطبيق ونزّلته تاني، أو غيّرت موبايلك، اكتب نفس الكود (أو افتح لينك رسالة التفعيل) وهيشتغل تاني. محتاج إنترنت وقت التفعيل بس.</p>
     <input class="ln code" id="codeIn" value="${esc(code)}" placeholder="MDD-XXXXX-XXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr">
     <button class="btn wide" data-act="redeem">فعّل</button></section>`;
 };
 
-V.expired = () => `${head('انتهت التجربة المجانية', '')}
+V.expired = () => trial.needNet && Date.now() - trial.first < TRIAL_DAYS * DAY ? `${head('محتاجين إنترنت مرة واحدة', '')}
+  <section class="card pay big"><div class="lockic">${I.lock}</div>
+    <h2 class="h">وصّل الموبايل بالإنترنت لحظة</h2>
+    <p>عشان نكمّل أيام التجربة المجانية، التطبيق محتاج يتصل بالإنترنت مرة واحدة بس. بعدها يشتغل عادي من غير نت.</p>
+    <button class="btn wide" data-act="retrynet">اتصلت — جرّب تاني</button>
+    <a class="lnk" href="#/unlock">أو افتح الرحلة كاملة</a></section>` : `${head('انتهت التجربة المجانية', '')}
   <section class="card pay big"><div class="lockic">${I.lock}</div>
     <h2 class="h">انتهت أيام التجربة السبعة</h2>
     <p>كل ما كتبته محفوظ على جهازك، وسيرجع لك كما هو بمجرد أن تفتح الرحلة الكاملة.</p>
     <div class="price"><b>${priceTxt()}</b><span>مرة واحدة • بدون اشتراك</span></div>
     <a class="btn wide" href="#/unlock">افتح الرحلة كاملة</a>
-    <a class="lnk" href="#/more">الإعدادات والنسخة الاحتياطية</a></section>`;
+    <a class="lnk" href="#/more">الإعدادات والنسخة الاحتياطية</a></section>
+  <p class="muted small center">اشتريت الكود قبل كده؟ افتح لينك رسالة التفعيل أو اكتب الكود في «افتح الرحلة كاملة» — بيشتغل تاني على موبايلك.<br>
+  أول مرة تستخدم مِداد على الموبايل ده؟ <a href="https://wa.me/${CFG.WA}?text=${encodeURIComponent('السلام عليكم، التطبيق بيقول التجربة خلصت وأنا لسه منزّله أول مرة')}" target="_blank" rel="noopener">كلّمنا</a> ونحلّها فورًا.</p>`;
 
 const IN_EG = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone === 'Africa/Cairo'; } catch (e) { return true; } })();
 const priceTxt = () => PLAY.on ? (PLAY.price || '…') : IN_EG ? `${CFG.PRICE} ج` : `$${CFG.PRICE_USD}`;
@@ -743,7 +1036,15 @@ function deviceId() {
   if (!id) { id = (crypto.randomUUID ? crypto.randomUUID() : [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('')); localStorage.setItem(DEV_KEY, id); }
   return id;
 }
-function normCode(s) { const c = s.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^MDD/, ''); return c.length === 10 ? `MDD-${c.slice(0, 5)}-${c.slice(5)}` : null; }
+// معرّف الجهاز محفوظ في مكانين، لو واحد اتمسح يرجع من التاني
+async function restoreDevice() {
+  const ls = localStorage.getItem(DEV_KEY), db = await idb(false, null, 'dev');
+  if (!ls && db) localStorage.setItem(DEV_KEY, db);
+  const id = deviceId(); if (db !== id) await idb(true, id, 'dev');
+}
+// MDD = الرحلة الأساسية • MDR = رحلة رمضان
+function normCode(s) { let c = String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); const pre = /^MDR/.test(c) && c.length === 13 ? 'MDR' : 'MDD'; c = c.replace(/^MD[DR]/, ''); return c.length === 10 ? `${pre}-${c.slice(0, 5)}-${c.slice(5)}` : null; }
+const isRamCode = c => /^MDR-/.test(c || '');
 let pubKey;
 async function verifyToken(code, sig) {
   try {
@@ -761,8 +1062,8 @@ async function initPlay() {
     if (d) PLAY.price = new Intl.NumberFormat('ar-EG-u-nu-latn', { style: 'currency', currency: d.price.currency }).format(d.price.value);
   } catch (e) { PLAY.on = !!PLAY.svc; }
 }
-async function playOwned() {
-  try { const ps = await PLAY.svc.listPurchases(); return ps.some(p => p.itemId === CFG.PLAY_SKU); } catch (e) { return null; }
+async function playOwned(sku = CFG.PLAY_SKU) {
+  try { const ps = await PLAY.svc.listPurchases(); return ps.some(p => p.itemId === sku); } catch (e) { return null; }
 }
 async function checkLicense() {
   LIC = false; const L = S.license;
@@ -773,21 +1074,50 @@ async function checkLicense() {
     else if (L?.play) S.license = null;
   } else if (L?.play) S.license = null;                 // شراء جوجل بلاي لا يعمل خارج التطبيق
   if (!LIC && S.license?.code) LIC = await verifyToken(S.license.code, S.license.sig || '');
+  // الكود محفوظ بس التوقيع مش لجهازك ده (نسخة احتياطية على موبايل جديد، أو التخزين اتمسح) ← نفعّله تاني لوحده
+  if (!LIC && S.license?.code && !S.license.play && Date.now() - (S.license.tr || 0) > 6 * 3600e3) { S.license.tr = Date.now(); const r = await activate(S.license.code); if (r.ok) LIC = true; }
   if (!LIC && S.license && !S.license.play && !S.license.code) S.license = null;
+  if (LIC && S.license?.code) idb(true, S.license.code, 'code');
+  // رحلة رمضان: نفس الفكرة بكود أو بشراء جوجل بلاي منفصل
+  RAM = false; const A = S.addons.ramadan;
+  if (PLAY.on) {
+    const own = await playOwned(CFG.PLAY_SKU_RAM);
+    if (own === true) { S.addons.ramadan = { play: true, at: A?.at || Date.now(), chk: Date.now() }; RAM = true; }
+    else if (own === null && A?.play && Date.now() - (A.chk || 0) < 14 * DAY) RAM = true;
+  }
+  if (!RAM && A?.code) RAM = await verifyToken(A.code, A.sig || '');
+  if (!RAM && A?.code && Date.now() - (A.tr || 0) > 6 * 3600e3) { A.tr = Date.now(); const r = await activate(A.code); if (r.ok) RAM = true; }
+  if (RAM && A?.code) idb(true, A.code, 'rcode');
   save(true);
 }
-async function buyPlay() {
+// الكود بيتحفظ كمان في مكان تاني على الجهاز، عشان لو بيانات التطبيق اتمسحت نرجّع التفعيل لوحده
+async function restoreCode() {
+  if (!S.license) { const c = await idb(false, null, 'code'); if (c && normCode(c)) S.license = { code: normCode(c), sig: '', at: Date.now() }; }
+  if (!S.addons.ramadan) { const r = await idb(false, null, 'rcode'); if (r && normCode(r)) S.addons.ramadan = { code: normCode(r), sig: '', at: Date.now() }; }
+}
+async function activate(c) {
+  let r;
+  try { r = await api({ code: c, device: deviceId(), fp: await fingerprint(), ua: navigator.userAgent.slice(0, 120) }, 15000); }
+  catch (e) { return { ok: false, err: 'net' }; }
+  if (!r || !r.ok) return r || { ok: false };
+  if (!(await verifyToken(c, r.sig))) return { ok: false, err: 'badsig' };
+  if (isRamCode(c)) { S.addons.ramadan = { code: c, sig: r.sig, at: Date.now() }; RAM = true; idb(true, c, 'rcode'); }
+  else { S.license = { code: c, sig: r.sig, at: Date.now() }; LIC = true; idb(true, c, 'code'); }
+  save(true);
+  return { ok: true, ram: isRamCode(c) };
+}
+async function buyPlay(sku = CFG.PLAY_SKU) {
   try {
-    const req = new PaymentRequest([{ supportedMethods: 'https://play.google.com/billing', data: { sku: CFG.PLAY_SKU } }], { total: { label: 'مداد', amount: { currency: 'EGP', value: '0' } } });
+    const req = new PaymentRequest([{ supportedMethods: 'https://play.google.com/billing', data: { sku } }], { total: { label: 'مداد', amount: { currency: 'EGP', value: '0' } } });
     const res = await req.show(); await res.complete('success');
     await checkLicense(); rerender();
-    toast(licensed() ? 'تم الشراء — بارك الله لك' : 'جارٍ تأكيد الشراء… أعد فتح التطبيق بعد قليل');
+    toast((sku === CFG.PLAY_SKU ? licensed() : RAM) ? 'تم الشراء — بارك الله لك' : 'جارٍ تأكيد الشراء… أعد فتح التطبيق بعد قليل');
   } catch (e) { if (e && e.name !== 'AbortError') toast('لم يكتمل الشراء'); }
 }
 const ERR = {
   invalid: 'الكود غير صحيح — راجعه أو تواصل معنا',
   notsold: 'الكود لم يُفعَّل من فريق مِداد بعد — تواصل معنا على واتساب',
-  used: 'الكود مستخدم على جهاز آخر. كل كود لجهاز واحد فقط — لو غيّرت موبايلك تواصل معنا لنقل التفعيل',
+  used: 'الكود ده اتنقل على أجهزة كتير — كلّمنا على واتساب ونرجّعهولك فورًا',
   blocked: 'الكود موقوف — تواصل مع فريق مِداد',
   busy: 'السيرفر مشغول، جرّب بعد دقيقة',
   server: 'حصلت مشكلة عندنا — كودك سليم، جرّب بعد شوية أو تواصل معنا'
@@ -799,13 +1129,13 @@ let lastRoute = '';
 function route() {
   const raw = location.hash.replace(/^#\/?/, '') || (S.onboarded ? 'today' : 'start/0');
   const [path, q] = raw.split('?'); const [name, arg] = path.split('/');
-  if (!S.onboarded && name !== 'start' && name !== 'unlock') { location.replace('#/start/0'); return; }
-  if (!LIC && trial.expired && !['unlock', 'more', 'expired'].includes(name)) { location.replace('#/expired'); return; }
+  if (!S.onboarded && !['start', 'unlock', 'ramadan'].includes(name)) { location.replace('#/start/0'); return; }
+  if (!LIC && trial.expired && !['unlock', 'more', 'expired', 'ramadan'].includes(name)) { location.replace('#/expired'); return; }
   const fn = Object.prototype.hasOwnProperty.call(V, name) ? V[name] : V.today;
   const same = raw === lastRoute, y = scrollY;
   view.innerHTML = fn(arg, q);
   document.body.dataset.route = name;
-  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.r === name || (name === 'day' && a.dataset.r === 'today') || (['week', 'month', 'monthrev', 'final', 'letter', 'rewards'].includes(name) && a.dataset.r === 'journey') || (['unlock', 'habits'].includes(name) && a.dataset.r === 'more')));
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.r === name || (name === 'day' && a.dataset.r === 'today') || (['week', 'month', 'monthrev', 'final', 'letter', 'rewards'].includes(name) && a.dataset.r === 'journey') || (['unlock', 'habits'].includes(name) && a.dataset.r === 'more') || (name === 'ramadan' && a.dataset.r === 'journey')));
   view.querySelectorAll('textarea').forEach(grow);
   if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => view.querySelectorAll('textarea').forEach(grow));
   if (name === 'start' && STEPS[+arg || 0] === 'pact') initSig();
@@ -817,6 +1147,12 @@ const rerender = () => { lastRoute = location.hash.replace(/^#\/?/, ''); route()
 
 document.addEventListener('input', e => {
   const el = e.target;
+  if (el.id === 'niyQ' || el.id === 'ideaQ') {      // بحث فوري من غير إعادة رسم
+    const q = el.value.trim();
+    if (el.id === 'niyQ') view.querySelectorAll('.bank').forEach(c => { let any = 0; c.querySelectorAll('.chip').forEach(ch => { const ok = !q || ch.textContent.includes(q); ch.hidden = !ok; any += ok; }); c.hidden = !any; });
+    else view.querySelectorAll('.ideas .idea').forEach(c => { c.hidden = !!q && !c.textContent.includes(q); });
+    return;
+  }
   if (el.dataset.bind) {
     set(el.dataset.bind, el.value); save();
     if (el.tagName === 'TEXTAREA') grow(el);
@@ -830,6 +1166,8 @@ document.addEventListener('change', e => {
   if (el.id === 'importF' && el.files[0]) importFile(el.files[0]);
 });
 document.addEventListener('click', async e => {
+  const tg = e.target.closest('#newTag [data-tg]');
+  if (tg) { tg.parentElement.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === tg)); return; }
   const t = e.target.closest('[data-toggle],[data-pick],[data-add],[data-del],[data-act],[data-go]');
   if (!t) return;
   if (t.dataset.toggle) { const p = t.dataset.toggle; set(p, !get(p)); t.classList.toggle('on', !!get(p)); save(); if (/\.(p\.\w+|x\.\d+)\.d$|\.t\.\w+$/.test(p)) { save(true); rerender(); } if (navigator.vibrate && navigator.userActivation?.hasBeenActive && get(p)) navigator.vibrate(8); return; }
@@ -851,16 +1189,28 @@ document.addEventListener('click', async e => {
   if (a === 'seal') { if (!S.why.letter?.trim()) return toast('اكتب رسالتك أولًا'); S.why.sealed = true; save(); rerender(); toast('خُتمت الرسالة ✉️'); }
   if (a === 'unseal') { if (confirm('ستُمسح الرسالة المختومة وتكتب رسالة جديدة. متأكد؟')) { S.why.letter = ''; S.why.sealed = false; save(); rerender(); } }
   if (a === 'bank') openBank(t.dataset.target);
-  if (a === 'addniyya') { const x = M.bank[+t.dataset.c].i[+t.dataset.x]; addNiyya(x); t.classList.add('on'); toast('أُضيفت إلى نية اليوم'); }
-  if (a === 'addidea') { const ta = $('#newIdea'); if (!ta.value.trim()) return; S.ideas.unshift({ t: ta.value.trim(), at: Date.now() }); save(); rerender(); toast('حُفظت الفكرة'); }
-  if (a === 'delidea') { if (confirm('حذف الفكرة؟')) { S.ideas.splice(+t.dataset.i, 1); save(); rerender(); } }
+  if (a === 'niy') niyAction(t.dataset.t);
+  if (a === 'niynew') niyEditor(t.dataset.k);
+  if (a === 'niydel') { const arr = S.niy[t.dataset.k], x = arr[+t.dataset.i]; if (x && confirm(`تشيل «${x.t}»؟`)) { arr.splice(+t.dataset.i, 1); save(true); rerender(); } }
+  if (a === 'niyup') { const i = +t.dataset.i, f = S.niy.fixed; if (i > 0) { [f[i - 1], f[i]] = [f[i], f[i - 1]]; save(true); rerender(); } }
+  if (a === 'qset') quranSheet();
+  if (a === 'qp') { const p = `days.d${t.dataset.n}.qp`; set(p, Math.max(0, +(get(p) || 0) + +t.dataset.d)); save(true); rerender(); }
+  if (a === 'addidea') { const ta = $('#newIdea'); if (!ta.value.trim()) return ta.focus(); const tag = $('#newTag .chip.on')?.dataset.tg || 'idea'; S.ideas.unshift({ id: uid(), t: ta.value.trim(), at: Date.now(), tag }); save(true); rerender(); toast('حُفظت الفكرة'); }
+  if (a === 'editidea') ideaEditor(t.dataset.id);
+  if (a === 'ifilter') { ideaFilter = t.dataset.f; rerender(); }
+  if (a === 'sharecard') shareCard();
   if (a === 'theme') { S.settings.theme = t.dataset.v; save(); applyTheme(); rerender(); }
   if (a === 'geo') geo();
   if (a === 'export') exportData();
   if (a === 'install') install();
   if (a === 'share') share();
   if (a === 'redeem') redeem();
+  if (a === 'retrynet') { t.disabled = true; await initTrial(true); rerender(); if (trial.needNet) toast('لسه مفيش اتصال — اتأكد من النت وجرّب تاني'); }
   if (a === 'buyplay') buyPlay();
+  if (a === 'buyram') buyPlay(CFG.PLAY_SKU_RAM);
+  if (a === 'ramk') { S.ram.khatma = +t.dataset.k; save(true); rerender(); }
+  if (a === 'rqp') { const p = `ram.days.d${t.dataset.n}.qp`; set(p, Math.max(0, +(get(p) || 0) + +t.dataset.d)); save(true); rerender(); }
+  if (a === 'ramdone') { const n = +t.dataset.n, k = `ram.days.d${n}.done`, nv = !get(k); set(k, nv); save(true); rerender(); if (nv) toast(n === 30 ? 'أتممت رحلة رمضان — تقبّل الله منا ومنك 🌙' : `أتممت يوم ${n} من رمضان — تقبّل الله`); }
   if (a === 'restoreplay') { await checkLicense(); rerender(); toast(licensed() ? 'تم استرجاع الشراء' : 'لا يوجد شراء على حساب جوجل هذا'); }
   if (a === 'newjourney') newJourney();
   if (a === 'quickadd') quickAdd(+t.dataset.n, t.dataset.cur);
@@ -875,18 +1225,53 @@ function addNiyya(x, target) {
 }
 function openBank(target) {
   const sh = $('#sheet');
-  sh.innerHTML = `<div class="sheetin"><div class="grab"></div><h3 class="h3">اختر من بنك النيات</h3>${M.bank.map((c, ci) => `<p class="sh-t">${c.t}</p><div class="chips">${c.i.map((x, xi) => `<button class="chip" data-sb="${ci}.${xi}">${x}</button>`).join('')}</div>`).join('')}<button class="btn wide" data-close>تم</button></div>`;
+  const grp = (title, arr) => arr.length ? `<p class="sh-t">${title}</p><div class="chips">${arr.map(x => `<button class="chip" data-sb="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : '';
+  sh.innerHTML = `<div class="sheetin"><div class="grab"></div><h3 class="h3">اختر نيتك</h3>
+    <div class="nyw"><input class="ln" id="sbNew" maxlength="90" placeholder="أو اكتب نية جديدة…" enterkeyhint="done"><button class="btn" id="sbAdd">أضف</button></div>
+    <label class="chk"><input type="checkbox" id="sbSave"> احفظها كمان في «نياتي»</label>
+    ${grp('✍️ نياتي المحفوظة', S.niy.mine.map(x => x.t))}${M.bank.map(c => grp(c.t, c.i)).join('')}<button class="btn wide" data-close>تم</button></div>`;
   sh.classList.add('open');
+  const put = x => { addNiyya(x, target); const ta = view.querySelector(`[data-bind="${target}"]`); if (ta) { ta.value = get(target); grow(ta); } };
+  const addNew = () => { const x = $('#sbNew').value.replace(/\s+/g, ' ').trim(); if (!x) return $('#sbNew').focus(); put(x); if ($('#sbSave').checked) { pushNiy('mine', x); save(true); } $('#sbNew').value = ''; toast('أُضيفت إلى نية اليوم'); };
+  $('#sbNew').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); addNew(); } };
   sh.onclick = e => {
+    if (e.target.id === 'sbAdd') return addNew();
     const b = e.target.closest('[data-sb]');
-    if (b) { const [c, x] = b.dataset.sb.split('.'); addNiyya(M.bank[c].i[x], target); b.classList.add('on'); const ta = view.querySelector(`[data-bind="${target}"]`); if (ta) { ta.value = get(target); grow(ta); } return; }
+    if (b) { put(b.dataset.sb); b.classList.add('on'); return; }
     if (e.target === sh || e.target.closest('[data-close]')) sh.classList.remove('open');
   };
+}
+/* بطاقة إنجاز: صورة جاهزة للمشاركة (ستوري واتساب/إنستجرام) — تقدّمك من غير ما تكشف أي حاجة كتبتها */
+async function shareCard() {
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'), st = stats(), dc = doneCount(), lv = level(st.pts);
+  const F = (w, s) => `${w} ${s}px "Noto Kufi Arabic","Geeza Pro","IBM Plex Sans Arabic",sans-serif`;
+  const g = x.createRadialGradient(W * .5, H * .38, 80, W * .5, H * .5, H * .8); g.addColorStop(0, '#185448'); g.addColorStop(1, '#0d3029');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.strokeStyle = 'rgba(219,160,87,.35)'; x.lineWidth = 3; x.strokeRect(40, 40, W - 80, H - 80);
+  x.direction = 'rtl'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  x.fillStyle = '#f0edda'; x.font = F(700, 64); x.fillText('مِداد', W / 2, 270);
+  x.fillStyle = '#e8aa20'; x.font = F(600, 34); x.fillText(S.profile.name ? `رحلة ${S.profile.name}` : 'رحلة الـ٦٠ يومًا', W / 2, 330);
+  // حلقة التقدّم
+  const cx = W / 2, cy = 610, R = 200;
+  x.lineCap = 'round'; x.lineWidth = 30; x.strokeStyle = 'rgba(240,237,218,.13)'; x.beginPath(); x.arc(cx, cy, R, 0, Math.PI * 2); x.stroke();
+  x.strokeStyle = '#e8aa20'; x.beginPath(); x.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(.01, dc / 60)); x.stroke();
+  x.fillStyle = '#f0edda'; x.font = F(800, 150); x.fillText(String(dc), cx, cy + 45);
+  x.font = F(500, 38); x.fillStyle = 'rgba(240,237,218,.8)'; x.fillText('يومًا من ٦٠', cx, cy + 110);
+  const boxes = [[String(st.best), 'أطول سلسلة'], [String(st.pts), 'قطرة مداد'], [S.quran.goal ? String(quranRead()) : String(BADGES.filter(b => b[3](st)).length), S.quran.goal ? 'صفحة قرآن' : 'وسام']];
+  boxes.forEach((b, i) => { const bx = 210 + i * 330; x.fillStyle = 'rgba(240,237,218,.08)'; x.beginPath(); x.roundRect(bx - 140, 900, 280, 170, 28); x.fill();
+    x.fillStyle = '#e8aa20'; x.font = F(800, 70); x.fillText(b[0], bx, 990); x.fillStyle = 'rgba(240,237,218,.85)'; x.font = F(500, 32); x.fillText(b[1], bx, 1040); });
+  x.fillStyle = '#f0edda'; x.font = F(700, 40); x.fillText(`المستوى: ${lv.name}`, W / 2, 1150);
+  x.fillStyle = 'rgba(240,237,218,.7)'; x.font = F(500, 30); x.fillText('رتّب يومك على مواقيت الصلاة… مش على الساعة', W / 2, 1230);
+  const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+  const file = new File([blob], 'midad.png', { type: 'image/png' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], text: 'رحلتي مع مِداد ✨ ' + CFG.APP_URL }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'midad-progress.png'; document.body.appendChild(a); a.click(); a.remove(); toast('اتحفظت الصورة');
 }
 function celebrate(n) {
   const m = $('#modal'); const q = M.quotes[n % M.quotes.length];
   const msg = n === 60 ? 'أتممت الرحلة كاملة! الحمد لله الذي بنعمته تتم الصالحات.' : isRest(n) ? `أتممت الأسبوع ${n / 7}. استرح… ثم واصل.` : `أتممت اليوم ${n} من ٦٠`;
-  m.innerHTML = `<div class="mbox"><div class="burst">${I.star}</div><h2>${msg}</h2><p>${q[0]} ${q[1]}</p><div class="cel"><span>${I.drop} +${dayPoints(n)} قطرة اليوم</span>${streak() > 1 ? `<span>🔥 ${streak()} أيام متتالية</span>` : ''}</div><button class="btn wide" data-mclose>الحمد لله</button></div>`;
+  m.innerHTML = `<div class="mbox"><div class="burst">${I.star}</div><h2>${msg}</h2><p>${q[0]} ${q[1]}</p><div class="cel"><span>${I.drop} +${dayPoints(n)} قطرة اليوم</span>${streak() > 1 ? `<span>🔥 ${streak()} أيام متتالية</span>` : ''}</div><button class="btn wide" data-mclose>الحمد لله</button>${n % 7 === 0 || n === 1 || n === 30 || n === 60 ? '<button class="lnk" data-act="sharecard">📸 شارك إنجازك كصورة</button>' : ''}</div>`;
   m.classList.add('open'); m.onclick = e => { if (e.target === m || e.target.closest('[data-mclose]')) { m.classList.remove('open'); if (n === 60) location.hash = '#/final/1'; setTimeout(() => checkBadges(), 300); } };
 }
 function geo() {
@@ -923,7 +1308,10 @@ function importFile(f) {
       const d = JSON.parse(r.result, (k, v) => (k === '__proto__' || k === 'constructor' || k === 'prototype') ? undefined : v);
       if (!d || typeof d.days !== 'object') throw 0;
       if (!confirm('سيتم استبدال بياناتك الحالية بالنسخة الاحتياطية. متابعة؟')) return;
-      const lic = S.license; S = cleanImport(d); S.license = lic;   // التفعيل خاص بالجهاز ولا ينتقل مع النسخة
+      const lic = S.license; S = cleanImport(d);
+      // التوقيع خاص بالجهاز، لكن الكود بينتقل مع النسخة ويتفعّل تاني لوحده على الموبايل الجديد
+      const bc = d.license && typeof d.license.code === 'string' && normCode(d.license.code);
+      S.license = lic || (bc ? { code: bc, sig: '', at: Date.now() } : null);
       await checkLicense(); applyTheme(); rerender(); toast('تم الاسترجاع');
     } catch (e) { toast('الملف غير صالح'); }
   };
@@ -935,16 +1323,11 @@ async function redeem() {
   if (!CFG.ACTIVATE_URL) return toast('التفعيل غير متاح حاليًا — تواصل مع فريق مِداد');
   if (!navigator.onLine) return toast('التفعيل يحتاج إنترنت مرة واحدة فقط');
   const btn = view.querySelector('[data-act="redeem"]'); btn.disabled = true; btn.textContent = 'جارٍ التفعيل…';
-  let r;
-  try {
-    const res = await fetch(CFG.ACTIVATE_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ code: c, device: deviceId(), ua: navigator.userAgent.slice(0, 120) }) });
-    r = await res.json();
-  } catch (e) { r = { ok: false, err: 'net' }; }
+  const r = await activate(c);
   btn.disabled = false; btn.textContent = 'فعّل';
-  if (!r.ok) return toast(ERR[r.err] || 'تعذّر الاتصال — تأكد من الإنترنت وحاول تاني');
-  if (!(await verifyToken(c, r.sig))) return toast('رد غير صالح من السيرفر — تواصل معنا');
-  S.license = { code: c, sig: r.sig, at: Date.now() }; LIC = true; save(true);
-  toast('تم التفعيل على هذا الجهاز — بارك الله لك');
+  if (!r.ok) return toast(r.err === 'badsig' ? 'رد غير صالح من السيرفر — تواصل معنا' : ERR[r.err] || 'تعذّر الاتصال — تأكد من الإنترنت وحاول تاني');
+  if (r.ram) { toast('اتفتحت رحلة رمضان — تقبّل الله منك 🌙'); return location.replace('#/ramadan'); }
+  toast('تم التفعيل — مِداد بقى بتاعك مدى الحياة، بارك الله لك');
   location.replace(S.onboarded ? '#/today' : '#/start/0');
 }
 function newJourney() {
@@ -1047,9 +1430,11 @@ function officialHost() {
     return;
   }
   applyTheme();
-  deviceId();
-  await Promise.all([initPlay(), initTrial()]);
+  await restoreDevice();
+  await restoreCode();
+  await initPlay();
   await checkLicense();
+  await initTrial();
   fixDoneAt();
   checkBadges(true);
   route();

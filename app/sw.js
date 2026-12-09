@@ -1,6 +1,6 @@
 // © 2026 مِداد | الشاب المسلم — جميع الحقوق محفوظة. يُمنع نسخ هذا الكود أو تعديله أو إعادة نشره أو بيعه بدون إذن كتابي من صاحب مِداد.
 // يجعل مِداد يعمل بدون إنترنت. غيّر رقم النسخة عند كل تحديث.
-const V = 'midad-1.1.7';
+const V = 'midad-1.1.8';
 const SHELL = ['./', 'index.html', 'styles.css', 'data.js', 'prayer.js', 'app.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });

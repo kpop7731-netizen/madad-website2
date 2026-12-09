@@ -9,8 +9,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F5F0E6",
-  "theme_color": "#12100C",
+  "background_color": "#103E36",
+  "theme_color": "#103E36",
   "categories": ["productivity", "lifestyle", "education"],
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
