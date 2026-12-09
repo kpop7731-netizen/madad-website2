@@ -4,7 +4,7 @@
 
 /* ============ الإعدادات ============ */
 const CFG = {
-  VERSION: '1.1.9',
+  VERSION: '1.1.10',
   FREE_DAYS: 7,                 // الأسبوع الأول مجاني
   PRICE: 129,                   // السعر بالجنيه (مرة واحدة)
   PRICE_USD: 7.99,              // خارج مصر (دولار)
@@ -142,6 +142,15 @@ async function api(body, ms = 8000) {
   try { const r = await fetch(CFG.ACTIVATE_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), signal: ctl.signal }); return await r.json(); }
   finally { clearTimeout(tm); }
 }
+// رابط الدعوة الشخصي (…/app/?r=t5) — بيتحفظ أول مرة بس، والسيرفر بيكتبه جنب الجهاز في تاب «التجارب»
+function inviteRef() {
+  try {
+    const q = new URLSearchParams(location.search).get('r') || '';
+    if (/^[A-Za-z0-9_-]{1,20}$/.test(q) && !localStorage.getItem('midad.ref')) localStorage.setItem('midad.ref', q);
+    return localStorage.getItem('midad.ref') || '';
+  } catch (e) { return ''; }
+}
+function osKind() { const u = navigator.userAgent || ''; return /android/i.test(u) ? 'android' : /iphone|ipad|ipod/i.test(u) || (/macintosh/i.test(u) && navigator.maxTouchPoints > 1) ? 'ios' : 'other'; }
 async function initTrial(wait) {
   const now = Date.now();
   let a = null; try { a = JSON.parse(localStorage.getItem(TKEY)); } catch (e) {}
@@ -158,7 +167,7 @@ async function initTrial(wait) {
   if (LIC) return;
   const chk = (async () => {
     let r = null, off = false;
-    try { r = await api({ act: 'trial', fp: await fingerprint(), first: f }, 8000); } catch (e) { off = true; }
+    try { r = await api({ act: 'trial', fp: await fingerprint(), first: f, ref: inviteRef(), os: osKind() }, 8000); } catch (e) { off = true; }
     const was = trial.expired;
     if (r && r.ok && r.f > 0) await putTrial({ f: Math.min(f, r.f), l: Math.max(l, now), s: 1 }, clockBack);
     else if (off && !srv && now - f > 3 * DAY) { trial.needNet = true; trial.expired = true; }   // لازم يتسجّل على السيرفر مرة (أول ٣ أيام مسموحة من غير نت)
