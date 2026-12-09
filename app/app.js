@@ -4,7 +4,7 @@
 
 /* ============ الإعدادات ============ */
 const CFG = {
-  VERSION: '1.1.6',
+  VERSION: '1.1.7',
   FREE_DAYS: 7,                 // الأسبوع الأول مجاني
   PRICE: 129,                   // السعر بالجنيه (مرة واحدة)
   PRICE_USD: 7.99,              // خارج مصر (دولار)
@@ -171,6 +171,23 @@ const I = {
   star: '<svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>',
   pin: '<svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',
   wa: '<svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c.3 2 2.5 4.3 4.6 4.8l1.2-1.2 1.7.8c-.3 1.3-1.3 2-2.6 1.8C11 15.3 8.7 13 8.3 10.3 8.2 9 8.9 8 10.2 7.7l.8 1.7z"/></svg>'
+};
+
+/* أيقونات العادات (v1.2) */
+const _s = d => `<svg viewBox="0 0 24 24">${d}</svg>`;
+const HI = {
+  ontime: _s('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'),
+  amorning: _s('<path d="M4 18h16M7 18a5 5 0 0 1 10 0M12 6v3M5.6 10.6l1.8 1.4M18.4 10.6l-1.8 1.4"/>'),
+  aevening: _s('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'),
+  qiyam: _s('<path d="M18 13.5A7 7 0 0 1 9.5 5a7 7 0 1 0 8.5 8.5z"/><path d="m18 3 .8 1.7 1.7.8-1.7.8L18 8l-.8-1.7-1.7-.8 1.7-.8z"/>'),
+  fajrp: _s('<path d="M3 20h18M6 20a6 6 0 0 1 12 0M12 4v4M9.5 6.5 12 4l2.5 2.5"/>'),
+  ilm: _s('<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/>'),
+  hifz: _s('<path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.4l-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z"/>'),
+  muraja: _s('<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>'),
+  tilawa: _s('<path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5z"/><path d="M12 6v14"/>'),
+  sport: _s('<circle cx="14" cy="4.5" r="2"/><path d="m7 21 3-6 3 2v4M6 12l3-4 4 1 2 3 3 1M10 15l1-4"/>'),
+  read: _s('<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>'),
+  custom: _s('<path d="m12 3 1.8 4.6L18 6l-1.6 4.2L21 12l-4.6 1.8L18 18l-4.2-1.6L12 21l-1.8-4.6L6 18l1.6-4.2L3 12l4.6-1.8L6 6l4.2 1.6z"/>')
 };
 
 /* ============ مكوّنات ============ */
@@ -465,7 +482,7 @@ V.day = (n, isToday) => {
   const tl = M.periods.map(p => {
     const base = `${P}.p.${p.k}`, xs = get(base + '.x') || [];
     const mainPath = base; // أهم مهمة: base.m / base.d
-    return `<section class="tl ${p.k === cur ? 'now' : ''} ${cur && M.periods.findIndex(z => z.k === cur) > M.periods.findIndex(z => z.k === p.k) ? 'past' : ''}">
+    return `<section class="tl pk-${p.k} ${p.k === cur ? 'now' : ''} ${cur && M.periods.findIndex(z => z.k === cur) > M.periods.findIndex(z => z.k === p.k) ? 'past' : ''}">
       <div class="tlt"><b>${Prayer.fmt(t[p.k])}</b></div>
       <div class="tlb"><div class="ph"><b>${p.t}</b>${p.k === cur ? '<em>الآن</em>' : ''}</div>
         ${task(mainPath, true)}${xs.map((_, i) => task(`${base}.x.${i}`)).join('')}
@@ -474,7 +491,7 @@ V.day = (n, isToday) => {
   const groups = habitGroups();
   const habits = groups.flatMap(g => g.items);
   const hdone = habits.filter(it => get(`${P}.t.${it[0]}`)).length;
-  const hab = it => `<button class="hab ${get(`${P}.t.${it[0]}`) ? 'on' : ''}" data-toggle="${P}.t.${it[0]}"><i>${I.check}</i><span>${esc(it[1])}</span></button>`;
+  const hab = it => `<button class="hab ${get(`${P}.t.${it[0]}`) ? 'on' : ''}" data-toggle="${P}.t.${it[0]}"><i><b class="hic">${HI[it[0]] || HI.custom}</b>${I.check}</i><span>${esc(it[1])}</span></button>`;
   return `${top}${isToday ? banners(n) : ''}
   ${realToday ? nowCard(t) : ''}
   ${n === 57 ? `<p class="note">الأيام الأربعة الأخيرة… أتمّها كما بدأتها.</p>` : ''}
@@ -488,7 +505,7 @@ V.day = (n, isToday) => {
     <section class="tl any"><div class="tlt"><b>—</b></div><div class="tlb"><div class="ph"><b>في أي وقت</b></div>${(get(P + '.x') || []).map((_, i) => task(`${P}.x.${i}`)).join('')}<button class="addt" data-add="${P}.x">${I.plus} أضف مهمة</button></div></section>
   </div>
   <h2 class="sec">المتابعة اليومية <span class="cnt">${hdone}/${habits.length}</span></h2>
-  ${groups.map(g => `<p class="hg">${g.g}${g.mine ? ` <a class="lnk" href="#/habits">تعديل</a>` : ''}</p><div class="habits">${g.items.map(hab).join('')}${g.mine ? `<button class="hab add" data-act="addhabit"><i>${I.plus}</i><span>عادة جديدة</span></button>` : ''}</div>`).join('')}
+  ${groups.map((g, gi) => `<p class="hg hc${g.mine ? 3 : gi % 3}">${g.g}${g.mine ? ` <a class="lnk" href="#/habits">تعديل</a>` : ''}</p><div class="habits hc${g.mine ? 3 : gi % 3}">${g.items.map(hab).join('')}${g.mine ? `<button class="hab add" data-act="addhabit"><i>${I.plus}</i><span>عادة جديدة</span></button>` : ''}</div>`).join('')}
   ${get(P + '.t.other') ? `<p class="note small">ملاحظة قديمة: ${v(P + '.t.other')}</p>` : ''}
   <details class="card fold" ${get(P + '.zad') || get(P + '.athar') || get(P + '.win') ? 'open' : ''}><summary><b>ختام اليوم</b><small>زاد العلم • أثر يبقى • انتصار اليوم</small></summary>
     ${fld(P + '.zad', 'زاد العلم', 'مثل: كتاب، درس، محاضرة، خاطرة.', 1)}
@@ -790,6 +807,7 @@ function route() {
   document.body.dataset.route = name;
   document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.r === name || (name === 'day' && a.dataset.r === 'today') || (['week', 'month', 'monthrev', 'final', 'letter', 'rewards'].includes(name) && a.dataset.r === 'journey') || (['unlock', 'habits'].includes(name) && a.dataset.r === 'more')));
   view.querySelectorAll('textarea').forEach(grow);
+  if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => view.querySelectorAll('textarea').forEach(grow));
   if (name === 'start' && STEPS[+arg || 0] === 'pact') initSig();
   scrollTo(0, same ? y : 0); lastRoute = raw;
   if (name === 'unlock' && !LIC && !route.auto && new URLSearchParams(q || '').get('c')) { route.auto = true; setTimeout(redeem, 400); }
