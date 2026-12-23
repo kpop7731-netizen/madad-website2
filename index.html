@@ -958,7 +958,7 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
       if (sessionStorage.getItem(k)) return;
       sessionStorage.setItem(k, '1');
     } catch (_) {}
-    try { fetch(ORDERS_API_URL + '?c=' + ev, { method: 'GET', mode: 'no-cors', keepalive: true }); } catch (_) {}
+    try { fetch(ORDERS_API_URL + '?ev=' + ev, { method: 'GET', mode: 'no-cors', keepalive: true }); } catch (_) {}
   }
   madadCount('view');
   (function () {
