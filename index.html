@@ -950,9 +950,30 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
      ========================================================== */
   const ORDERS_API_URL = "https://script.google.com/macros/s/AKfycbxWoSSwyPUy5eE3snzT2YLaU2zJ8SgrZyigauwO0emtuvB4f6RDb545DExqpakwQlmeoA/exec";
 
+  // عداد زوار صفحة الحجز (٢٣/١٢): عدّ مجمّع بس، من غير أي بيانات عن الزائر.
+  // كل زائر بيتحسب مرة واحدة في الجلسة لكل خطوة: فتح الصفحة، وصل للفورم، ضغط «احجز».
+  function madadCount(ev) {
+    try {
+      const k = 'madad_counted_' + ev;
+      if (sessionStorage.getItem(k)) return;
+      sessionStorage.setItem(k, '1');
+    } catch (_) {}
+    try { fetch(ORDERS_API_URL + '?c=' + ev, { method: 'GET', mode: 'no-cors', keepalive: true }); } catch (_) {}
+  }
+  madadCount('view');
+  (function () {
+    const f = document.getElementById('madadOrderForm');
+    if (!f || !('IntersectionObserver' in window)) return;
+    const o = new IntersectionObserver(function (es) {
+      if (es.some(function (x) { return x.isIntersecting; })) { madadCount('form'); o.disconnect(); }
+    }, { threshold: 0.3 });
+    o.observe(f);
+  })();
+
   function submitOrder(e) {
     e.preventDefault();
     if (document.getElementById('cust_website').value.trim() !== '') return;
+    madadCount('send');
 
     const btn = document.getElementById('submitBtn');
     btn.disabled = true;
