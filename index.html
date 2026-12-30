@@ -825,7 +825,7 @@ fieldset.form-group{min-inline-size:0}#pickEd legend{font-weight:600;font-size:1
         <div class="price-container">
           <div class="price-row" id="priceSummary">الإجمالي: اختر مكان التوصيل للحساب</div>
           <div class="shipping-note" id="shipNote">الشحن بيتحسب لما تختار المحافظة</div>
-          <div class="intl-shipping-note" id="intlShippingNote" style="display:none;"><span>نسخة الأبيض وأسود 20$ + 30$ شحن جوي سريع: يغطي تغليفًا آمنًا للطباعة والمظهر، رسوم الشحن الجوي الدولي، ومصاريف التحويل وتسليم الشحنة لباب بيتك خلال أسبوع تقريبًا.</span></div>
+          <div class="intl-shipping-note" id="intlShippingNote" style="display:none;"><span>نسخة الأبيض وأسود 20$، والملونة 25$، + 30$ شحن جوي سريع للطلب كله: يغطي تغليفًا آمنًا للطباعة والمظهر، رسوم الشحن الجوي الدولي، ومصاريف التحويل وتسليم الشحنة لباب بيتك خلال أسبوع تقريبًا.</span></div>
         </div>
         <button type="submit" class="btn btn-gold submit-btn" id="submitBtn">احجز نسختك الآن</button>
         <p class="small">سيتم حفظ بياناتك وفتح الواتساب، اضغط «إرسال» هناك ليتأكد حجزك.</p>
@@ -863,7 +863,7 @@ fieldset.form-group{min-inline-size:0}#pickEd legend{font-weight:600;font-size:1
       <details><summary>الشحن بكام بالظبط؟</summary><div><ul><li>القاهرة والجيزة وإسكندرية: 86 جنيه</li><li>المدن الجديدة: 91 جنيه</li><li>أطراف الجيزة وإسكندرية، والدلتا، ومدن القناة: 96 جنيه</li><li>الفيوم وبني سويف والمنيا: 106 جنيه</li><li>أسيوط وسوهاج وقنا والأقصر وأسوان: 111 جنيه</li><li>البحر الأحمر ومطروح: 141 جنيه</li><li>الوادي الجديد وجنوب سيناء: 156 جنيه</li><li>خارج مصر (شحن جوي): 30 دولار</li></ul></div></details>
       <details><summary>التوصيل بياخد قد إيه؟</summary><div>ده حجز مسبق للطبعة التانية. بعد ما تحجز هنتواصل معاك على الواتساب نأكّد الطلب ونبلغك بميعاد الشحن، واللي حجز الأول يستلم الأول.</div></details>
       <details><summary>طرق الدفع إيه؟</summary><div>انستاباي، المحافظ الإلكترونية، بيبال للطلبات برّه مصر، أو الدفع عند الاستلام حسب المتاح في منطقتك.</div></details>
-      <details><summary>ينفع أحجز من برّه مصر؟</summary><div>أيوه، اختار «خارج مصر». نسخة الأبيض وأسود بـ20$ + 30$ شحن جوي سريع بيوصل في حوالي أسبوع. سعر الملونة برّه مصر بنأكّده معاك على الواتساب.</div></details>
+      <details><summary>ينفع أحجز من برّه مصر؟</summary><div>أيوه، اختار «خارج مصر». نسخة الأبيض وأسود بـ20$ والملونة بـ25$، + 30$ شحن جوي سريع للطلب كله، وبيوصل في حوالي أسبوع.</div></details>
       <details><summary>ولو الدفتر وصل تالف؟</summary><div>نستبدله فورًا من غير أي تكلفة. ابعتلنا صورة على الواتساب ونرتّب الاستبدال.</div></details>
     </div>
   </div>
@@ -989,10 +989,9 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
     }
     if (intlNote) intlNote.style.display = 'flex';
     document.getElementById('shipNote').textContent = '';
-    if (edCounts().col) return `هنأكّد لك السعر على الواتساب (${edText()})`;
-    const copiesTotal = copies * 20;
+    const cAbroad = edCounts(), copiesTotal = cAbroad.bw * 20 + cAbroad.col * 25;
     const grandTotal = copiesTotal + 30;
-    return `${grandTotal}$ (${copiesTotal}$ ثمن ${copies} نسخة + 30$ شحن جوي)`;
+    return `${grandTotal}$ (${edText()}: ${copiesTotal}$ + 30$ شحن جوي)`;
   }
 
   // ===== نسختين في نفس الطلب =====
@@ -1154,7 +1153,7 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
         }
         madadCount('done');
 
-        const unsure = locationVal === 'داخل مصر' ? typeof SHIP[governorateVal] !== 'number' : counts.col > 0;
+        const unsure = locationVal === 'داخل مصر' && typeof SHIP[governorateVal] !== 'number';
         const totalText = unsure ? (getCalculatedTotalText() + ' ' + document.getElementById('shipNote').textContent).trim() : data.currency === 'دولار' ? `${data.price}$` : `${data.price} جنيه`;
         const govLine = locationVal === 'داخل مصر' && governorateVal ? `\n• *المحافظة:* ${governorateVal}` : '';
         
