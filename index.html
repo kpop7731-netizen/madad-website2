@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مِداد | الشاب المسلم — رفيقك اليومي لمدة ٦٠ يومًا</title>
-<meta name="description" content="مِداد: نوت بوك عربي فاخر يرتّب يومك على مواقيت الصلاة لا الساعة. رحلة ٦٠ يومًا تجمع بين العبادة والعلم والعمل والصحة. الدفعة الأولى الآن متاحة للحجز.">
+<title>مِداد | دفتر وتطبيق يرتّبان يومك على مواقيت الصلاة</title>
+<meta name="description" content="مِداد براند عربي لترتيب اليوم على مواقيت الصلاة: دفتر ورقي لرحلة 60 يومًا بنسختين، أبيض وأسود وملونة، وتطبيق على الموبايل بأسبوع مجاني.">
 <meta name="theme-color" content="#12100C">
 
-<meta property="og:title" content="مِداد | الشاب المسلم">
+<meta property="og:title" content="مِداد | يومك على مواقيت الصلاة">
 <meta property="og:description" content="ليس الإنجاز مجرد أن تخطط ليومك... بل كيف تحوّل كل سعيٍ وحركةٍ فيه إلى عبادة بالنية.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
@@ -15,25 +15,16 @@
 <meta property="og:image" content="https://kpop7731-netizen.github.io/madad-website2/images/madad-cover-front.webp">
 <meta name="twitter:image" content="https://kpop7731-netizen.github.io/madad-website2/images/madad-cover-front.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="مِداد | الشاب المسلم">
+<meta name="twitter:title" content="مِداد | يومك على مواقيت الصلاة">
 <meta name="twitter:description" content="نوت بوك إنتاجية إسلامي لمدة ٦٠ يومًا، يرتّب يومك على مواقيت الصلاة لا الساعة.">
 <link rel="canonical" href="https://medadeg1.lovable.app/">
 
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Product",
-  "name": "مِداد | الشاب المسلم",
-  "description": "نوت بوك إنتاجية إسلامي لمدة ٦٠ يومًا يجمع العبادة والعلم والعمل والصحة، يرتّب يومك على مواقيت الصلاة لا الساعة.",
-  "brand": { "@type": "Brand", "name": "مِداد" },
-  "offers": {
-    "@type": "Offer",
-    "priceCurrency": "EGP",
-    "price": "150",
-    "availability": "https://schema.org/PreOrder",
-    "url": "https://kpop7731-netizen.github.io/madad-website2/#booking"
-  }
-}
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","name":"مِداد","url":"https://kpop7731-netizen.github.io/madad-website2/"},
+{"@type":"Product","name":"دفتر مِداد، نسخة أبيض وأسود","brand":{"@type":"Brand","name":"مِداد"},"offers":{"@type":"Offer","priceCurrency":"EGP","price":"150","availability":"https://schema.org/PreOrder","url":"https://kpop7731-netizen.github.io/madad-website2/#notebook"}},
+{"@type":"Product","name":"دفتر مِداد، النسخة الملونة","brand":{"@type":"Brand","name":"مِداد"},"offers":{"@type":"Offer","priceCurrency":"EGP","price":"200","availability":"https://schema.org/PreOrder","url":"https://kpop7731-netizen.github.io/madad-website2/#notebook"}},
+{"@type":"SoftwareApplication","name":"تطبيق مِداد","applicationCategory":"LifestyleApplication","operatingSystem":"Web","offers":{"@type":"Offer","priceCurrency":"EGP","price":"129"}}]}
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -246,7 +237,7 @@ fieldset{border:0;padding:0;margin:0}
 .confirm-box{background:var(--paper);color:var(--ink);border-radius:18px;padding:28px;max-width:420px;text-align:center;display:grid;gap:14px}
 .confirm-title{font:700 22px var(--display)}
 .confirm-desc{color:var(--muted)}
-@media(max-width:900px){.sub{font:600 20px/1.3 var(--display);margin:40px 0 8px}
+.sub{font:600 20px/1.3 var(--display);margin:40px 0 8px}
 .shots{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,200px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
 .review-image{scroll-snap-align:start;border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden;background:var(--paper);cursor:zoom-in;aspect-ratio:1}
 .review-image img{width:100%;height:100%;object-fit:cover}
@@ -410,135 +401,222 @@ footer.site nav.social a.wa{background:#25D366;border-color:#25D366;color:#fff}
 footer.site nav.social a.wa:hover{background:#1EBE5A;color:#fff}
 footer.site .copy{font-size:13px;color:#7D7462}
 </style>
+<style>
+/* ===== موقع البراند: رف المنتجات + زرار النسختين ===== */
+html[data-ed=bw] .o-col,html[data-ed=col] .o-bw{display:none!important}
+.pv{background:#B3261E;color:#fff;text-align:center;font-weight:600;font-size:14px;padding:7px 12px}
+.bhero{background:linear-gradient(#EFE6D2,#E2D4B6);color:#1A1612;padding:clamp(34px,5vw,64px) max(5vw,16px) clamp(36px,4vw,56px)}
+.bh-t{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px clamp(24px,5vw,72px);align-items:end}
+.bh-t h1{font-size:clamp(34px,4.9vw,62px);line-height:1.28;font-weight:700}
+.bh-t p{font-size:18px;color:#4C4333;max-width:44ch;padding-bottom:10px}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(28px,4vw,52px)}
+.it{display:flex;flex-direction:column;text-decoration:none;color:inherit;min-width:0}
+.obj{height:clamp(210px,29vw,370px);display:flex;align-items:flex-end;justify-content:center;border-bottom:12px solid #8A6225;box-shadow:0 16px 18px -14px rgba(60,38,8,.6);perspective:1500px}
+.it:first-child .obj{border-radius:0 0 4px 0}.it:last-child .obj{border-radius:0 0 0 4px}
+.bk3{position:relative;height:93%;aspect-ratio:.7;transform:rotateY(20deg);transform-origin:bottom;transition:transform .35s;box-shadow:-10px 0 24px -8px rgba(40,25,5,.55)}
+.bk3 img{width:100%;height:100%;object-fit:cover;border-radius:2px 3px 3px 2px}
+.bk3::before{content:"";position:absolute;inset:3px auto 2px -9px;width:10px;background:repeating-linear-gradient(90deg,#F4EEE0 0 1px,#CDC2AA 1px 2px)}
+.bk3::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(0,0,0,.35),rgba(255,255,255,.12) 3%,rgba(0,0,0,.12) 5%,transparent 13%)}
+.it:hover .bk3{transform:rotateY(4deg)}
+.ph{display:block;border:6px solid #17130D;border-radius:24px;overflow:hidden;background:#17130D;box-shadow:0 18px 30px -14px rgba(30,18,2,.55)}
+.ph img{display:block;width:100%;border-radius:17px}
+.obj .ph{height:93%;aspect-ratio:.5;border-bottom-width:6px}.obj .ph img{height:100%;object-fit:cover;object-position:top}
+.cap{display:grid;gap:2px;text-align:center;padding:20px 8px 0}
+.cap b{font:600 clamp(16px,1.7vw,20px)/1.5 var(--display)}
+.cap i{font-style:normal;color:#5B4F3A}
+.cap u{color:#6F4C12;font-weight:600;text-underline-offset:5px;padding:8px 0}
+.it:focus-visible{outline:3px solid #6F4C12;outline-offset:6px;border-radius:6px}
+.idea{background:var(--night);color:var(--nightink);padding-block:clamp(30px,4vw,48px)}
+.idea .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+.idea h3{color:var(--foil);margin-bottom:6px}.idea p{color:#BDB29C}
+/* شريط النسخة */
+.edbar{position:sticky;top:66px;z-index:15;background:var(--paper);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.edbar .wrap{display:flex;align-items:center;gap:16px}
+.edbar strong{font:600 20px var(--display)}
+.sw{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px}
+.sw button{border:0;background:transparent;color:var(--ink);font:600 15px "IBM Plex Sans Arabic",sans-serif;min-height:42px;padding:0 20px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.sw button[data-set=bw][aria-pressed=true]{background:#17130D;color:#F5F0E6}
+.sw button[data-set=col][aria-pressed=true]{background:#1A765C;color:#fff}
+.edp{margin-inline-start:auto;font:700 22px var(--display)}
+.edbar .btn{min-height:44px;padding:0 20px;font-size:15px}
+#notebook{scroll-margin-top:60px}
+#notebook .band{scroll-margin-top:130px}
+/* صفحة اليوم بالألوان */
+.niyrow{background:#F3E9D2}
+.pr0{--c:#EE9F94;--t:#FDEFEB;--x:#4A1D15}.pr1{--c:#F8C94A;--t:#FEF6DE;--x:#3F2E00}.pr2{--c:#E57C49;--t:#FCEADB;--x:#3B1503}.pr3{--c:#8C5D8E;--t:#ECE1E9;--x:#fff}.pr4{--c:#314F84;--t:#DADBE6;--x:#fff}
+html[data-ed=col] .sheet{background:#fff;color:#22302B}
+html[data-ed=col] .sheet::before{display:none}
+html[data-ed=col] .sheet .ph{background:#1A765C;color:#FBF3DF;border:0;border-radius:14px;padding:12px 18px;margin-bottom:10px;align-items:center;box-shadow:none}
+html[data-ed=col] .sheet .ph span{color:#1A765C;background:#FBF0D8;border-radius:999px;padding:4px 14px}
+.sheet .ph{overflow:visible;background:none;box-shadow:none;border-radius:0;border-width:0 0 1.5px}
+html[data-ed=col] .sheet .row{border:0;border-radius:12px;margin-top:6px;align-items:center}
+html[data-ed=col] #rows .row{background:var(--t)}
+html[data-ed=col] #rows .row em{background:var(--c);color:var(--x);border-radius:9px;padding:4px 10px;text-align:center}
+html[data-ed=col] #rows .row li::before{color:color-mix(in srgb,var(--c) 75%,#000)}
+html[data-ed=col] #rows .row.cur{box-shadow:0 0 0 2.5px var(--c)}
+html[data-ed=col] .niyrow{background:#E5EBE4}html[data-ed=col] .niyrow em{color:#13604A}
+html[data-ed=col] .winrow{background:#FAECE0}html[data-ed=col] .winrow em{color:#96452E}
+html[data-ed=col] .tabs button[aria-selected=true]{background:#1A765C;color:#fff;border-color:#1A765C}
+/* صور الصفحات الملونة */
+.pgs{display:block;background:#DCE6DD}.pgs img{position:absolute;inset:auto;width:47%;height:auto;object-fit:contain;top:7%;border-radius:4px;box-shadow:0 14px 26px -12px rgba(10,50,38,.5)}
+.pgs img:first-child{right:5%}.pgs img:nth-child(2){left:-2%;top:14%}
+.ph1.pgs figcaption,.pg1 figcaption{position:absolute;inset:auto 0 0;background:#124537;color:#F3EBDA;padding:12px 20px}
+.pg1{background:#E9EEE8}.pg1 img{object-fit:cover;object-position:top;width:76%;inset:14px 12% auto;height:auto;border-radius:4px 4px 0 0;box-shadow:0 10px 24px -12px rgba(10,50,38,.5)}
+.card.ph1,.card.ph2{box-shadow:none;border-width:1px;border-color:var(--line)}
+html[data-ed=col] .card .n{color:light-dark(#1A765C,#5DBB9C)}
+html[data-ed=col] .gal-main{background:#DCE6DD}html[data-ed=col] .gal-slide img{object-fit:contain;padding:14px}
+html[data-ed=col] .gal-thumbs button{flex-basis:44px;height:60px}html[data-ed=col] .gal-thumbs img{object-position:top}
+/* الـ60 يوم بألوان الأسابيع */
+html[data-ed=col] .ribbon button{background:var(--w)}
+html[data-ed=col] .ribbon .rest{background:transparent;box-shadow:inset 0 0 0 2px var(--w)}
+html[data-ed=col] .ribbon .key{background:#D1A651}html[data-ed=col] .ribbon .start{background:#EFE8DA}
+.w1{--w:#1F8A6B}.w2{--w:#0E9A98}.w3{--w:#4A6CB0}.w4{--w:#A06CA2}.w5{--w:#E57C49}.w6{--w:#E0B64A}.w7{--w:#8FB183}.w8{--w:#A06CA2}.w9{--w:#4A6CB0}
+html[data-ed=col] .journey .legend{display:none}
+.offer .sv:empty{min-height:1.6em}
+/* التطبيق */
+.appsec{background:#E9DDC4;color:#1A1612}
+.appsec .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+.appsec .lead{color:#4C4333}
+.appsec ul{list-style:none;padding:0;margin:22px 0;display:grid;gap:10px}
+.appsec li{padding-inline-start:18px;border-inline-start:3px solid #A87B2C}
+.ap-p{font-size:17px;margin-bottom:16px}
+.ram{margin-top:28px;background:#17233F;color:#E8E6DF;border-radius:14px;padding:20px 22px}
+.ram h3{color:#F0C869;margin-bottom:6px}
+.phones{display:flex;justify-content:center;align-items:center}
+.phones .ph{width:37%;flex:none}.phones .ph:nth-child(2){width:43%;z-index:2;margin-inline:-9%}
+/* الحجز */
+fieldset.form-group{min-inline-size:0}#pickEd legend{font-weight:600;font-size:15px;margin-bottom:8px}
+.pick{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.pick img{width:44px;border-radius:3px}.pick b{display:block}.pick small{color:var(--muted);font-size:14px}
+.pick .qty{grid-template-columns:44px 56px 44px;gap:6px}.pick .qty button,.pick .qty input{min-height:44px;padding:0}
+.final .btn-line{color:var(--nightink)}
+@media(max-width:900px){
+.bh-t,.appsec .wrap{grid-template-columns:minmax(0,1fr)}
+.edbar{top:66px}.edbar strong,.edbar .btn{display:none}
+.sw{flex:1}.sw button{flex:1;padding:0 10px}
+}
+@media(max-width:600px){
+.bh-t p{font-size:17px;padding:0}
+.idea .wrap{grid-template-columns:minmax(0,1fr);gap:18px}
+.obj{height:44vw;border-bottom-width:9px}.obj .ph{border-width:4px;border-radius:15px}.obj .ph img{border-radius:11px}
+.cap{padding:14px 4px 0;align-content:start}.cap b{font-size:14px}.cap i{font-size:14px}.cap u{font-size:14px}
+.edp{font-size:18px}.ph1.pgs{min-height:340px}.pg1{min-height:260px}
+}
+</style>
+<script>document.documentElement.dataset.ed=(function(){try{var q=new URLSearchParams(location.search).get("e")||"";if(/ملون|color/i.test(q))return"col";return localStorage.getItem("madad_ed")==="col"?"col":"bw"}catch(_){return"bw"}})()</script>
 </head>
 <body>
 
-<div class="notice">الطبعة الثانية · حجز مسبق · الكمية الأولى محدودة والشحن بأسبقية الحجز</div>
-
+<div class="notice">الطبعة الثانية من الدفتر: حجز مسبق، والشحن بأسبقية الحجز</div>
 <nav aria-label="القائمة">
   <div class="wrap">
     <a class="logo" href="#top">مِداد</a>
     <div class="links">
-      <a href="#day">يوم في مِداد</a>
-      <a href="#inside">جوّه الدفتر</a>
-      <a href="#videos">فيديوهات</a>
-      <a href="#journey">رحلة الـ60 يوم</a>
-      <a href="#reviews">آراء المشترين</a>
+      <a href="#notebook">الدفتر</a>
+      <a href="#app">التطبيق</a>
+      <a href="#story">قصتنا</a>
+      <a href="#reviews">آراء القرّاء</a>
       <a href="#faq">الأسئلة</a>
     </div>
-    <a class="btn btn-gold" href="#booking">احجز نسختك</a>
+    <a class="btn btn-gold" href="#booking">احجز دفترك</a>
   </div>
 </nav>
-
-<header class="hero" id="top">
+<header class="bhero" id="top">
   <div class="wrap">
-    <div>
-      <span class="tag">دفتر ورقي · رحلة 60 يومًا</span>
-      <h1>يومك مترتّب على <span>مواقيت الصلاة</span>، وكل عمل فيه بنيّة.</h1>
-      <p class="lead">مِداد رفيقك اليومي: تخطّط، تراجع، وتتابع عاداتك وعباداتك في صفحة واحدة كل يوم، لمدة 60 يومًا. وعي · عبادة · إنتاج.</p>
-      <div class="price"><b class="nowrap">150<small>ج.م</small></b><s class="nowrap">250 ج.م</s><span class="off">خصم 40%</span></div>
-      <div class="ctas">
-        <a class="btn btn-gold" href="#booking">احجز نسختك الآن</a>
-        <a class="btn btn-line" href="#gallery">شوف صفحة من جوّه</a>
-      </div>
-      <ul class="trust">
-        <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>9 آراء 5 نجوم من أوائل القرّاء</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>شحن لكل المحافظات وبرّه مصر</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg>استبدال مجاني لو وصل تالف</li>
-      </ul>
+    <div class="bh-t">
+      <h1>أدوات ترتّب يومك على مواقيت الصلاة</h1>
+      <p>دفتر ورقي بنسختين، وتطبيق على موبايلك. الفكرة فيهم واحدة: الصلاة بتقسّم اليوم، وكل عمل قبله نيّة.</p>
     </div>
-    <div class="stage" aria-hidden="true">
-      <div class="book"><img src="images/madad-cover-front.webp" alt=""></div>
-      <div class="page">
-        <div class="ph"><span>الصفحة اليومية</span><span>اليوم 12 من 60</span></div>
-        <div class="niy"><b>نية اليوم:</b> أذاكر بنيّة إني أنفع نفسي وأهلي</div>
-        <div class="slot"><em>بعد الفجر</em><span>ورد القرآن · مذاكرة فصل 3</span></div>
-        <div class="slot"><em>بعد الظهر</em><span>المحاضرة · تسليم التقرير</span></div>
-        <div class="slot"><em>بعد العصر</em><span>تمرين 20 دقيقة · زيارة جدتي</span></div>
-        <div class="slot"><em>بعد المغرب</em><span>أذكار المساء · قراءة 10 صفحات</span></div>
-        <div class="ticks"><i class="on">الفجر</i><i class="on">الظهر</i><i class="on">العصر</i><i>المغرب</i><i>العشاء</i><i class="on">الأذكار</i></div>
-      </div>
+    <div class="shelf">
+      <a class="it" href="#notebook" data-set="bw" data-go>
+        <span class="obj"><span class="bk3 k"><img src="images/madad-cover-front.webp" alt="دفتر مِداد الأبيض وأسود بغلاف أسود"></span></span>
+        <span class="cap"><b>الدفتر، أبيض وأسود</b><i>150 جنيه</i><u>شوف النسخة</u></span></a>
+      <a class="it" href="#notebook" data-set="col" data-go>
+        <span class="obj"><span class="bk3 g"><img src="images/color/cover.webp" alt="دفتر مِداد الملوّن بغلاف أخضر"></span></span>
+        <span class="cap"><b>الدفتر، النسخة الملونة</b><i>200 جنيه</i><u>شوف النسخة</u></span></a>
+      <a class="it" href="#app">
+        <span class="obj"><span class="ph"><img src="images/app/s1.webp" alt="شاشة اليوم في تطبيق مِداد"></span></span>
+        <span class="cap"><b>التطبيق</b><i>أسبوع مجانًا</i><u>شوف التطبيق</u></span></a>
     </div>
   </div>
 </header>
 
-<section class="strip" aria-label="معلومات سريعة">
+<section class="band idea" aria-label="فكرة مِداد">
   <div class="wrap">
-    <div><b>120 صفحة</b><span>رحلة كاملة 60 يوم</span></div>
-    <div><b>مقاس A5</b><span>غلاف فاخر مطفي</span></div>
-    <div><b>+30 نية</b><span>في بنك النيات</span></div>
-    <div><b>مصر · ألمانيا · أمريكا</b><span>وصل مِداد لحد دلوقتي</span></div>
+    <div><h3>الصلاة هي العمود</h3><p>بدل جدول 8 و9 و10، يومك متقسّم على اللي بعد كل صلاة.</p></div>
+    <div><h3>النيّة قبل المهمة</h3><p>أول سطر في اليوم نيّتك، ومعاك بنك فيه أكتر من 30 نية جاهزة.</p></div>
+    <div><h3>رحلة ليها آخر</h3><p>60 يوم، بوقفة كل أسبوع وكل شهر، وختام تقارن فيه نفسك بمين كنت.</p></div>
   </div>
 </section>
+
+<div id="notebook">
+<div class="edbar"><div class="wrap">
+  <strong>الدفتر</strong>
+  <div class="sw" role="group" aria-label="اختار النسخة"><button type="button" data-set="bw">أبيض وأسود</button><button type="button" data-set="col">ملونة</button></div>
+  <span class="edp"><span class="o-bw">150 ج</span><span class="o-col">200 ج</span></span>
+  <a class="btn btn-gold" href="#booking" onclick="event.preventDefault();orderBundle(1)"><span class="o-bw">اطلب الأبيض وأسود</span><span class="o-col">اطلب الملونة</span></a>
+</div></div>
 
 <section class="band" id="day">
   <div class="wrap day">
     <div>
-      <h2>صفحة اليوم مش بالساعة. بالصلاة.</h2>
-      <p class="lead">بدل جدول 8 صباحًا و9 صباحًا، يومك متقسّم على اللي بعد كل صلاة. اضغط على أي وقت وشوف بيتكتب فيه إيه.</p>
+      <h2><span class="o-bw">صفحة اليوم مش بالساعة. بالصلاة.</span><span class="o-col">لكل صلاة لون، فتعرف وقتك من أول نظرة.</span></h2>
+      <p class="lead"><span class="o-bw">يومك متقسّم على اللي بعد كل صلاة. اضغط على أي وقت وشوف بيتكتب فيه إيه.</span><span class="o-col">وردي للفجر، أصفر للظهر، برتقالي للعصر، بنفسجي للمغرب، وكحلي للعشاء. اضغط على أي وقت وشوف بيتكتب فيه إيه.</span></p>
       <div class="tabs" role="tablist" aria-label="أوقات اليوم" id="tabs"></div>
       <p class="why" id="why"></p>
     </div>
     <div>
       <div class="sheet">
         <div class="ph"><h3>اليوم 12</h3><span>من 60</span></div>
-        <div class="row" style="background:#F3E9D2"><em>نية اليوم</em><span>أذاكر بنيّة إني أنفع نفسي وأهلي، وأشتغل بنيّة الكسب الحلال.</span></div>
+        <div class="row niyrow"><em>نية اليوم</em><span>أذاكر بنيّة إني أنفع نفسي وأهلي، وأشتغل بنيّة الكسب الحلال.</span></div>
         <div id="rows"></div>
-        <div class="row"><em>انتصار اليوم</em><span>خلّصت الفصل كله قبل العصر.</span></div>
+        <div class="row winrow"><em>انتصار اليوم</em><span>خلّصت الفصل كله قبل العصر.</span></div>
       </div>
       <p class="small">مثال توضيحي لطريقة ملء الصفحة اليومية.</p>
     </div>
   </div>
 </section>
 
-<section class="band" style="padding-top:0">
-  <div class="wrap">
-    <div class="head"><div><h2>ليه مِداد مش دفتر مهام عادي؟</h2><p class="lead">التطبيقات بتنظّم وقتك. مِداد بيربط وقتك بمعنى.</p></div></div>
-    <div class="pillars">
-      <div><s>التطبيق: مهام بالساعة</s><h3>مواقيت الصلاة هي العمود</h3><p>يومك مربوط بحاجة أكبر من قايمة مهام، ومش هتنسى إن الصلاة هي اللي بترتّب الباقي.</p></div>
-      <div><s>التطبيق: إنجاز وخلاص</s><h3>النية قبل المهمة</h3><p>أول سطر في كل يوم نيّتك، ومعاك بنك فيه أكتر من 30 نية جاهزة لكل مجال في حياتك.</p></div>
-      <div><s>التطبيق: شاشة كمان</s><h3>ورق تمسكه بإيدك</h3><p>تأشّر على العادة اللي خلصت بإيدك، من غير إشعارات ولا تشتيت.</p></div>
-    </div>
-  </div>
-</section>
-
 <section class="band" id="inside" style="padding-top:0">
   <div class="wrap">
-    <div class="head"><div><h2>جوّه مِداد: كل اللي تحتاجه، ومفيش حاجة زيادة</h2><p class="lead">120 صفحة في 6 أجزاء، الصفحة مش مزحومة بالخانات عشان تستخدمها فعلًا.</p></div></div>
+    <div class="head"><div><h2>جوّه الدفتر</h2><p class="lead">120 صفحة مقاس A5 في 6 أجزاء، والصفحة مش مزحومة عشان تستخدمها فعلًا.</p></div></div>
     <div class="bento">
-      <figure class="card ph1"><img src="images/IMG_3529.webp" alt="دفتر مِداد مقفول وجنبه قلم"><figcaption>غلاف متين وورق يستحمل كتابة 60 يوم ورا بعض.</figcaption></figure>
+      <figure class="card ph1 o-bw"><img src="images/IMG_3529.webp" alt="دفتر مِداد مقفول وجنبه قلم"><figcaption>غلاف أسود مطفي، وعليه اسم مِداد.</figcaption></figure>
+      <figure class="card ph1 pgs o-col"><img src="images/color/p015.webp" alt="الصفحة اليومية في النسخة الملونة"><img src="images/color/p006.webp" alt="بنك النيات في النسخة الملونة"><figcaption>صفحة اليوم وبنك النيات بالألوان.</figcaption></figure>
       <div class="card"><span class="n">60</span><h3>صفحة يومية مرقّمة</h3><p>رقم اليوم مطبوع على كل صفحة، تعرف إنت فين في الرحلة.</p></div>
       <div class="card"><span class="n">+30</span><h3>بنك النيات</h3><p>صلاة، قرآن، شغل، دراسة، رياضة، أسرة.</p></div>
       <div class="card"><span class="n">3</span><h3>أهداف على 3 مستويات</h3><p>إيماني، شخصي، تطويري: شهري وأسبوعي.</p></div>
       <div class="card"><span class="n">8</span><h3>استراحة المحارب</h3><p>يوم راحة كل أسبوع، من غير إحساس بالذنب.</p></div>
-      <figure class="card ph2"><img src="images/IMG_3540.webp" alt="صفحة ميثاقي مع نفسي"><figcaption>ميثاقي مع نفسي: التزام بتوقيعك إنت في أول الرحلة.</figcaption></figure>
-      <figure class="card ph2"><img src="images/IMG_3692.webp" alt="صفحة بنك النيات"><figcaption>رسالة مختومة لنفسك ما تتفتحش غير بعد 60 يوم.</figcaption></figure>
+      <figure class="card ph2 o-bw"><img src="images/IMG_3540.webp" alt="صفحة ميثاقي مع نفسي"><figcaption>ميثاقي مع نفسي: التزام بتوقيعك إنت في أول الرحلة.</figcaption></figure>
+      <figure class="card ph2 o-bw"><img src="images/IMG_3692.webp" alt="صفحة بنك النيات"><figcaption>بنك النيات: نية جاهزة لكل مجال في حياتك.</figcaption></figure>
+      <figure class="card ph2 pg1 o-col"><img src="images/color/p009.webp" alt="صفحة ميثاقي مع نفسي في النسخة الملونة"><figcaption>ميثاقي مع نفسي: التزام بتوقيعك إنت في أول الرحلة.</figcaption></figure>
+      <figure class="card ph2 pg1 o-col"><img src="images/color/p022.webp" alt="صفحة استراحة المحارب في النسخة الملونة"><figcaption>استراحة المحارب: صفحة راحة في آخر كل أسبوع.</figcaption></figure>
     </div>
   </div>
 </section>
 
 <section class="band" id="gallery" style="padding-top:0">
   <div class="wrap">
-    <div class="head" style="margin-bottom:18px"><div><h2>قلّب في مِداد صفحة صفحة</h2><p class="lead">90 صورة حقيقية للدفتر، من الغلاف لحد آخر صفحة. اسحب أو استخدم الأسهم، ودوس على الصورة عشان تكبّرها.</p></div></div>
+    <div class="head" style="margin-bottom:18px"><div><h2>قلّب فيه صفحة صفحة</h2><p class="lead"><span class="o-bw">90 صورة حقيقية للدفتر، من الغلاف لحد آخر صفحة. دوس على الصورة عشان تكبّرها.</span><span class="o-col">الغلاف و35 صفحة من ملف الطباعة نفسه. دوس على الصورة عشان تكبّرها.</span></p></div></div>
     <div class="gal">
       <div class="gal-main">
         <div class="gal-track" id="galTrack"><figure class="gal-slide"><img src="images/IMG_3529.webp" alt="صورة من دفتر مِداد 1 من 90" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3530.webp" alt="صورة من دفتر مِداد 2 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3536.webp" alt="صورة من دفتر مِداد 3 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3537.webp" alt="صورة من دفتر مِداد 4 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3540.webp" alt="صورة من دفتر مِداد 5 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3542.webp" alt="صورة من دفتر مِداد 6 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3543.webp" alt="صورة من دفتر مِداد 7 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3545.webp" alt="صورة من دفتر مِداد 8 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3549.webp" alt="صورة من دفتر مِداد 9 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3552.webp" alt="صورة من دفتر مِداد 10 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3553.webp" alt="صورة من دفتر مِداد 11 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3608.webp" alt="صورة من دفتر مِداد 12 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3609.webp" alt="صورة من دفتر مِداد 13 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3611.webp" alt="صورة من دفتر مِداد 14 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3612.webp" alt="صورة من دفتر مِداد 15 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3614.webp" alt="صورة من دفتر مِداد 16 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3615.webp" alt="صورة من دفتر مِداد 17 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3617.webp" alt="صورة من دفتر مِداد 18 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3618.webp" alt="صورة من دفتر مِداد 19 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3619.webp" alt="صورة من دفتر مِداد 20 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3620.webp" alt="صورة من دفتر مِداد 21 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3621.webp" alt="صورة من دفتر مِداد 22 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3622.webp" alt="صورة من دفتر مِداد 23 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3624.webp" alt="صورة من دفتر مِداد 24 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3626.webp" alt="صورة من دفتر مِداد 25 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3627.webp" alt="صورة من دفتر مِداد 26 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3628.webp" alt="صورة من دفتر مِداد 27 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3629.webp" alt="صورة من دفتر مِداد 28 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3630.webp" alt="صورة من دفتر مِداد 29 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3631.webp" alt="صورة من دفتر مِداد 30 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3633.webp" alt="صورة من دفتر مِداد 31 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3634.webp" alt="صورة من دفتر مِداد 32 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3635.webp" alt="صورة من دفتر مِداد 33 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3636.webp" alt="صورة من دفتر مِداد 34 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3637.webp" alt="صورة من دفتر مِداد 35 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3638.webp" alt="صورة من دفتر مِداد 36 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3639.webp" alt="صورة من دفتر مِداد 37 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3640.webp" alt="صورة من دفتر مِداد 38 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3641.webp" alt="صورة من دفتر مِداد 39 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3642.webp" alt="صورة من دفتر مِداد 40 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3644.webp" alt="صورة من دفتر مِداد 41 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3645.webp" alt="صورة من دفتر مِداد 42 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3646.webp" alt="صورة من دفتر مِداد 43 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3648.webp" alt="صورة من دفتر مِداد 44 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3649.webp" alt="صورة من دفتر مِداد 45 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3650.webp" alt="صورة من دفتر مِداد 46 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3651.webp" alt="صورة من دفتر مِداد 47 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3652.webp" alt="صورة من دفتر مِداد 48 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3653.webp" alt="صورة من دفتر مِداد 49 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3654.webp" alt="صورة من دفتر مِداد 50 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3657.webp" alt="صورة من دفتر مِداد 51 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3659.webp" alt="صورة من دفتر مِداد 52 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3660.webp" alt="صورة من دفتر مِداد 53 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3661.webp" alt="صورة من دفتر مِداد 54 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3662.webp" alt="صورة من دفتر مِداد 55 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3666.webp" alt="صورة من دفتر مِداد 56 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3667.webp" alt="صورة من دفتر مِداد 57 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3668.webp" alt="صورة من دفتر مِداد 58 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3669.webp" alt="صورة من دفتر مِداد 59 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3671.webp" alt="صورة من دفتر مِداد 60 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3672.webp" alt="صورة من دفتر مِداد 61 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3673.webp" alt="صورة من دفتر مِداد 62 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3674.webp" alt="صورة من دفتر مِداد 63 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3675.webp" alt="صورة من دفتر مِداد 64 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3677.webp" alt="صورة من دفتر مِداد 65 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3678.webp" alt="صورة من دفتر مِداد 66 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3683.webp" alt="صورة من دفتر مِداد 67 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3685.webp" alt="صورة من دفتر مِداد 68 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3686.webp" alt="صورة من دفتر مِداد 69 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3687.webp" alt="صورة من دفتر مِداد 70 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3688.webp" alt="صورة من دفتر مِداد 71 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3689.webp" alt="صورة من دفتر مِداد 72 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3691.webp" alt="صورة من دفتر مِداد 73 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3692.webp" alt="صورة من دفتر مِداد 74 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3693.webp" alt="صورة من دفتر مِداد 75 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3694.webp" alt="صورة من دفتر مِداد 76 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3695.webp" alt="صورة من دفتر مِداد 77 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3696.webp" alt="صورة من دفتر مِداد 78 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3697.webp" alt="صورة من دفتر مِداد 79 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3700.webp" alt="صورة من دفتر مِداد 80 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3706.webp" alt="صورة من دفتر مِداد 81 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3708.webp" alt="صورة من دفتر مِداد 82 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3710.webp" alt="صورة من دفتر مِداد 83 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3712.webp" alt="صورة من دفتر مِداد 84 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3714.webp" alt="صورة من دفتر مِداد 85 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3715.webp" alt="صورة من دفتر مِداد 86 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3717.webp" alt="صورة من دفتر مِداد 87 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3718.webp" alt="صورة من دفتر مِداد 88 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3719.webp" alt="صورة من دفتر مِداد 89 من 90" loading="lazy" decoding="async"></figure><figure class="gal-slide"><img src="images/IMG_3720.webp" alt="صورة من دفتر مِداد 90 من 90" loading="lazy" decoding="async"></figure></div>
         <button type="button" class="gal-btn gal-prev" id="galPrev" aria-label="الصورة السابقة">→</button>
         <button type="button" class="gal-btn gal-next" id="galNext" aria-label="الصورة التالية">←</button>
         <span class="gal-count" id="galCount">1 / 90</span>
-        <span class="gal-zoom">🔍 دوس للتكبير</span>
+        <span class="gal-zoom">دوس للتكبير</span>
       </div>
       <div class="gal-thumbs" id="galThumbs" aria-label="كل صور الدفتر"></div>
     </div>
   </div>
 </section>
 
-
 <section class="band" id="videos" style="padding-top:0">
   <div class="wrap">
-    <div class="head" style="margin-bottom:18px"><div><h2>شوف مِداد بالفيديو</h2><p class="lead">3 فيديوهات قصيرة: إزاي تستخدمه، وليه اتعمل، وإعلان الطبعة التانية.</p></div></div>
+    <div class="head" style="margin-bottom:18px"><div><h2>شوف مِداد بالفيديو</h2><p class="lead">إزاي تستخدمه، وليه اتعمل، وإعلان الطبعة التانية.<span class="o-col"> الفيديوهات متصورة بالأبيض وأسود، والطريقة واحدة في النسختين.</span></p></div></div>
     <div class="vids" id="vids"><figure class="vid"><div class="vid-frame"><video src="videos/midad-how-to-use.mp4" poster="videos/poster-howto.webp" preload="none" playsinline controlslist="nodownload" aria-label="إزاي تستخدم مِداد؟"></video><button type="button" class="vid-play" aria-label="شغّل فيديو: إزاي تستخدم مِداد؟"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button></div><figcaption><span class="vn">فيديو 1</span><h3>إزاي تستخدم مِداد؟</h3><p>شرح سريع لصفحة اليوم: النية، المهام على مواقيت الصلاة، ومتابعة العبادات.</p></figcaption></figure><figure class="vid"><div class="vid-frame"><video src="videos/midad-story.mp4" poster="videos/poster-story.webp" preload="none" playsinline controlslist="nodownload" aria-label="ليه عملت مِداد؟"></video><button type="button" class="vid-play" aria-label="شغّل فيديو: ليه عملت مِداد؟"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button></div><figcaption><span class="vn">فيديو 2</span><h3>ليه عملت مِداد؟</h3><p>القصة ورا الدفتر، والفكرة اللي خلّتني أبدأ فيه.</p></figcaption></figure><figure class="vid"><div class="vid-frame"><video src="videos/midad-ad.mp4" poster="videos/poster-ad.webp" preload="none" playsinline controlslist="nodownload" aria-label="مِداد · الطبعة التانية"></video><button type="button" class="vid-play" aria-label="شغّل فيديو: مِداد · الطبعة التانية"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button></div><figcaption><span class="vn">فيديو 3</span><h3>مِداد · الطبعة التانية</h3><p>إعلان الطبعة التانية في أقل من دقيقة.</p></figcaption></figure></div>
   </div>
+
 </section>
 
 <section class="band journey" id="journey">
@@ -554,6 +632,43 @@ footer.site .copy{font-size:13px;color:#7D7462}
       <div><h3>كل شهر</h3><p>هدف على 3 مستويات، ووقفة الشهر ووسامه.</p></div>
       <div><h3>اليوم 60</h3><p>تقارن نفسك بمين كنت، وتفتح الرسالة، وتحدد رحلتك الجاية.</p></div>
     </div>
+  </div>
+</section>
+
+<section class="band" id="offers">
+  <div class="wrap">
+    <div class="head"><div><h2>واحدة ليك، وواحدة لحد بتحبه</h2><p class="lead">كل ما العدد يزيد، سعر النسخة يقل. وتقدر تطلب من النسختين في طلب واحد.</p></div></div>
+    <div class="offers o-bw">
+      <div class="offer"><img src="images/bundle-1.webp" alt="نسخة أبيض وأسود"><h3>نسخة واحدة</h3><div class="p nowrap">150 <small>ج.م</small></div><div class="sv"></div><a class="btn btn-line" href="#booking" onclick="event.preventDefault();orderBundle(1)">اطلب نسخة</a></div>
+      <div class="offer"><img src="images/bundle-2.webp" alt="نسختين أبيض وأسود"><h3>نسختين</h3><div class="p nowrap">290 <small>ج.م</small></div><div class="sv">وفّر 10 جنيه</div><a class="btn btn-gold" href="#booking" onclick="event.preventDefault();orderBundle(2)">اطلب نسختين</a></div>
+      <div class="offer"><img src="images/bundle-3.webp" alt="3 نسخ أبيض وأسود"><h3>3 نسخ</h3><div class="p nowrap">435 <small>ج.م</small></div><div class="sv">وفّر 15 جنيه</div><a class="btn btn-line" href="#booking" onclick="event.preventDefault();orderBundle(3)">اطلب 3 نسخ</a></div>
+    </div>
+    <div class="offers o-col">
+      <div class="offer"><img src="images/color/bundle-1.webp" alt="نسخة ملونة"><h3>نسخة واحدة</h3><div class="p nowrap">200 <small>ج.م</small></div><div class="sv"></div><a class="btn btn-line" href="#booking" onclick="event.preventDefault();orderBundle(1)">اطلب نسخة</a></div>
+      <div class="offer"><img src="images/color/bundle-2.webp" alt="نسختين ملونة"><h3>نسختين</h3><div class="p nowrap">380 <small>ج.م</small></div><div class="sv">وفّر 20 جنيه</div><a class="btn btn-gold" href="#booking" onclick="event.preventDefault();orderBundle(2)">اطلب نسختين</a></div>
+      <div class="offer"><img src="images/color/bundle-3.webp" alt="3 نسخ ملونة"><h3>3 نسخ</h3><div class="p nowrap">570 <small>ج.م</small></div><div class="sv">وفّر 30 جنيه</div><a class="btn btn-line" href="#booking" onclick="event.preventDefault();orderBundle(3)">اطلب 3 نسخ</a></div>
+    </div>
+    <p class="small o-col">صورة توضيحية من تصميم الغلاف.</p>
+  </div>
+</section>
+</div>
+
+<section class="band appsec" id="app">
+  <div class="wrap">
+    <div class="ap-t">
+      <h2>مِداد على موبايلك</h2>
+      <p class="lead">نفس رحلة الـ60 يوم، ومواقيت الصلاة بتتحسب لوحدها حسب مدينتك.</p>
+      <ul>
+        <li><b>أهم مهمة لكل فترة</b> والوقت الباقي للصلاة الجاية قدامك.</li>
+        <li><b>عاداتك انت</b> جنب الصلاة والأذكار وورد القرآن.</li>
+        <li><b>لو غبت، تكمّل من مكانك</b> من غير أيام فاضية.</li>
+        <li><b>اللي بتكتبه على جهازك بس</b> من غير حساب ولا إعلانات.</li>
+      </ul>
+      <p class="ap-p"><b>أسبوع مجانًا</b> وبعده 129 جنيه مرة واحدة، من غير اشتراك.</p>
+      <a class="btn btn-gold" href="app/">ابدأ الأسبوع المجاني</a>
+      <div class="ram"><h3>رحلة رمضان، جوّه التطبيق</h3><p>30 يوم: عمل لكل يوم، ومتابعة الصيام والتراويح، وختمتك يوم بيوم. أول 3 أيام مجانًا، والباقي بـ59 جنيه.</p></div>
+    </div>
+    <div class="phones"><span class="ph"><img src="images/app/s3.webp" alt="شاشة الرحلة في تطبيق مِداد" loading="lazy"></span><span class="ph"><img src="images/app/s1.webp" alt="شاشة اليوم في تطبيق مِداد" loading="lazy"></span><span class="ph"><img src="images/app/s2.webp" alt="بنك النيات في تطبيق مِداد" loading="lazy"></span></div>
   </div>
 </section>
 
@@ -610,7 +725,7 @@ footer.site .copy{font-size:13px;color:#7D7462}
   </div>
 </section>
 
-<section class="band" style="padding-top:0">
+<section class="band" id="story" style="padding-top:0">
   <div class="wrap founder">
     <img src="images/hisham-founder.jpg" alt="هشام شكرالله، مؤسس مِداد">
     <div>
@@ -623,20 +738,9 @@ footer.site .copy{font-size:13px;color:#7D7462}
   </div>
 </section>
 
-<section class="band" id="offers" style="padding-top:0">
-  <div class="wrap">
-    <div class="head"><div><h2>نسخة ليك، وواحدة هدية</h2><p class="lead">كل ما الكمية تزيد، سعر النسخة يقل. مثالي لو هتهادي صاحبك أو حد من أهلك.</p></div></div>
-    <div class="offers">
-      <div class="offer"><img src="images/bundle-1.webp" alt="نسخة واحدة"><h3>نسخة واحدة</h3><div class="p nowrap">150 <small>ج.م</small></div><div class="sv"></div><a class="btn btn-line" href="#booking" onclick="event.preventDefault();orderBundle(1)">اطلب نسخة</a></div>
-      <div class="offer top"><span class="badge">الأكثر طلبًا</span><img src="images/bundle-2.webp" alt="نسختين"><h3>نسختين</h3><div class="p nowrap">290 <small>ج.م</small></div><div class="sv">وفّر 10 جنيه</div><a class="btn btn-gold" href="#booking" onclick="event.preventDefault();orderBundle(2)">اطلب نسختين</a></div>
-      <div class="offer"><img src="images/bundle-3.webp" alt="3 نسخ"><h3>3 نسخ</h3><div class="p nowrap">435 <small>ج.م</small></div><div class="sv">وفّر 15 جنيه</div><a class="btn btn-line" href="#booking" onclick="event.preventDefault();orderBundle(3)">اطلب 3 نسخ</a></div>
-    </div>
-  </div>
-</section>
-
 <section class="band book-band" id="booking">
   <div class="wrap">
-    <div class="head"><div><h2>احجز نسختك من الطبعة الثانية</h2><p class="lead">املا بياناتك واضغط احجز. بعدها بيفتح الواتساب برسالة طلبك، اضغط «إرسال» هناك عشان حجزك يتأكد.</p></div></div>
+    <div class="head"><div><h2>احجز دفترك من الطبعة الثانية</h2><p class="lead">املا بياناتك واضغط احجز. بعدها بيفتح الواتساب برسالة طلبك، اضغط «إرسال» هناك عشان حجزك يتأكد.</p></div></div>
     <div class="bk">
       <form id="madadOrderForm" onsubmit="submitOrder(event)">
         <div class="hp-field" aria-hidden="true">
@@ -657,14 +761,14 @@ footer.site .copy{font-size:13px;color:#7D7462}
           <div class="form-group">
             <label for="cust_location">مكان التوصيل</label>
             <select id="cust_location" required onchange="calculateTotal(); toggleGovernorateField(); togglePaymentOptions();">
-              <option value="" disabled selected>اختر مكان التوصيل...</option>
-              <option value="داخل مصر">داخل مصر</option>
+              <option value="" disabled>اختر مكان التوصيل...</option>
+              <option value="داخل مصر" selected>داخل مصر</option>
               <option value="خارج مصر">خارج مصر</option>
             </select>
           </div>
           <div class="form-group" id="governorateGroup" style="display:none;">
             <label for="cust_governorate">المحافظة</label>
-            <select id="cust_governorate">
+            <select id="cust_governorate" onchange="calculateTotal()">
               <option value="" disabled selected>اختر المحافظة...</option>
               <option value="القاهرة">القاهرة</option>
               <option value="الجيزة">الجيزة</option>
@@ -696,15 +800,13 @@ footer.site .copy{font-size:13px;color:#7D7462}
             </select>
           </div>
         </div>
-        <div class="form-group">
-          <label for="cust_copies">عدد النسخ المطلوبة</label>
-          <div class="qty">
-            <button type="button" aria-label="نسخة أقل" onclick="stepCopies(-1)">−</button>
-            <input type="number" id="cust_copies" min="1" value="1" required oninput="calculateTotal()" onchange="calculateTotal()">
-            <button type="button" aria-label="نسخة زيادة" onclick="stepCopies(1)">+</button>
-          </div>
-          <div class="qty-hint">اطلب نسختين داخل مصر بـ290 جنيه بدل 300، ومن 3 نسخ فأكتر بـ145 جنيه للنسخة</div>
-        </div>
+        <fieldset class="form-group" id="pickEd">
+          <legend>عايز كام من كل نسخة؟</legend>
+          <div class="pick" data-k="bw"><img src="images/madad-cover-front.webp" alt=""><div><b>أبيض وأسود</b><small>150 ج للنسخة</small></div><div class="qty"><button type="button" aria-label="أبيض وأسود: نسخة أقل" onclick="stepEd('bw',-1)">−</button><input type="number" id="q_bw" min="0" value="1" aria-label="عدد نسخ الأبيض وأسود" oninput="calculateTotal()"><button type="button" aria-label="أبيض وأسود: نسخة زيادة" onclick="stepEd('bw',1)">+</button></div></div>
+          <div class="pick" data-k="col"><img src="images/color/cover.webp" alt=""><div><b>ملونة</b><small>200 ج للنسخة</small></div><div class="qty"><button type="button" aria-label="ملونة: نسخة أقل" onclick="stepEd('col',-1)">−</button><input type="number" id="q_col" min="0" value="0" aria-label="عدد نسخ الملونة" oninput="calculateTotal()"><button type="button" aria-label="ملونة: نسخة زيادة" onclick="stepEd('col',1)">+</button></div></div>
+          <input type="hidden" id="cust_copies" value="1">
+          <div class="qty-hint">نسختين أبيض وأسود بـ290، ومن 3 نسخ 145 للنسخة. نسختين ملونة بـ380، ومن 3 نسخ 190 للنسخة.</div>
+        </fieldset>
         <div class="form-group">
           <label>طريقة الدفع</label>
           <div class="payment-options">
@@ -722,8 +824,8 @@ footer.site .copy{font-size:13px;color:#7D7462}
         </div>
         <div class="price-container">
           <div class="price-row" id="priceSummary">الإجمالي: اختر مكان التوصيل للحساب</div>
-          <div class="shipping-note">* السعر لا يشمل مصاريف الشحن</div>
-          <div class="intl-shipping-note" id="intlShippingNote" style="display:none;"><span>سعر النسخة 20$ + 30$ شحن جوي سريع: يغطي تغليفًا آمنًا للطباعة والمظهر، رسوم الشحن الجوي الدولي، ومصاريف التحويل وتسليم الشحنة لباب بيتك خلال أسبوع تقريبًا.</span></div>
+          <div class="shipping-note" id="shipNote">الشحن بيتحسب لما تختار المحافظة</div>
+          <div class="intl-shipping-note" id="intlShippingNote" style="display:none;"><span>نسخة الأبيض وأسود 20$ + 30$ شحن جوي سريع: يغطي تغليفًا آمنًا للطباعة والمظهر، رسوم الشحن الجوي الدولي، ومصاريف التحويل وتسليم الشحنة لباب بيتك خلال أسبوع تقريبًا.</span></div>
         </div>
         <button type="submit" class="btn btn-gold submit-btn" id="submitBtn">احجز نسختك الآن</button>
         <p class="small">سيتم حفظ بياناتك وفتح الواتساب، اضغط «إرسال» هناك ليتأكد حجزك.</p>
@@ -733,14 +835,13 @@ footer.site .copy{font-size:13px;color:#7D7462}
         <ul>
           <li>✓ حجز مسبق: الكمية الأولى من الطبعة الثانية محدودة، والشحن بأسبقية الحجز</li>
           <li>✓ دفع آمن، وتأكيد على الواتساب قبل الشحن</li>
-          <li>✓ شحن لكل المحافظات: القاهرة والجيزة 70، باقي المحافظات 80، الصعيد 95 جنيه</li>
+          <li>✓ شحن لكل المحافظات: القاهرة والجيزة وإسكندرية 86، الدلتا والقناة 96، الصعيد من 106 جنيه</li>
           <li>✓ لو الدفتر وصل تالف نستبدله فورًا</li>
         </ul>
       </aside>
     </div>
   </div>
 </section>
-
 <div id="imageModal" class="modal" role="dialog" aria-label="صورة مكبّرة"><img class="modal-content" id="modalImg" alt=""></div>
 <div id="confirmModal" class="modal">
   <div class="confirm-box">
@@ -751,15 +852,18 @@ footer.site .copy{font-size:13px;color:#7D7462}
 </div>
 
 
+
 <section class="band" id="faq">
   <div class="wrap faq">
     <div><h2>قبل ما تحجز</h2><p class="lead">لو سؤالك مش هنا، كلّمنا على الواتساب.</p></div>
     <div>
-      <details open><summary>إيه الجديد في الطبعة التانية؟</summary><div><ul><li>60 يومًا كاملة من الصفحات اليومية.</li><li>رقم اليوم مطبوع على كل صفحة.</li><li>قسم النية وبنك النيات في أول الدفتر.</li><li>مراجعة كاملة للنصوص بناءً على آراء الطبعة الأولى.</li></ul></div></details>
-      <details><summary>الشحن بكام بالظبط؟</summary><div><ul><li>القاهرة والجيزة: 70 جنيه</li><li>باقي المحافظات: 80 جنيه</li><li>خط الصعيد: 95 جنيه</li><li>خارج مصر (شحن جوي): 30 دولار</li></ul></div></details>
+      <details open><summary>إيه الفرق بين الأبيض وأسود والملونة؟</summary><div>المحتوى والرحلة واحد: 120 صفحة لـ60 يوم. الملونة فيها لون لكل صلاة ولون لكل قسم، وغلافها أخضر. الأبيض وأسود صفحاته هادية وغلافه أسود.</div></details>
+      <details><summary>أجيب الدفتر ولا التطبيق؟</summary><div>لو بترتاح لما تكتب بإيدك وتبعد عن الشاشة، خد الدفتر. لو موبايلك معاك طول اليوم وعايز مواقيت الصلاة تتحسب لوحدها، خد التطبيق. كل واحد فيهم رحلة كاملة لوحده.</div></details>
+      <details><summary>إيه الجديد في الطبعة التانية؟</summary><div><ul><li>60 يومًا كاملة من الصفحات اليومية.</li><li>رقم اليوم مطبوع على كل صفحة.</li><li>قسم النية وبنك النيات في أول الدفتر.</li><li>مراجعة كاملة للنصوص بناءً على آراء الطبعة الأولى.</li></ul></div></details>
+      <details><summary>الشحن بكام بالظبط؟</summary><div><ul><li>القاهرة والجيزة وإسكندرية: 86 جنيه</li><li>المدن الجديدة: 91 جنيه</li><li>أطراف الجيزة وإسكندرية، والدلتا، ومدن القناة: 96 جنيه</li><li>الصعيد: 106 أو 111 جنيه حسب المحافظة</li><li>البحر الأحمر: 141 جنيه</li><li>الوادي الجديد وجنوب سيناء: 156 جنيه</li><li>خارج مصر (شحن جوي): 30 دولار</li></ul></div></details>
       <details><summary>التوصيل بياخد قد إيه؟</summary><div>ده حجز مسبق للطبعة التانية. بعد ما تحجز هنتواصل معاك على الواتساب نأكّد الطلب ونبلغك بميعاد الشحن، واللي حجز الأول يستلم الأول.</div></details>
       <details><summary>طرق الدفع إيه؟</summary><div>انستاباي، المحافظ الإلكترونية، بيبال للطلبات برّه مصر، أو الدفع عند الاستلام حسب المتاح في منطقتك.</div></details>
-      <details><summary>ينفع أحجز من برّه مصر؟</summary><div>أيوه، اختار «خارج مصر». السعر 20$ للنسخة + 30$ شحن جوي سريع بيوصل في حوالي أسبوع.</div></details>
+      <details><summary>ينفع أحجز من برّه مصر؟</summary><div>أيوه، اختار «خارج مصر». نسخة الأبيض وأسود بـ20$ + 30$ شحن جوي سريع بيوصل في حوالي أسبوع. سعر الملونة برّه مصر بنأكّده معاك على الواتساب.</div></details>
       <details><summary>ولو الدفتر وصل تالف؟</summary><div>نستبدله فورًا من غير أي تكلفة. ابعتلنا صورة على الواتساب ونرتّب الاستبدال.</div></details>
     </div>
   </div>
@@ -767,12 +871,11 @@ footer.site .copy{font-size:13px;color:#7D7462}
 
 <section class="band final">
   <div class="wrap">
-    <h2>«المداد أثر»، ابدأ رحلتك النهارده</h2>
-    <p>الكمية الأولى من الطبعة التانية محدودة، والشحن بأسبقية الحجز.</p>
-    <a class="btn btn-gold" href="#booking">احجز نسختك بـ 150 ج.م</a>
+    <h2>ابدأ من صلاتك الجاية</h2>
+    <p>على الورق أو على الموبايل، المهم تبدأ.</p>
+    <div class="ctas" style="justify-content:center"><a class="btn btn-gold" href="#booking">احجز دفترك</a><a class="btn btn-line" href="app/">جرّب التطبيق</a></div>
   </div>
 </section>
-
 <footer class="site">
   <div class="wrap">
     <a class="logo" href="#top" style="font-size:24px">مِداد</a>
@@ -788,13 +891,14 @@ footer.site .copy{font-size:13px;color:#7D7462}
     <span class="copy">© مِداد · وعي · عبادة · إنتاج</span>
   </div>
 </footer>
-
 <a class="wa-float" href="https://wa.me/201556518997?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%86%20%D8%AF%D9%81%D8%AA%D8%B1%20%D9%85%D9%90%D8%AF%D8%A7%D8%AF" target="_blank" rel="noopener" aria-label="كلّمنا على واتساب"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.07.9.92-2.99-.2-.31a8.2 8.2 0 1 1 6.85 3.73zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.96-.15.17-.29.19-.54.06a6.7 6.7 0 0 1-1.97-1.22 7.4 7.4 0 0 1-1.37-1.7c-.14-.25 0-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48a.92.92 0 0 0-.67.31 2.8 2.8 0 0 0-.87 2.08 4.9 4.9 0 0 0 1.02 2.58c.13.17 1.76 2.69 4.27 3.77.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.15-1.18-.06-.1-.22-.16-.47-.28z"/></svg><span>كلّمنا واتساب</span></a>
 
-<div class="sticky"><div><b>150 ج.م</b><s>250</s></div><a class="btn btn-gold" href="#booking" style="min-height:46px">احجز نسختك</a></div>
+
+<div class="sticky"><div><b><span class="o-bw">150 ج.م</span><span class="o-col">200 ج.م</span></b></div><a class="btn btn-gold" href="#booking" style="min-height:46px">احجز دفترك</a></div>
 
 <script>
 {
+window.edListeners=[];
 const slots=[
  {k:'بعد الفجر',t:['ورد القرآن صفحتين','مذاكرة الفصل التالت'],d:[1],w:'<b>أول اليوم وأصفاه.</b> الوقت اللي بعد الفجر للحاجات اللي محتاجة تركيز: وردك، ومذاكرة أو شغل تقيل.'},
  {k:'بعد الظهر',t:['المحاضرة / الشغل','تسليم التقرير'],d:[0],w:'<b>قلب اليوم.</b> هنا مهام الشغل أو الجامعة، ونيّتك فيها الكسب الحلال ونفع الناس.'},
@@ -804,7 +908,7 @@ const slots=[
 ];
 const tabs=document.getElementById('tabs'),rows=document.getElementById('rows'),why=document.getElementById('why');
 tabs.innerHTML=slots.map((s,i)=>`<button type="button" role="tab" aria-selected="${i===0}" data-i="${i}">${s.k}</button>`).join('');
-rows.innerHTML=slots.map((s,i)=>`<div class="row" data-i="${i}"><em>${s.k}</em><ul>${s.t.map((x,j)=>`<li class="${s.d.includes(j)?'done':''}">${x}</li>`).join('')}</ul></div>`).join('');
+rows.innerHTML=slots.map((s,i)=>`<div class="row pr${i}" data-i="${i}"><em>${s.k}</em><ul>${s.t.map((x,j)=>`<li class="${s.d.includes(j)?'done':''}">${x}</li>`).join('')}</ul></div>`).join('');
 const pick=i=>{tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.i==i));rows.querySelectorAll('.row').forEach(r=>r.classList.toggle('cur',r.dataset.i==i));why.innerHTML=slots[i].w};
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)});
 pick(0);
@@ -817,7 +921,7 @@ const info=n=>{
  return 'صفحة يومية: نية اليوم، مهامك على مواقيت الصلاة، متابعة العبادات، وانتصار اليوم.';
 };
 const rib=document.getElementById('ribbon'),di=document.getElementById('dayinfo');
-rib.innerHTML=Array.from({length:60},(_,i)=>{const n=i+1,c=n===1?'start':(n===30||n===60)?'key':n%7===0?'rest':'';return `<button type="button" class="${c}" data-n="${n}" aria-label="اليوم ${n}"></button>`}).join('');
+rib.innerHTML=Array.from({length:60},(_,i)=>{const n=i+1,c=n===1?'start':(n===30||n===60)?'key':n%7===0?'rest':'';return `<button type="button" class="${c} w${Math.min(9,Math.ceil(n/7))}" data-n="${n}" aria-label="اليوم ${n}"></button>`}).join('');
 const sel=n=>{rib.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b.dataset.n==n));di.innerHTML=`<b>اليوم ${n}</b>${info(n)}`};
 rib.addEventListener('click',e=>{const b=e.target.closest('button');if(b)sel(+b.dataset.n)});
 sel(1);
@@ -876,19 +980,33 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
     }
     if (location === "داخل مصر") {
       if (intlNote) intlNote.style.display = 'none';
-      let total;
-      if (copies === 1) total = 150;
-      else if (copies === 2) total = 290;
-      else total = copies * 145;
-      return `${total} جنيه مصري (${copies} نسخة)`;
+      const c = edCounts(), items = edPrice('bw', c.bw) + edPrice('col', c.col);
+      const gov = document.getElementById('cust_governorate').value, ship = SHIP[gov], note = document.getElementById('shipNote');
+      if (!gov) note.textContent = 'الشحن بيتحسب لما تختار المحافظة';
+      else if (typeof ship === 'number') { note.textContent = `الدفاتر ${items} جنيه + الشحن ${ship} جنيه`; return `${items + ship} جنيه (${edText()})`; }
+      else note.textContent = ship ? `+ الشحن ${ship} جنيه حسب مدينتك` : '+ الشحن هنأكّده معاك على الواتساب';
+      return `${items} جنيه (${edText()})`;
     }
     if (intlNote) intlNote.style.display = 'flex';
+    document.getElementById('shipNote').textContent = '';
+    if (edCounts().col) return `هنأكّد لك السعر على الواتساب (${edText()})`;
     const copiesTotal = copies * 20;
     const grandTotal = copiesTotal + 30;
     return `${grandTotal}$ (${copiesTotal}$ ثمن ${copies} نسخة + 30$ شحن جوي)`;
   }
 
+  // ===== نسختين في نفس الطلب =====
+  const SHIP = {'القاهرة':86,'الجيزة':86,'الإسكندرية':86,'الدقهلية':96,'الشرقية':96,'القليوبية':96,'كفر الشيخ':96,'المنوفية':96,'الغربية':96,'دمياط':96,'البحيرة':96,'بورسعيد':96,'الإسماعيلية':96,'السويس':96,'الفيوم':'106 أو 111','بني سويف':'106 أو 111','المنيا':'106 أو 111','أسيوط':'106 أو 111','سوهاج':'106 أو 111','قنا':'106 أو 111','الأقصر':'106 أو 111','أسوان':'106 أو 111','البحر الأحمر':141,'الوادي الجديد':156,'جنوب سيناء':156};
+  const PRICES = { bw: [150, 290, 145], col: [200, 380, 190] };
+  function edPrice(k, n) { const p = PRICES[k]; return n <= 0 ? 0 : n === 1 ? p[0] : n === 2 ? p[1] : n * p[2]; }
+  function edCounts() { const v = id => Math.max(0, parseInt(document.getElementById(id).value) || 0); return { bw: v('q_bw'), col: v('q_col') }; }
+  function edText() { const c = edCounts(), t = []; if (c.bw) t.push(`${c.bw} أبيض وأسود`); if (c.col) t.push(`${c.col} ملونة`); return t.join(' + ') || 'اختار نسخة'; }
+  function stepEd(k, d) { const el = document.getElementById('q_' + k); el.value = Math.max(0, (parseInt(el.value) || 0) + d); calculateTotal(); }
+  function setEdCounts(bw, col) { document.getElementById('q_bw').value = bw; document.getElementById('q_col').value = col; calculateTotal(); }
+
   function calculateTotal() {
+    const cc = edCounts();
+    document.getElementById('cust_copies').value = cc.bw + cc.col;
     const summaryBox = document.getElementById('priceSummary');
     const totalText = getCalculatedTotalText();
     summaryBox.innerHTML = totalText === "اختر مكان التوصيل للحساب" ? `الإجمالي: ${totalText}` : `الإجمالي: <strong>${totalText}</strong>`;
@@ -935,11 +1053,12 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
     }
   }
 
+  // «داخل مصر» متعلّمة من الأول عشان الحجز يبقى أسرع
+  toggleGovernorateField(); togglePaymentOptions(); calculateTotal();
+
   // زرار "اطلب X نسخ" في قسم عروض الكمية — يملأ الفورم وينزل له مباشرة
   function orderBundle(copies) {
-    const copiesInput = document.getElementById('cust_copies');
-    copiesInput.value = copies;
-    calculateTotal();
+    if (document.documentElement.dataset.ed === 'col') setEdCounts(0, copies); else setEdCounts(copies, 0);
     document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
     setTimeout(() => { document.getElementById('cust_name').focus(); }, 500);
   }
@@ -952,13 +1071,28 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
 
   // عداد زوار صفحة الحجز (٢٣/١٢): عدّ مجمّع بس، من غير أي بيانات عن الزائر.
   // كل زائر بيتحسب مرة واحدة في الجلسة لكل خطوة: فتح الصفحة، وصل للفورم، ضغط «احجز».
+  // المصدر (٢٩/١٢): اسم المنصة بس من الرابط (?from=instagram)، أو من الموقع اللي جه منه.
+  const madadSrc = (function () {
+    let s = '';
+    try {
+      const q = new URLSearchParams(location.search);
+      s = (q.get('from') || q.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30);
+      if (!s) s = sessionStorage.getItem('madad_src') || '';
+      if (!s) {
+        const r = document.referrer, m = [[/instagram\./, 'instagram'], [/facebook\.|fb\./, 'facebook'], [/tiktok\./, 'tiktok'], [/youtube\.|youtu\.be/, 'youtube'], [/\/\/(www\.)?(t\.me|telegram\.)|org\.telegram/, 'telegram'], [/google\./, 'google']].find(function (x) { return x[0].test(r); });
+        s = m ? m[1] : 'direct';
+      }
+      sessionStorage.setItem('madad_src', s);
+    } catch (_) {}
+    return s || 'direct';
+  })();
   function madadCount(ev) {
     try {
       const k = 'madad_counted_' + ev;
       if (sessionStorage.getItem(k)) return;
       sessionStorage.setItem(k, '1');
     } catch (_) {}
-    try { fetch(ORDERS_API_URL + '?ev=' + ev, { method: 'GET', mode: 'no-cors', keepalive: true }); } catch (_) {}
+    try { fetch(ORDERS_API_URL + '?ev=' + ev + '&src=' + madadSrc, { method: 'GET', mode: 'no-cors', keepalive: true }); } catch (_) {}
   }
   madadCount('view');
   (function () {
@@ -973,6 +1107,7 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
   function submitOrder(e) {
     e.preventDefault();
     if (document.getElementById('cust_website').value.trim() !== '') return;
+    if (Number(document.getElementById('cust_copies').value) < 1) { alert('اختار نسخة واحدة على الأقل.'); document.getElementById('q_bw').focus(); return; }
     madadCount('send');
 
     const btn = document.getElementById('submitBtn');
@@ -985,6 +1120,7 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
     const governorateVal = document.getElementById('cust_governorate').value;
     const copies = document.getElementById('cust_copies').value;
     const notesVal = document.getElementById('cust_notes').value;
+    const counts = edCounts(), edition = edText();
     const paymentMethodEl = document.querySelector('input[name="payment_method"]:checked');
     const paymentMethod = paymentMethodEl ? paymentMethodEl.value : "الدفع عند الاستلام";
 
@@ -996,7 +1132,10 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
       body: JSON.stringify({
         name: name,
         phone: phone,
-        address: notesVal || 'لم يُذكر عنوان تفصيلي',
+        address: `[${edition}] ` + (notesVal || 'لم يُذكر عنوان تفصيلي'),
+        edition: edition,
+        bwCopies: counts.bw,
+        colorCopies: counts.col,
         governorate: locationVal === 'داخل مصر' ? governorateVal : 'خارج مصر',
         location: locationVal,
         quantity: copies,
@@ -1013,11 +1152,13 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
           btn.innerText = "احجز نسختك الآن";
           return;
         }
+        madadCount('done');
 
-        const totalText = data.currency === 'دولار' ? `${data.price}$` : `${data.price} جنيه`;
+        const unsure = locationVal === 'داخل مصر' ? typeof SHIP[governorateVal] !== 'number' : counts.col > 0;
+        const totalText = unsure ? (getCalculatedTotalText() + ' ' + document.getElementById('shipNote').textContent).trim() : data.currency === 'دولار' ? `${data.price}$` : `${data.price} جنيه`;
         const govLine = locationVal === 'داخل مصر' && governorateVal ? `\n• *المحافظة:* ${governorateVal}` : '';
         
-        const whatsappMsg = `السلام عليكم، أود تأكيد حجزي لدفتر مِداد 📚\n\n• *رقم الطلب:* ${data.orderId}\n• *الاسم:* ${name}\n• *الهاتف:* ${phone}\n• *مكان التوصيل:* ${locationVal}${govLine}\n• *عدد النسخ:* ${copies}\n• *طريقة الدفع:* ${paymentMethod}\n• *الإجمالي:* ${totalText}\n• *ملاحظات/عنوان:* ${notesVal || 'لا يوجد'}`;
+        const whatsappMsg = `السلام عليكم، أود تأكيد حجزي لدفتر مِداد 📚\n\n• *رقم الطلب:* ${data.orderId}\n• *الاسم:* ${name}\n• *الهاتف:* ${phone}\n• *مكان التوصيل:* ${locationVal}${govLine}\n• *النسخ:* ${edition}\n• *طريقة الدفع:* ${paymentMethod}\n• *الإجمالي:* ${totalText}\n• *ملاحظات/عنوان:* ${notesVal || 'لا يوجد'}`;
 
         const whatsappUrl = `https://wa.me/${targetWhatsAppNumber}?text=${encodeURIComponent(whatsappMsg)}`;
 
@@ -1030,7 +1171,7 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
       })
       .catch(() => {
         const govLine = locationVal === 'داخل مصر' && governorateVal ? `\n• *المحافظة:* ${governorateVal}` : '';
-        const fallbackMsg = `السلام عليكم، أود تأكيد حجزي لدفتر مِداد 📚\n\n• *الاسم:* ${name}\n• *الهاتف:* ${phone}\n• *مكان التوصيل:* ${locationVal}${govLine}\n• *عدد النسخ:* ${copies}\n• *طريقة الدفع:* ${paymentMethod}\n• *ملاحظات/عنوان:* ${notesVal || 'لا يوجد'}`;
+        const fallbackMsg = `السلام عليكم، أود تأكيد حجزي لدفتر مِداد 📚\n\n• *الاسم:* ${name}\n• *الهاتف:* ${phone}\n• *مكان التوصيل:* ${locationVal}${govLine}\n• *النسخ:* ${edition}\n• *طريقة الدفع:* ${paymentMethod}\n• *ملاحظات/عنوان:* ${notesVal || 'لا يوجد'}`;
         const whatsappUrl = `https://wa.me/${targetWhatsAppNumber}?text=${encodeURIComponent(fallbackMsg)}`;
         
         openConfirmModal(whatsappUrl);
@@ -1066,7 +1207,7 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
 
     if (name) document.getElementById('cust_name').value = name;
     if (phone) document.getElementById('cust_phone').value = phone;
-    if (copies > 0 && copies < 1000) document.getElementById('cust_copies').value = copies;
+    if (copies > 0 && copies < 1000) { if (/ملون|color/i.test(params.get('e') || '')) setEdCounts(0, copies); else setEdCounts(copies, 0); }
 
     const isAbroad = /خارج|بره|برا/.test(govRaw);
     const locSel = document.getElementById('cust_location');
@@ -1125,7 +1266,7 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', prefillOrderFromLink);
   else prefillOrderFromLink();
 
-  function stepCopies(d){const el=document.getElementById('cust_copies');el.value=Math.max(1,(parseInt(el.value)||1)+d);calculateTotal();}
+  calculateTotal();
 
 </script>
 <script>
@@ -1296,12 +1437,16 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
 
   // معرض صور المنتج
   const track=$('galTrack'); if(!track) return;
-  const slides=[...track.children], th=$('galThumbs'), count=$('galCount'); let cur=0;
-  const srcs=slides.map(s=>s.querySelector('img').getAttribute('src'));
-  th.innerHTML=srcs.map((u,k)=>`<button type="button" aria-label="صورة ${k+1}"><img src="${u}" alt="" loading="lazy" decoding="async"></button>`).join('');
-  const tbs=[...th.children];
+  const th=$('galThumbs'), count=$('galCount'); let slides=[], srcs=[], tbs=[], cur=0;
+  const bwHTML=track.innerHTML;
+  const colPages=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 15, 16, 21, 22, 24, 25, 31, 32, 34, 42, 54, 55, 57, 69, 79, 103, 104, 106, 107, 108, 109, 119, 120];
+  const colSrc=['images/color/cover.webp'].concat(colPages.map(n=>'images/color/p'+String(n).padStart(3,'0')+'.webp'));
+  const colHTML=colSrc.map((u,k)=>`<figure class="gal-slide"><img src="${u}" alt="${k?'صفحة '+colPages[k-1]+' من النسخة الملونة':'غلاف النسخة الملونة'}" ${k>1?'loading="lazy"':''} decoding="async"></figure>`).join('');
+  const fill=ed=>{ track.innerHTML=ed==='col'?colHTML:bwHTML; slides=[...track.children]; srcs=slides.map(s=>s.querySelector('img').getAttribute('src')); cur=0;
+    th.innerHTML=srcs.map((u,k)=>`<button type="button" aria-label="صورة ${k+1}"><img src="${u}" alt="" loading="lazy" decoding="async"></button>`).join(''); tbs=[...th.children]; tbs[0].classList.add('on'); count.textContent='1 / '+slides.length; track.scrollLeft=0; };
+  fill(document.documentElement.dataset.ed); window.edListeners.push(fill);
   const center=(box,el,smooth)=>{ const b=box.getBoundingClientRect(), r=el.getBoundingClientRect(); box.scrollBy({left:(r.left+r.width/2)-(b.left+b.width/2),behavior:smooth?'smooth':'auto'}); };
-  const mark=k=>{ if(k===cur && tbs[k].classList.contains('on')) return; tbs[cur]&&tbs[cur].classList.remove('on'); cur=k; tbs[k].classList.add('on'); count.textContent=(k+1)+' / '+slides.length; center(th,tbs[k],true); };
+  const mark=k=>{ if(!tbs[k]||(k===cur && tbs[k].classList.contains('on'))) return; tbs[cur]&&tbs[cur].classList.remove('on'); cur=k; tbs[k].classList.add('on'); count.textContent=(k+1)+' / '+slides.length; center(th,tbs[k],true); };
   const goTo=k=>{ k=(k+slides.length)%slides.length; const near=Math.abs(k-cur)<=1; center(track,slides[k],near); mark(k); };
   let raf=0;
   track.addEventListener('scroll',()=>{ cancelAnimationFrame(raf); raf=requestAnimationFrame(()=>{ const b=track.getBoundingClientRect(), mid=b.left+b.width/2; let best=0,bd=1e9; slides.forEach((s,k)=>{ const r=s.getBoundingClientRect(), d=Math.abs(r.left+r.width/2-mid); if(d<bd){bd=d;best=k} }); mark(best); }); },{passive:true});
@@ -1309,7 +1454,6 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
   $('galPrev').addEventListener('click',()=>goTo(cur-1));
   th.addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) goTo(tbs.indexOf(b)); });
   track.addEventListener('click',e=>{ const f=e.target.closest('.gal-slide'); if(f) openLB(srcs, slides.indexOf(f)); });
-  tbs[0].classList.add('on');
 })();
 </script>
 
@@ -1333,6 +1477,25 @@ all.forEach(f=>{
     var on=en[0].isIntersecting;
     bars.forEach(function(el){el.classList.toggle('at-form',on);});
   },{threshold:0}).observe(form);
+})();
+</script>
+<script>
+/* ===== زرار النسختين: بيبدّل الموقع كله ===== */
+(function(){
+  const root=document.documentElement;
+  window.setEd=function(ed,go){
+    root.dataset.ed=ed; try{localStorage.setItem('madad_ed',ed)}catch(_){}
+    document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===ed));
+    window.edListeners.forEach(f=>f(ed));
+    if(go) document.getElementById('notebook').scrollIntoView({behavior:'smooth'});
+  };
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(!b)return;e.preventDefault();setEd(b.dataset.set,b.hasAttribute('data-go'))});
+  document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===root.dataset.ed));
+  // الحجز يمشي مع النسخة المختارة، لحد ما العميل يغيّر العدد بنفسه
+  let touched=false; const pe=document.getElementById('pickEd');
+  ['click','input'].forEach(ev=>pe.addEventListener(ev,()=>{touched=true}));
+  const sync=ed=>{ if(touched||/[?&]q=/.test(location.search)) return; ed==='col'?setEdCounts(0,1):setEdCounts(1,0); };
+  window.edListeners.push(sync); sync(root.dataset.ed);
 })();
 </script>
 </body>
