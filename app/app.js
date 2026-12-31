@@ -4,7 +4,7 @@
 
 /* ============ الإعدادات ============ */
 const CFG = {
-  VERSION: '1.1.10',
+  VERSION: '1.1.11',
   FREE_DAYS: 7,                 // الأسبوع الأول مجاني
   PRICE: 129,                   // السعر بالجنيه (مرة واحدة)
   PRICE_USD: 7.99,              // خارج مصر (دولار)
@@ -123,7 +123,7 @@ function idb(op, val, key = 't') {
   });
 }
 /* بصمة الجهاز: من خصائص ثابتة في الجهاز نفسه (الشاشة، المعالج، الذاكرة، كارت الشاشة، الموديل، المنطقة الزمنية)
-   — مش من التخزين، فمسح التطبيق وتنزيله تاني ما يغيّرهاش. بتتبعت للسيرفر كـ hash بس، من غير أي بيانات شخصية. */
+   — مش من التخزين. ممكن تتشابه بين جهازين من نفس الموديل، فبتستخدم للعدّ بس. بتتبعت للسيرفر كـ hash بس، من غير أي بيانات شخصية. */
 let FP = '';
 async function fingerprint() {
   if (FP) return FP;
@@ -157,19 +157,23 @@ async function initTrial(wait) {
   const b = await idb(false);
   const recs = [a, b].filter(x => x && x.f > 0);
   // أقدم بداية وأحدث آخر ظهور من أي مكان محفوظ — مسح مكان واحد ما يرجّعش التجربة
-  const f = recs.length ? Math.min(...recs.map(x => x.f)) : now;
+  let f = recs.length ? Math.min(...recs.map(x => x.f)) : now;
+  const reset = recs.find(x => x.n); if (reset) f = reset.f;
   const l = recs.length ? Math.max(...recs.map(x => x.l || x.f)) : now;
+  // اللي ما كمّلش شاشات البداية ما استخدمش التجربة: أسبوعه يبدأ من دلوقتي، مرة واحدة بس (n) لكل جهاز
+  const fresh = !S.onboarded && recs.length > 0 && !recs.some(x => x.n) && now - f >= TRIAL_DAYS * DAY, nn = fresh || recs.some(x => x.n) ? 1 : 0;
+  if (fresh) f = now;
   const srv = recs.some(x => x.s);                      // السيرفر سجّل الجهاز ده قبل كده
   const clockBack = now < l - 36 * 3600e3;             // تاريخ الجهاز اترجع لورا
-  await putTrial({ f, l: Math.max(l, now), s: srv ? 1 : 0 }, clockBack);
-  // السيرفر بيفتكر أول تشغيل لكل جهاز (بالبصمة) — فمسح التطبيق وتنزيله تاني ما يرجّعش التجربة.
+  await putTrial({ f, l: Math.max(l, now), s: srv ? 1 : 0, n: nn }, clockBack);
+  // السيرفر بيسجّل التجربة للعدّ بس. البصمة بتتشابه بين الموبايلات اللي من نفس الموديل، فما ينفعش نحسب بيها إن التجربة خلصت.
   // بيشتغل في الخلفية عشان التطبيق يفتح على طول.
   if (LIC) return;
   const chk = (async () => {
     let r = null, off = false;
     try { r = await api({ act: 'trial', fp: await fingerprint(), first: f, ref: inviteRef(), os: osKind() }, 8000); } catch (e) { off = true; }
     const was = trial.expired;
-    if (r && r.ok && r.f > 0) await putTrial({ f: Math.min(f, r.f), l: Math.max(l, now), s: 1 }, clockBack);
+    if (r && r.ok && r.f > 0) await putTrial({ f, l: Math.max(l, now), s: 1, n: nn }, clockBack);
     else if (off && !srv && now - f > 3 * DAY) { trial.needNet = true; trial.expired = true; }   // لازم يتسجّل على السيرفر مرة (أول ٣ أيام مسموحة من غير نت)
     if (trial.expired !== was && !LIC) rerender();
   })();
@@ -1138,7 +1142,8 @@ let lastRoute = '';
 function route() {
   const raw = location.hash.replace(/^#\/?/, '') || (S.onboarded ? 'today' : 'start/0');
   const [path, q] = raw.split('?'); const [name, arg] = path.split('/');
-  if (!S.onboarded && !['start', 'unlock', 'ramadan'].includes(name)) { location.replace('#/start/0'); return; }
+  if (!S.onboarded && !['start', 'unlock', 'ramadan', 'expired', 'more'].includes(name)) { location.replace('#/start/0'); return; }
+  if (name === 'expired' && (LIC || !trial.expired)) { location.replace(S.onboarded ? '#/today' : '#/start/0'); return; }
   if (!LIC && trial.expired && !['unlock', 'more', 'expired', 'ramadan'].includes(name)) { location.replace('#/expired'); return; }
   const fn = Object.prototype.hasOwnProperty.call(V, name) ? V[name] : V.today;
   const same = raw === lastRoute, y = scrollY;
