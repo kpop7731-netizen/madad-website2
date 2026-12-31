@@ -4,7 +4,7 @@
 
 /* ============ الإعدادات ============ */
 const CFG = {
-  VERSION: '1.1.11',
+  VERSION: '1.1.12',
   FREE_DAYS: 7,                 // الأسبوع الأول مجاني
   PRICE: 129,                   // السعر بالجنيه (مرة واحدة)
   PRICE_USD: 7.99,              // خارج مصر (دولار)
@@ -1357,6 +1357,38 @@ async function share() {
 }
 let deferredInstall = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; });
+addEventListener('appinstalled', () => { deferredInstall = null; try { localStorage.setItem('midad.inst', JSON.stringify({ done: 1 })); } catch (e) {} $('#sheet').classList.remove('open'); toast('مِداد نزل على موبايلك ✨ هتلاقيه وسط تطبيقاتك'); });
+/* رسالة «نزّل مِداد على موبايلك»: بتظهر أول ما يفتح من المتصفح على الموبايل.
+   ما بتظهرش جوه التطبيق المثبّت ولا نسخة جوجل بلاي. لو قال «بعدين» ترجع بعد ٣ أيام، ٣ مرات بالكتير. */
+async function installHint() {
+  const ua = navigator.userAgent, ios = osKind() === 'ios', droid = osKind() === 'android';
+  if ((!ios && !droid) || (!LIC && trial.expired)) return;
+  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone || PLAY.on || document.referrer.startsWith('android-app://' + CFG.PLAY_PACKAGE)) return;
+  let h = {}; try { h = JSON.parse(localStorage.getItem('midad.inst')) || {}; } catch (e) {}
+  if (h.done || h.n >= 3 || Date.now() - (h.at || 0) < 3 * DAY) return;
+  const inApp = /FBAN|FBAV|FB_IAB|Instagram|musical_ly|Bytedance|TikTok|Telegram|; wv\)/i.test(ua);   // متصفح جوه فيسبوك وأخواته: ما بيثبّتش
+  for (let i = 0; i < 8 && droid && !inApp && !deferredInstall; i++) await new Promise(res => setTimeout(res, 500));   // نستنى زر التثبيت بتاع كروم
+  const sh = $('#sheet');
+  if (/^#\/unlock/.test(location.hash) || document.querySelector('.sheet.open,.modal.open') || /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName || '')) return;
+  const steps = a => `<ol class="ihs">${a.map(x => `<li>${x}</li>`).join('')}</ol>`;
+  let how, go = '';
+  if (inApp) {
+    how = `<p class="pr">إنت فاتح مِداد من جوه تطبيق تاني. افتحه في ${ios ? 'Safari' : 'Chrome'} الأول، وبعدها نزّله.</p>`;
+    if (droid) go = `<a class="btn wide" id="ihGo" href="intent://${location.host}${location.pathname}${location.search}#Intent;scheme=https;package=com.android.chrome;end">افتحه في Chrome</a>`;
+    else how += steps(['اضغط زر القائمة (•••) في الشاشة دي', 'اختر «فتح في المتصفح»']);
+  } else if (ios) how = steps(['اضغط زر المشاركة <svg class="shr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg> في المتصفح', 'انزل واختر «إضافة إلى الشاشة الرئيسية»', 'اضغط «إضافة»، وافتح مِداد من الأيقونة'])
+      + (S.onboarded ? '<p class="muted small">على الآيفون، النسخة اللي على الشاشة الرئيسية بتبدأ فاضية. احفظ نسخة احتياطية الأول من «المزيد» عشان تنقل اللي كتبته.</p>' : '');
+  else if (deferredInstall) { how = ''; go = '<button class="btn wide" id="ihGo">نزّله على موبايلي</button>'; }
+  else how = steps(['افتح قائمة المتصفح (⋮)', 'اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»']);
+  sh.innerHTML = `<div class="sheetin inst"><div class="grab"></div>
+    <div class="ihh"><img src="icons/icon-192.png?v=${CFG.VERSION}" alt="" width="64" height="64"><div><h3 class="h3">نزّل مِداد على موبايلك</h3><p>يفتح من أيقونته زي أي تطبيق، ويشتغل من غير إنترنت.</p></div></div>
+    ${how}${go}<button class="btn ghost wide" id="ihNo">${go ? 'بعدين' : 'تمام'}</button></div>`;
+  try { localStorage.setItem('midad.inst', JSON.stringify({ n: (h.n || 0) + 1, at: Date.now() })); } catch (e) {}
+  const close = () => sh.classList.remove('open');
+  sh.onclick = e => { if (e.target === sh || e.target.closest('#ihNo')) close(); };
+  if (go && !inApp) $('#ihGo').onclick = () => { close(); install(); };
+  sh.classList.add('open');
+}
 function install() {
   if (matchMedia('(display-mode: standalone)').matches) return toast('مِداد مثبّت بالفعل على جهازك');
   if (deferredInstall) { deferredInstall.prompt(); deferredInstall = null; return; }
@@ -1453,6 +1485,7 @@ function officialHost() {
   checkBadges(true);
   route();
   initUpdates();
+  setTimeout(installHint, 1200);
 })();
 
 /* ============ التحديثات ============
