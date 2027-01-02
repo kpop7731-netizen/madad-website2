@@ -504,6 +504,14 @@ fieldset.form-group{min-inline-size:0}#pickEd legend{font-weight:600;font-size:1
 }
 </style>
 <script>document.documentElement.dataset.ed=(function(){try{var q=new URLSearchParams(location.search).get("e")||"";if(/ملون|color/i.test(q))return"col";return localStorage.getItem("madad_ed")==="col"?"col":"bw"}catch(_){return"bw"}})()</script>
+<style>
+#priceSummary .pl{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;font-size:19px;line-height:1.5;border-bottom:1px solid rgba(0,0,0,.12)}
+#priceSummary .pl b{font-size:22px;font-weight:700;white-space:nowrap}
+#priceSummary .pl-t{border-bottom:0;padding-top:14px;font-size:23px;font-weight:700}
+#priceSummary .pl-t b{font-size:32px}
+#priceSummary .pl-w b{font-size:21px}
+#shipNote{display:none}
+</style>
 </head>
 <body>
 
@@ -824,7 +832,7 @@ fieldset.form-group{min-inline-size:0}#pickEd legend{font-weight:600;font-size:1
         </div>
         <div class="price-container">
           <div class="price-row" id="priceSummary">الإجمالي: اختر مكان التوصيل للحساب</div>
-          <div class="shipping-note" id="shipNote">الشحن بيتحسب لما تختار المحافظة</div>
+          <div class="shipping-note" id="shipNote">+ الشحن: من 86 لـ156 جنيه حسب المحافظة. اختار محافظتك يظهر لك سعرها</div>
           <div class="intl-shipping-note" id="intlShippingNote" style="display:none;"><span>نسخة الأبيض وأسود 20$، والملونة 25$، + 30$ شحن جوي سريع للطلب كله: يغطي تغليفًا آمنًا للطباعة والمظهر، رسوم الشحن الجوي الدولي، ومصاريف التحويل وتسليم الشحنة لباب بيتك خلال أسبوع تقريبًا.</span></div>
         </div>
         <button type="submit" class="btn btn-gold submit-btn" id="submitBtn">احجز نسختك الآن</button>
@@ -861,7 +869,7 @@ fieldset.form-group{min-inline-size:0}#pickEd legend{font-weight:600;font-size:1
       <details open><summary>إيه الفرق بين الأبيض وأسود والملونة؟</summary><div>المحتوى والرحلة واحد: 120 صفحة لـ60 يوم. الملونة فيها لون لكل صلاة ولون لكل قسم، وغلافها أخضر. الأبيض وأسود صفحاته هادية وغلافه أسود. ومع أي نسخة فيهم بوك مارك هدية.</div></details>
       <details><summary>أجيب الدفتر ولا التطبيق؟</summary><div>لو بترتاح لما تكتب بإيدك وتبعد عن الشاشة، خد الدفتر. لو موبايلك معاك طول اليوم وعايز مواقيت الصلاة تتحسب لوحدها، خد التطبيق. كل واحد فيهم رحلة كاملة لوحده.</div></details>
       <details><summary>إيه الجديد في الطبعة التانية؟</summary><div><ul><li>60 يومًا كاملة من الصفحات اليومية.</li><li>رقم اليوم مطبوع على كل صفحة.</li><li>قسم النية وبنك النيات في أول الدفتر.</li><li>مراجعة كاملة للنصوص بناءً على آراء الطبعة الأولى.</li></ul></div></details>
-      <details><summary>الشحن بكام بالظبط؟</summary><div><ul><li>القاهرة والجيزة وإسكندرية: 86 جنيه</li><li>المدن الجديدة: 91 جنيه</li><li>أطراف الجيزة وإسكندرية، والدلتا، ومدن القناة: 96 جنيه</li><li>الفيوم وبني سويف والمنيا: 106 جنيه</li><li>أسيوط وسوهاج وقنا والأقصر وأسوان: 111 جنيه</li><li>البحر الأحمر ومطروح: 141 جنيه</li><li>الوادي الجديد وجنوب سيناء: 156 جنيه</li><li>خارج مصر (شحن جوي): 30 دولار</li></ul></div></details>
+      <details open><summary>الشحن بكام بالظبط؟</summary><div><ul><li>القاهرة والجيزة وإسكندرية: 86 جنيه</li><li>المدن الجديدة: 91 جنيه</li><li>أطراف الجيزة وإسكندرية، والدلتا، ومدن القناة: 96 جنيه</li><li>الفيوم وبني سويف والمنيا: 106 جنيه</li><li>أسيوط وسوهاج وقنا والأقصر وأسوان: 111 جنيه</li><li>البحر الأحمر ومطروح: 141 جنيه</li><li>الوادي الجديد وجنوب سيناء: 156 جنيه</li><li>خارج مصر (شحن جوي): 30 دولار</li></ul></div></details>
       <details><summary>التوصيل بياخد قد إيه؟</summary><div>ده حجز مسبق للطبعة التانية. بعد ما تحجز هنتواصل معاك على الواتساب نأكّد الطلب ونبلغك بميعاد الشحن، واللي حجز الأول يستلم الأول.</div></details>
       <details><summary>طرق الدفع إيه؟</summary><div>انستاباي، المحافظ الإلكترونية، بيبال للطلبات برّه مصر، أو الدفع عند الاستلام حسب المتاح في منطقتك.</div></details>
       <details><summary>ينفع أحجز من برّه مصر؟</summary><div>أيوه، اختار «خارج مصر». نسخة الأبيض وأسود بـ20$ والملونة بـ25$، + 30$ شحن جوي سريع للطلب كله، وبيوصل في حوالي أسبوع.</div></details>
@@ -983,7 +991,7 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
       if (intlNote) intlNote.style.display = 'none';
       const c = edCounts(), items = edPrice('bw', c.bw) + edPrice('col', c.col);
       const gov = document.getElementById('cust_governorate').value, ship = SHIP[gov], note = document.getElementById('shipNote');
-      if (!gov) note.textContent = 'الشحن بيتحسب لما تختار المحافظة';
+      if (!gov) note.textContent = '+ الشحن: من 86 لـ156 جنيه حسب المحافظة. اختار محافظتك يظهر لك سعرها';
       else if (typeof ship === 'number') { note.textContent = `الدفاتر ${items} جنيه + الشحن ${ship} جنيه`; return `${items + ship} جنيه (${edText()})`; }
       else note.textContent = ship ? `+ الشحن ${ship} جنيه حسب مدينتك` : '+ الشحن هنأكّده معاك على الواتساب';
       return `${items} جنيه (${edText()})`;
@@ -1009,7 +1017,21 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
     document.getElementById('cust_copies').value = cc.bw + cc.col;
     const summaryBox = document.getElementById('priceSummary');
     const totalText = getCalculatedTotalText();
-    summaryBox.innerHTML = totalText === "اختر مكان التوصيل للحساب" ? `الإجمالي: ${totalText}` : `الإجمالي: <strong>${totalText}</strong>`;
+    if (totalText === "اختر مكان التوصيل للحساب") { summaryBox.innerHTML = `الإجمالي: ${totalText}`; return; }
+    // كل مبلغ في سطر لوحده باسمه، والإجمالي تحتهم
+    const abroad = document.getElementById('cust_location').value === 'خارج مصر';
+    const govName = document.getElementById('cust_governorate').value, fee = abroad ? 30 : SHIP[govName], cur = abroad ? '$' : ' جنيه';
+    const pBw = abroad ? cc.bw * 20 : edPrice('bw', cc.bw), pCol = abroad ? cc.col * 25 : edPrice('col', cc.col), sum = pBw + pCol;
+    const nm = (n, k) => (n === 1 ? 'الدفتر' : n === 2 ? 'دفترين' : n + (n <= 10 ? ' دفاتر' : ' دفتر')) + ' ' + k;
+    const row = (a, b, c) => `<span class="pl${c || ''}"><span>${a}</span><b>${b}</b></span>`;
+    let h = '';
+    if (cc.bw) h += row(nm(cc.bw, 'أبيض وأسود'), pBw + cur);
+    if (cc.col) h += row(nm(cc.col, 'ملون'), pCol + cur);
+    if (!cc.bw && !cc.col) h += row('اختار نسختك', '-');
+    if (typeof fee === 'number') h += row(abroad ? 'الشحن الجوي' : 'الشحن (' + govName + ')', fee + cur) + row('الإجمالي', (sum + fee) + cur, ' pl-t');
+    else if (!govName) h += row('الشحن', 'من 86 لـ156 جنيه') + row('الإجمالي', 'اختار محافظتك', ' pl-t pl-w');
+    else h += row('الشحن', 'هنأكّده على الواتساب') + row('الإجمالي', sum + cur + ' + الشحن', ' pl-t pl-w');
+    summaryBox.innerHTML = h;
   }
 
   function togglePaymentOptions() {
