@@ -768,6 +768,10 @@ fieldset.form-group{min-inline-size:0}#pickEd legend{font-weight:600;font-size:1
             <input type="tel" id="cust_phone" required inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
           </div>
         </div>
+        <div class="form-group" id="phone2Group">
+          <label for="cust_phone2">رقم تاني (عشان مندوب الشحن يوصلك لو الأول مقفول)</label>
+          <input type="tel" id="cust_phone2" inputmode="tel" autocomplete="tel" placeholder="رقم غير الرقم اللي فوق" dir="ltr" style="text-align:end">
+        </div>
         <div class="two">
           <div class="form-group">
             <label for="cust_location">مكان التوصيل</label>
@@ -812,11 +816,12 @@ fieldset.form-group{min-inline-size:0}#pickEd legend{font-weight:600;font-size:1
           </div>
         </div>
         <fieldset class="form-group" id="pickEd">
-          <legend>عايز كام من كل نسخة؟</legend>
+          <legend>عايز إيه؟ الدفتر بنسخه، أو التطبيق، أو الاتنين</legend>
           <div class="pick" data-k="bw"><img src="images/madad-cover-front.webp" alt=""><div><b>أبيض وأسود</b><small>150 ج للنسخة</small></div><div class="qty"><button type="button" aria-label="أبيض وأسود: نسخة أقل" onclick="stepEd('bw',-1)">−</button><input type="number" id="q_bw" min="0" value="1" aria-label="عدد نسخ الأبيض وأسود" oninput="calculateTotal()"><button type="button" aria-label="أبيض وأسود: نسخة زيادة" onclick="stepEd('bw',1)">+</button></div></div>
           <div class="pick" data-k="col"><img src="images/color/cover.webp" alt=""><div><b>ملونة</b><small>200 ج للنسخة</small></div><div class="qty"><button type="button" aria-label="ملونة: نسخة أقل" onclick="stepEd('col',-1)">−</button><input type="number" id="q_col" min="0" value="0" aria-label="عدد نسخ الملونة" oninput="calculateTotal()"><button type="button" aria-label="ملونة: نسخة زيادة" onclick="stepEd('col',1)">+</button></div></div>
+          <div class="pick" data-k="app"><img src="images/app/s1.webp" alt="" style="border-radius:6px"><div><b>التطبيق</b><small>129 ج مرة واحدة، وكوده يوصلك على الواتساب</small></div><div class="qty"><button type="button" aria-label="التطبيق: كود أقل" onclick="stepEd('app',-1)">−</button><input type="number" id="q_app" min="0" value="0" aria-label="عدد أكواد التطبيق" oninput="calculateTotal()"><button type="button" aria-label="التطبيق: كود زيادة" onclick="stepEd('app',1)">+</button></div></div>
           <input type="hidden" id="cust_copies" value="1">
-          <div class="qty-hint">نسختين أبيض وأسود بـ290، ومن 3 نسخ 145 للنسخة. نسختين ملونة بـ380، ومن 3 نسخ 190 للنسخة.</div>
+          <div class="qty-hint">نسختين أبيض وأسود بـ290، ومن 3 نسخ 145 للنسخة. نسختين ملونة بـ380، ومن 3 نسخ 190 للنسخة. التطبيق بيتدفع مقدّم، وكود التفعيل يوصلك على الواتساب أول ما الدفع يتأكد.</div>
         </fieldset>
         <div class="form-group">
           <label>طريقة الدفع</label>
@@ -838,7 +843,7 @@ fieldset.form-group{min-inline-size:0}#pickEd legend{font-weight:600;font-size:1
           <div class="shipping-note" id="shipNote">+ الشحن: من 86 لـ156 جنيه حسب المحافظة. اختار محافظتك يظهر لك سعرها</div>
           <div class="intl-shipping-note" id="intlShippingNote" style="display:none;"><span>نسخة الأبيض وأسود 20$، والملونة 25$، + 30$ شحن جوي سريع للطلب كله: يغطي تغليفًا آمنًا للطباعة والمظهر، رسوم الشحن الجوي الدولي، ومصاريف التحويل وتسليم الشحنة لباب بيتك خلال أسبوع تقريبًا.</span></div>
         </div>
-        <div id="payWhen"><b>مش هتدفع حاجة دلوقتي</b><p><strong>انستاباي أو محفظة:</strong> لما نسختك تجهز هنكلّمك تدفع، وبعد الدفع تتسلّم لشركة الشحن.</p><p><strong>الدفع عند الاستلام:</strong> تدفع لما الدفتر يوصلك.</p><p id="etaLine"></p></div>
+        <div id="payWhen"><b>مش هتدفع حاجة دلوقتي</b><p><strong>انستاباي أو محفظة:</strong> لما نسختك تجهز هنكلّمك تدفع، وبعد الدفع تتسلّم لشركة الشحن.</p><p><strong>الدفع عند الاستلام:</strong> تدفع لما الدفتر يوصلك.</p><p id="etaLine"></p><p id="appPayLine" style="display:none"><strong>التطبيق:</strong> بيتدفع مقدّم بانستاباي أو محفظة، فالدفع عند الاستلام مش متاح للطلب ده. أول ما الدفع يتأكد، كود التفعيل يوصلك على الواتساب.</p></div>
         <button type="submit" class="btn btn-gold submit-btn" id="submitBtn">احجز نسختك الآن</button>
         <p class="small">سيتم حفظ بياناتك وفتح الواتساب، اضغط «إرسال» هناك ليتأكد حجزك.</p>
       </form>
@@ -993,7 +998,8 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
     }
     if (location === "داخل مصر") {
       if (intlNote) intlNote.style.display = 'none';
-      const c = edCounts(), items = edPrice('bw', c.bw) + edPrice('col', c.col);
+      const c = edCounts(), items = edPrice('bw', c.bw) + edPrice('col', c.col) + c.app * APP_EGP;
+      if (!(c.bw + c.col)) { document.getElementById('shipNote').textContent = c.app ? 'التطبيق من غير شحن' : ''; return `${items} جنيه (${edText()})`; }
       const gov = document.getElementById('cust_governorate').value, ship = SHIP[gov], note = document.getElementById('shipNote');
       if (!gov) note.textContent = '+ الشحن: من 86 لـ156 جنيه حسب المحافظة. اختار محافظتك يظهر لك سعرها';
       else if (typeof ship === 'number') { note.textContent = `الدفاتر ${items} جنيه + الشحن ${ship} جنيه`; return `${items + ship} جنيه (${edText()})`; }
@@ -1002,8 +1008,9 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
     }
     if (intlNote) intlNote.style.display = 'flex';
     document.getElementById('shipNote').textContent = '';
-    const cAbroad = edCounts(), copiesTotal = cAbroad.bw * 20 + cAbroad.col * 25;
-    const grandTotal = copiesTotal + 30;
+    const cAbroad = edCounts(), copiesTotal = Math.round((cAbroad.bw * 20 + cAbroad.col * 25 + cAbroad.app * APP_USD) * 100) / 100;
+    if (!(cAbroad.bw + cAbroad.col)) return `${copiesTotal}$ (${edText()})`;
+    const grandTotal = Math.round((copiesTotal + 30) * 100) / 100;
     return `${grandTotal}$ (${edText()}: ${copiesTotal}$ + 30$ شحن جوي)`;
   }
 
@@ -1013,14 +1020,23 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
   const ETA = {'القاهرة':'3 أيام','الجيزة':'3 أيام','الإسكندرية':'3 أيام','البحر الأحمر':'أسبوع','مطروح':'أسبوع','الوادي الجديد':'أسبوع','جنوب سيناء':'15 يوم'};
   const PRICES = { bw: [150, 290, 145], col: [200, 380, 190] };
   function edPrice(k, n) { const p = PRICES[k]; return n <= 0 ? 0 : n === 1 ? p[0] : n === 2 ? p[1] : n * p[2]; }
-  function edCounts() { const v = id => Math.max(0, parseInt(document.getElementById(id).value) || 0); return { bw: v('q_bw'), col: v('q_col') }; }
-  function edText() { const c = edCounts(), t = []; if (c.bw) t.push(`${c.bw} أبيض وأسود`); if (c.col) t.push(`${c.col} ملونة`); return t.join(' + ') || 'اختار نسخة'; }
+  const APP_EGP = 129, APP_USD = 7.99;
+  function edCounts() { const v = id => { const el = document.getElementById(id); return el ? Math.max(0, parseInt(el.value) || 0) : 0; }; return { bw: v('q_bw'), col: v('q_col'), app: v('q_app') }; }
+  function edText() { const c = edCounts(), t = []; if (c.bw) t.push(`${c.bw} أبيض وأسود`); if (c.col) t.push(`${c.col} ملونة`); if (c.app) t.push(c.app === 1 ? 'التطبيق' : `${c.app} أكواد تطبيق`); return t.join(' + ') || 'اختار نسخة أو التطبيق'; }
   function stepEd(k, d) { const el = document.getElementById('q_' + k); el.value = Math.max(0, (parseInt(el.value) || 0) + d); calculateTotal(); }
   function setEdCounts(bw, col) { document.getElementById('q_bw').value = bw; document.getElementById('q_col').value = col; calculateTotal(); }
+  // التطبيق بيتدفع مقدّم: لو في الطلب، الدفع عند الاستلام يتقفل. ولو الطلب تطبيق بس، مفيش شحن ولا محافظة
+  function syncAppRules() {
+    const c = edCounts(), cod = document.getElementById('payCodOption'), abroad = document.getElementById('cust_location').value === 'خارج مصر';
+    if (cod && !abroad) { cod.style.display = c.app ? 'none' : 'flex'; if (c.app) { const i = cod.querySelector('input'); if (i) i.checked = false; } }
+    const apl = document.getElementById('appPayLine'); if (apl) apl.style.display = c.app ? 'block' : 'none';
+    const gov = document.getElementById('cust_governorate'); if (gov && !abroad) gov.required = (c.bw + c.col) > 0;
+  }
 
   function calculateTotal() {
     const cc = edCounts();
     document.getElementById('cust_copies').value = cc.bw + cc.col;
+    syncAppRules();
     const gEta = document.getElementById('cust_governorate').value, eta = ETA[gEta] || (typeof SHIP[gEta] === 'number' ? '5 أيام' : '');
     document.getElementById('etaLine').innerHTML = (eta ? `<strong>التوصيل (${gEta}):</strong> خلال ${eta} من يوم الشحن. ` : gEta ? '<strong>التوصيل:</strong> هنقولك المدة على الواتساب. ' : '<strong>التوصيل:</strong> اختار محافظتك تظهر لك المدة. ') + 'وأول ما طلبك يتشحن هتوصلك رسالة على الواتساب.';
     const summaryBox = document.getElementById('priceSummary');
@@ -1028,15 +1044,17 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
     if (totalText === "اختر مكان التوصيل للحساب") { summaryBox.innerHTML = `الإجمالي: ${totalText}`; return; }
     // كل مبلغ في سطر لوحده باسمه، والإجمالي تحتهم
     const abroad = document.getElementById('cust_location').value === 'خارج مصر';
-    const govName = document.getElementById('cust_governorate').value, fee = abroad ? 30 : SHIP[govName], cur = abroad ? '$' : ' جنيه';
-    const pBw = abroad ? cc.bw * 20 : edPrice('bw', cc.bw), pCol = abroad ? cc.col * 25 : edPrice('col', cc.col), sum = pBw + pCol;
+    const books = cc.bw + cc.col, govName = document.getElementById('cust_governorate').value, fee = !books ? 0 : abroad ? 30 : SHIP[govName], cur = abroad ? '$' : ' جنيه';
+    const pBw = abroad ? cc.bw * 20 : edPrice('bw', cc.bw), pCol = abroad ? cc.col * 25 : edPrice('col', cc.col), pApp = Math.round(cc.app * (abroad ? APP_USD : APP_EGP) * 100) / 100, sum = Math.round((pBw + pCol + pApp) * 100) / 100;
     const nm = (n, k) => (n === 1 ? 'الدفتر' : n === 2 ? 'دفترين' : n + (n <= 10 ? ' دفاتر' : ' دفتر')) + ' ' + k;
     const row = (a, b, c) => `<span class="pl${c || ''}"><span>${a}</span><b>${b}</b></span>`;
     let h = '';
     if (cc.bw) h += row(nm(cc.bw, 'أبيض وأسود'), pBw + cur);
     if (cc.col) h += row(nm(cc.col, 'ملون'), pCol + cur);
-    if (!cc.bw && !cc.col) h += row('اختار نسختك', '-');
-    if (typeof fee === 'number') h += row(abroad ? 'الشحن الجوي' : 'الشحن (' + govName + ')', fee + cur) + row('الإجمالي', (sum + fee) + cur, ' pl-t');
+    if (cc.app) h += row(cc.app === 1 ? 'التطبيق' : cc.app + ' أكواد تطبيق', pApp + cur);
+    if (!books && !cc.app) h += row('اختار نسختك', '-');
+    if (!books) h += row('الإجمالي', sum + cur, ' pl-t');
+    else if (typeof fee === 'number') h += row(abroad ? 'الشحن الجوي' : 'الشحن (' + govName + ')', fee + cur) + row('الإجمالي', Math.round((sum + fee) * 100) / 100 + cur, ' pl-t');
     else if (!govName) h += row('الشحن', 'من 86 لـ156 جنيه') + row('الإجمالي', 'اختار محافظتك', ' pl-t pl-w');
     else h += row('الشحن', 'هنأكّده على الواتساب') + row('الإجمالي', sum + cur + ' + الشحن', ' pl-t pl-w');
     summaryBox.innerHTML = h;
@@ -1060,6 +1078,7 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
     document.getElementById('payWhen').style.display = isInternational ? 'none' : 'block';
     domesticOptions.forEach(opt => { opt.style.display = isInternational ? 'none' : 'flex'; });
     internationalOptions.forEach(opt => { opt.style.display = isInternational ? 'flex' : 'none'; });
+    if (!isInternational && edCounts().app) document.getElementById('payCodOption').style.display = 'none';
 
     [...domesticOptions, ...internationalOptions].forEach(option => {
       if (option.style.display === 'none') {
@@ -1076,7 +1095,7 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
 
     if (location === 'داخل مصر') {
       group.style.display = 'block';
-      govSelect.required = true;
+      govSelect.required = (edCounts().bw + edCounts().col) > 0;
     } else {
       group.style.display = 'none';
       govSelect.required = false;
@@ -1135,10 +1154,17 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
     o.observe(f);
   })();
 
+  const latinD = s => String(s || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
   function submitOrder(e) {
     e.preventDefault();
     if (document.getElementById('cust_website').value.trim() !== '') return;
-    if (Number(document.getElementById('cust_copies').value) < 1) { alert('اختار نسخة واحدة على الأقل.'); document.getElementById('q_bw').focus(); return; }
+    if (Number(document.getElementById('cust_copies').value) + edCounts().app < 1) { alert('اختار نسخة واحدة أو التطبيق.'); document.getElementById('q_bw').focus(); return; }
+    const p2El = document.getElementById('cust_phone2');
+    const digits = v => latinD(v || '').replace(/\D/g, '').slice(-10);
+    if (Number(document.getElementById('cust_copies').value) > 0) {
+      if (digits(p2El.value).length < 8) { alert('اكتب رقم تاني عشان مندوب الشحن يقدر يوصلك.'); p2El.focus(); return; }
+      if (digits(p2El.value) === digits(document.getElementById('cust_phone').value)) { alert('الرقم التاني لازم يبقى غير الرقم الأول.'); p2El.focus(); return; }
+    }
     madadCount('send');
 
     const btn = document.getElementById('submitBtn');
@@ -1147,6 +1173,7 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
 
     const name = document.getElementById('cust_name').value;
     const phone = document.getElementById('cust_phone').value;
+    const phone2 = latinD(document.getElementById('cust_phone2').value || '').trim();
     const locationVal = document.getElementById('cust_location').value;
     const governorateVal = document.getElementById('cust_governorate').value;
     const copies = document.getElementById('cust_copies').value;
@@ -1163,10 +1190,12 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
       body: JSON.stringify({
         name: name,
         phone: phone,
+        phone2: phone2,
         address: `[${edition}] ` + (notesVal || 'لم يُذكر عنوان تفصيلي'),
         edition: edition,
         bwCopies: counts.bw,
         colorCopies: counts.col,
+        appCopies: counts.app,
         governorate: locationVal === 'داخل مصر' ? governorateVal : 'خارج مصر',
         location: locationVal,
         quantity: copies,
@@ -1177,7 +1206,9 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
       .then(data => {
         if (!data.success) {
           alert(data.reason === 'نفاد المخزون'
-            ? 'عذرًا، النسخ المتاحة خلصت مؤقتًا. تواصل معنا على الواتساب للاستفسار.'
+            ? (data.edition
+                ? 'عذرًا، النسخة ال' + data.edition + ' خلصت مؤقتًا. تقدر تحجز النسخة التانية، أو تكلمنا على الواتساب.'
+                : 'عذرًا، النسخ المتاحة خلصت مؤقتًا. تواصل معنا على الواتساب للاستفسار.')
             : 'حصل خطأ أثناء تسجيل الحجز، حاول مرة أخرى أو تواصل معنا مباشرة.');
           btn.disabled = false;
           btn.innerText = "احجز نسختك الآن";
@@ -1185,11 +1216,11 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
         }
         madadCount('done');
 
-        const unsure = locationVal === 'داخل مصر' && typeof SHIP[governorateVal] !== 'number';
+        const unsure = (counts.bw + counts.col) > 0 && locationVal === 'داخل مصر' && typeof SHIP[governorateVal] !== 'number';
         const totalText = unsure ? (getCalculatedTotalText() + ' ' + document.getElementById('shipNote').textContent).trim() : data.currency === 'دولار' ? `${data.price}$` : `${data.price} جنيه`;
         const govLine = locationVal === 'داخل مصر' && governorateVal ? `\n• *المحافظة:* ${governorateVal}` : '';
         
-        const whatsappMsg = `السلام عليكم، أود تأكيد حجزي لدفتر مِداد 📚\n\n• *رقم الطلب:* ${data.orderId}\n• *الاسم:* ${name}\n• *الهاتف:* ${phone}\n• *مكان التوصيل:* ${locationVal}${govLine}\n• *النسخ:* ${edition}\n• *طريقة الدفع:* ${paymentMethod}\n• *الإجمالي:* ${totalText}\n• *ملاحظات/عنوان:* ${notesVal || 'لا يوجد'}`;
+        const whatsappMsg = `السلام عليكم، أود تأكيد ${(counts.bw + counts.col) ? 'حجزي لدفتر مِداد 📚' : 'طلبي لتطبيق مِداد 📱'}\n\n• *رقم الطلب:* ${data.orderId}\n• *الاسم:* ${name}\n• *الهاتف:* ${phone}\n${phone2 ? '• *رقم تاني:* ' + phone2 + '\n' : ''}• *مكان التوصيل:* ${locationVal}${govLine}\n• *النسخ:* ${edition}\n• *طريقة الدفع:* ${paymentMethod}\n• *الإجمالي:* ${totalText}\n• *ملاحظات/عنوان:* ${notesVal || 'لا يوجد'}`;
 
         const whatsappUrl = `https://wa.me/${targetWhatsAppNumber}?text=${encodeURIComponent(whatsappMsg)}`;
 
@@ -1202,7 +1233,7 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
       })
       .catch(() => {
         const govLine = locationVal === 'داخل مصر' && governorateVal ? `\n• *المحافظة:* ${governorateVal}` : '';
-        const fallbackMsg = `السلام عليكم، أود تأكيد حجزي لدفتر مِداد 📚\n\n• *الاسم:* ${name}\n• *الهاتف:* ${phone}\n• *مكان التوصيل:* ${locationVal}${govLine}\n• *النسخ:* ${edition}\n• *طريقة الدفع:* ${paymentMethod}\n• *ملاحظات/عنوان:* ${notesVal || 'لا يوجد'}`;
+        const fallbackMsg = `السلام عليكم، أود تأكيد حجزي لدفتر مِداد 📚\n\n• *الاسم:* ${name}\n• *الهاتف:* ${phone}\n${phone2 ? '• *رقم تاني:* ' + phone2 + '\n' : ''}• *مكان التوصيل:* ${locationVal}${govLine}\n• *النسخ:* ${edition}\n• *طريقة الدفع:* ${paymentMethod}\n• *ملاحظات/عنوان:* ${notesVal || 'لا يوجد'}`;
         const whatsappUrl = `https://wa.me/${targetWhatsAppNumber}?text=${encodeURIComponent(fallbackMsg)}`;
         
         openConfirmModal(whatsappUrl);
