@@ -511,6 +511,9 @@ fieldset.form-group{min-inline-size:0}#pickEd legend{font-weight:600;font-size:1
 #priceSummary .pl-t b{font-size:32px}
 #priceSummary .pl-w b{font-size:21px}
 #shipNote{display:none}
+#payWhen{margin:18px 0 16px;font-size:17px;line-height:1.7}
+#payWhen p{margin:6px 0 0}
+#payWhen b{display:block;font-size:20px}
 </style>
 </head>
 <body>
@@ -835,6 +838,7 @@ fieldset.form-group{min-inline-size:0}#pickEd legend{font-weight:600;font-size:1
           <div class="shipping-note" id="shipNote">+ الشحن: من 86 لـ156 جنيه حسب المحافظة. اختار محافظتك يظهر لك سعرها</div>
           <div class="intl-shipping-note" id="intlShippingNote" style="display:none;"><span>نسخة الأبيض وأسود 20$، والملونة 25$، + 30$ شحن جوي سريع للطلب كله: يغطي تغليفًا آمنًا للطباعة والمظهر، رسوم الشحن الجوي الدولي، ومصاريف التحويل وتسليم الشحنة لباب بيتك خلال أسبوع تقريبًا.</span></div>
         </div>
+        <div id="payWhen"><b>مش هتدفع حاجة دلوقتي</b><p><strong>انستاباي أو محفظة:</strong> لما نسختك تجهز هنكلّمك تدفع، وبعد الدفع تتسلّم لشركة الشحن.</p><p><strong>الدفع عند الاستلام:</strong> تدفع لما الدفتر يوصلك.</p><p id="etaLine"></p></div>
         <button type="submit" class="btn btn-gold submit-btn" id="submitBtn">احجز نسختك الآن</button>
         <p class="small">سيتم حفظ بياناتك وفتح الواتساب، اضغط «إرسال» هناك ليتأكد حجزك.</p>
       </form>
@@ -870,7 +874,7 @@ fieldset.form-group{min-inline-size:0}#pickEd legend{font-weight:600;font-size:1
       <details><summary>أجيب الدفتر ولا التطبيق؟</summary><div>لو بترتاح لما تكتب بإيدك وتبعد عن الشاشة، خد الدفتر. لو موبايلك معاك طول اليوم وعايز مواقيت الصلاة تتحسب لوحدها، خد التطبيق. كل واحد فيهم رحلة كاملة لوحده.</div></details>
       <details><summary>إيه الجديد في الطبعة التانية؟</summary><div><ul><li>60 يومًا كاملة من الصفحات اليومية.</li><li>رقم اليوم مطبوع على كل صفحة.</li><li>قسم النية وبنك النيات في أول الدفتر.</li><li>مراجعة كاملة للنصوص بناءً على آراء الطبعة الأولى.</li></ul></div></details>
       <details open><summary>الشحن بكام بالظبط؟</summary><div><ul><li>القاهرة والجيزة وإسكندرية: 86 جنيه</li><li>المدن الجديدة: 91 جنيه</li><li>أطراف الجيزة وإسكندرية، والدلتا، ومدن القناة: 96 جنيه</li><li>الفيوم وبني سويف والمنيا: 106 جنيه</li><li>أسيوط وسوهاج وقنا والأقصر وأسوان: 111 جنيه</li><li>البحر الأحمر ومطروح: 141 جنيه</li><li>الوادي الجديد وجنوب سيناء: 156 جنيه</li><li>خارج مصر (شحن جوي): 30 دولار</li></ul></div></details>
-      <details><summary>التوصيل بياخد قد إيه؟</summary><div>ده حجز مسبق للطبعة التانية. بعد ما تحجز هنتواصل معاك على الواتساب نأكّد الطلب ونبلغك بميعاد الشحن، واللي حجز الأول يستلم الأول.</div></details>
+      <details><summary>التوصيل بياخد قد إيه؟</summary><div>ده حجز مسبق للطبعة التانية، واللي حجز الأول يستلم الأول. من يوم ما طلبك يتشحن:<ul><li>القاهرة والجيزة وإسكندرية: خلال 3 أيام</li><li>الدلتا ومدن القناة والصعيد: خلال 5 أيام</li><li>البحر الأحمر ومطروح والوادي الجديد: خلال أسبوع</li><li>جنوب سيناء: خلال 15 يوم</li></ul>وهتوصلك رسالة على الواتساب أول ما يتشحن.</div></details>
       <details><summary>طرق الدفع إيه؟</summary><div>انستاباي، المحافظ الإلكترونية، بيبال للطلبات برّه مصر، أو الدفع عند الاستلام حسب المتاح في منطقتك.</div></details>
       <details><summary>ينفع أحجز من برّه مصر؟</summary><div>أيوه، اختار «خارج مصر». نسخة الأبيض وأسود بـ20$ والملونة بـ25$، + 30$ شحن جوي سريع للطلب كله، وبيوصل في حوالي أسبوع.</div></details>
       <details><summary>ولو الدفتر وصل تالف؟</summary><div>نستبدله فورًا من غير أي تكلفة. ابعتلنا صورة على الواتساب ونرتّب الاستبدال.</div></details>
@@ -1005,6 +1009,8 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
 
   // ===== نسختين في نفس الطلب =====
   const SHIP = {'القاهرة':86,'الجيزة':86,'الإسكندرية':86,'الدقهلية':96,'الشرقية':96,'القليوبية':96,'كفر الشيخ':96,'المنوفية':96,'الغربية':96,'دمياط':96,'البحيرة':96,'بورسعيد':96,'الإسماعيلية':96,'السويس':96,'الفيوم':106,'بني سويف':106,'المنيا':106,'أسيوط':111,'سوهاج':111,'قنا':111,'الأقصر':111,'أسوان':111,'البحر الأحمر':141,'مطروح':141,'الوادي الجديد':156,'جنوب سيناء':156};
+  // مدة التوصيل من يوم الشحن (هشام ٢/١/٢٠٢٧، وجنوب سيناء من تسجيل شركة الشحن)
+  const ETA = {'القاهرة':'3 أيام','الجيزة':'3 أيام','الإسكندرية':'3 أيام','البحر الأحمر':'أسبوع','مطروح':'أسبوع','الوادي الجديد':'أسبوع','جنوب سيناء':'15 يوم'};
   const PRICES = { bw: [150, 290, 145], col: [200, 380, 190] };
   function edPrice(k, n) { const p = PRICES[k]; return n <= 0 ? 0 : n === 1 ? p[0] : n === 2 ? p[1] : n * p[2]; }
   function edCounts() { const v = id => Math.max(0, parseInt(document.getElementById(id).value) || 0); return { bw: v('q_bw'), col: v('q_col') }; }
@@ -1015,6 +1021,8 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
   function calculateTotal() {
     const cc = edCounts();
     document.getElementById('cust_copies').value = cc.bw + cc.col;
+    const gEta = document.getElementById('cust_governorate').value, eta = ETA[gEta] || (typeof SHIP[gEta] === 'number' ? '5 أيام' : '');
+    document.getElementById('etaLine').innerHTML = (eta ? `<strong>التوصيل (${gEta}):</strong> خلال ${eta} من يوم الشحن. ` : gEta ? '<strong>التوصيل:</strong> هنقولك المدة على الواتساب. ' : '<strong>التوصيل:</strong> اختار محافظتك تظهر لك المدة. ') + 'وأول ما طلبك يتشحن هتوصلك رسالة على الواتساب.';
     const summaryBox = document.getElementById('priceSummary');
     const totalText = getCalculatedTotalText();
     if (totalText === "اختر مكان التوصيل للحساب") { summaryBox.innerHTML = `الإجمالي: ${totalText}`; return; }
@@ -1049,6 +1057,7 @@ document.getElementById('prev').addEventListener('click',()=>step(1));
       document.getElementById('payOtherOption')
     ];
 
+    document.getElementById('payWhen').style.display = isInternational ? 'none' : 'block';
     domesticOptions.forEach(opt => { opt.style.display = isInternational ? 'none' : 'flex'; });
     internationalOptions.forEach(opt => { opt.style.display = isInternational ? 'flex' : 'none'; });
 
